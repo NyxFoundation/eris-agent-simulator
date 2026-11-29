@@ -157,12 +157,21 @@ LOGOPTS=(--log-opt max-size=100m --log-opt max-file=5)
 # 256 MiB by default; the rest is upstream answers in flight). It holds no state worth keeping -- the
 # rate buckets refill -- so it comes back on its own. Agents are told apart by their container's
 # address, not by any header they send: RPC_TRUST_CLOUDFLARE stays unset here (gateway.mjs).
+# Rate limit: 500 tokens/s (1,000 per 2 s block), burst 3,000, set here rather than left at the
+# gateway's 100 / 300 (200 per block). The reference runtime reads the MarketRegistry every block and
+# the cost grows with the entries anyone deploys (an eth_getCode per entry, allowance multicall chunks
+# at 5 each). Measured 2026-11-29 on an 8-core Mac (process sandbox, calm): one agent with no positions
+# used ~116 tokens/block at 0 entries and ~186 at 24, and was rate limited at 48; 50 reference agents
+# with the window full (160 entries) averaged ~450 per agent per block. The bucket is also what bounds
+# one caller's anvil CPU: eth_call is billed a flat 5 whatever it burns, and a 10M-gas loop call took
+# ~35 ms. With the limit off, one caller sent 259 such calls/s, anvil used ~5 cores and the honest agents
+# skipped 5-6% of blocks (the chain itself kept 2 s blocks). 500 caps a caller at 100/s.
 docker run -d --name "$GATEWAY_CT" --network "$CHAIN_NET" "${LOGOPTS[@]}" \
   --memory 2g --restart unless-stopped \
   -p "127.0.0.1:$GATEWAY_HOST_PORT:8546" \
   -v "$REPO/infra/rpc-gateway:/app:ro" -v "$REPO/runs/rpc-gateway-$MODE:/var/log/ascon" \
   -e PORT=8546 -e UPSTREAM="http://$DOCKER0:$ANVIL_PORT" -e ENV_NAME=live -e RPC_MAX_PRIORITY_FEE_WEI=0 \
-  -e RPC_PENDING_SEALED_SENDERS="$SEALED" \
+  -e RPC_PENDING_SEALED_SENDERS="$SEALED" -e RPC_RATE_REFILL=500 -e RPC_RATE_BURST=3000 \
   -e LOG_FILE=/var/log/ascon/rpc-gateway-live.log \
   node:24.22.1-bookworm-slim node /app/gateway.mjs >/dev/null
 ok "gateway $GATEWAY_CT -> http://$DOCKER0:$ANVIL_PORT (host 127.0.0.1:$GATEWAY_HOST_PORT)"
