@@ -12,11 +12,19 @@
 // (runsProvider.ts resolveRun) -- and a null follows the next epoch when it starts, where a written
 // id stays behind.
 
-import {
-  competitionEntries,
-  runEntries,
-  type RunIndexEntry,
-} from "./runArtifacts";
+// No imports: the root typecheck reaches this file through its test, and runArtifacts.ts pulls in
+// the dashboard-only @core alias. RunIndexEntry (runArtifacts.ts) satisfies this shape.
+export interface IndexEntry {
+  id: string;
+  mtimeMs: number;
+  live?: boolean;
+  kind?: "matrix";
+}
+
+const runsOf = (index: readonly IndexEntry[]) =>
+  index.filter((e) => e.kind !== "matrix");
+const competitionsOf = (index: readonly IndexEntry[]) =>
+  index.filter((e) => e.kind === "matrix");
 
 /**
  * What the selection should hold for a viewer who has made no choice among `ids`, the worlds on
@@ -31,9 +39,9 @@ import {
  */
 export function defaultWorld(
   ids: readonly string[],
-  index: readonly RunIndexEntry[],
+  index: readonly IndexEntry[],
 ): string | null {
-  const runs = runEntries([...index]);
+  const runs = runsOf(index);
   const newest = runs[0];
   if (newest && ids.includes(newest.id)) return null;
   const live = runs.find((r) => r.live && ids.includes(r.id));
@@ -50,12 +58,12 @@ export function defaultWorld(
 export function worldsOnOffer(
   competitionId: string,
   competitionIds: readonly string[],
-  index: readonly RunIndexEntry[],
+  index: readonly IndexEntry[],
 ): string[] {
-  const newestCompetition = competitionEntries([...index])[0]?.id;
+  const newestCompetition = competitionsOf(index)[0]?.id;
   const live =
     competitionId === newestCompetition
-      ? runEntries([...index]).flatMap((r) =>
+      ? runsOf(index).flatMap((r) =>
           r.live && !competitionIds.includes(r.id) ? [r.id] : [],
         )
       : [];

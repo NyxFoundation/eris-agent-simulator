@@ -10,12 +10,19 @@
 // moment its summary.json exists, with that file's mtime. The mtime is in the key, so a summary
 // that is rewritten (a crashed segment closed after the fact) is read again.
 
-import type { RunIndexEntry } from "./runArtifacts";
+// No imports, for the same reason as defaultWorld.ts: the root typecheck reaches this file through
+// its test. RunIndexEntry (runArtifacts.ts) satisfies this shape.
+interface IndexEntry {
+  id: string;
+  mtimeMs: number;
+  live?: boolean;
+  kind?: "matrix";
+}
 
 /** The cache key for `runId`'s reads, or null while they may still change (live, or not listed). */
 export function finishedRunKey(
   runId: string,
-  index: readonly RunIndexEntry[],
+  index: readonly IndexEntry[],
 ): string | null {
   const entry = index.find((e) => e.id === runId);
   if (!entry || entry.live || entry.kind === "matrix") return null;

@@ -8,7 +8,7 @@ import {
   finishedRunKey,
   finishedRunMemo,
 } from "../dashboard/src/data/finishedRuns.js";
-import type { RunIndexEntry } from "../dashboard/src/data/runArtifacts.js";
+import type { IndexEntry as RunIndexEntry } from "../dashboard/src/data/defaultWorld.js";
 
 const index: RunIndexEntry[] = [
   { id: "p/s53", mtimeMs: 30, live: true },

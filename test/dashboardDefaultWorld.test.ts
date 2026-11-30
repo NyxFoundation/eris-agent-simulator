@@ -9,7 +9,7 @@ import {
   defaultWorld,
   worldsOnOffer,
 } from "../dashboard/src/data/defaultWorld.js";
-import type { RunIndexEntry } from "../dashboard/src/data/runArtifacts.js";
+import type { IndexEntry as RunIndexEntry } from "../dashboard/src/data/defaultWorld.js";
 
 // The index is newest first (runsApi), runs and competitions interleaved.
 const PRACTICE = "2026-10-08T12-40-58-168Z";
