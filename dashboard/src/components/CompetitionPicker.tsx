@@ -25,6 +25,7 @@ import {
   SINGLE_RUNS,
   useSelectedCompetitionId,
 } from "@/data/competitionSelection";
+import { defaultWorld, worldsOnOffer } from "@/data/defaultWorld";
 import { useMode } from "@/data/mode";
 import { isSeedProvider } from "@/data/provider";
 import { setSelectedRound } from "@/data/roundSelection";
@@ -174,14 +175,23 @@ export function CompetitionPicker({
               picked === SINGLE_RUNS_OPTION ? SINGLE_RUNS : picked,
             );
             // Point the scenario selection inside the new competition, so the run-level pages
-            // are not left showing a world that belongs to a different competition.
+            // are not left showing a world that belongs to a different competition: its latest
+            // world (data/defaultWorld.ts), not its first, which is the oldest.
             if (picked !== SINGLE_RUNS_OPTION) {
               const c = loaded.get(picked);
-              const first = c?.file.scenarios.find(
-                (s) => typeof s.runDir === "string",
-              );
+              const ids = c
+                ? worldsOnOffer(
+                    c.id,
+                    c.file.scenarios.flatMap((s) =>
+                      typeof s.runDir === "string"
+                        ? [scenarioRunId(c.id, s.runDir)]
+                        : [],
+                    ),
+                    entries,
+                  )
+                : [];
               setSelectedRunId(
-                c && first?.runDir ? scenarioRunId(c.id, first.runDir) : null,
+                ids.length > 0 ? defaultWorld(ids, entries) : null,
               );
             }
           }}

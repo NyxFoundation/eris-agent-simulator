@@ -30,9 +30,10 @@ import type {
   ScenarioAgentResult,
 } from "./competition";
 import { scenarioAgents, scenarioLabel, scenarioRunId } from "./competition";
+import { finishedRunKey, finishedRunMemo } from "./finishedRuns";
 import { listRuns, loadRunHeader } from "./runArtifacts";
 import { parseManifestParticipants } from "./manifestRoster";
-import type { RunSummary } from "./runArtifacts";
+import type { RunIndexEntry, RunSummary } from "./runArtifacts";
 import { scenarioAgentEnds, scenarioAgentP } from "./scenarioP";
 
 // ---------------------------------------------------------------------------
@@ -160,6 +161,40 @@ async function loadLiveSeries(
   return { valuesByAgent, baselineIds, addressByAgent };
 }
 
+type SummaryRounds = Omit<ScenarioRounds, "regime" | "seed" | "runId">;
+
+const summaryRounds = finishedRunMemo<SummaryRounds>();
+
+/** What the standings take from a run's summary.json; null when it has none (yet). */
+async function loadSummaryRounds(
+  runId: string,
+): Promise<SummaryRounds | null> {
+  const res = await fetch(`/runs/${encodeURIComponent(runId)}/summary.json`);
+  if (!res.ok) return null;
+  const summary = (await res.json()) as RunSummary;
+  const valuesByAgent =
+    intervalSeriesOf(summary.valueSeries)?.valuesByAgent ?? {};
+  const baselineIds = (summary.agents ?? [])
+    .filter((a) => a.baseline)
+    .map((a) => a.id);
+  const txByAgent: Record<string, number> = {};
+  const revertsByAgent: Record<string, number> = {};
+  const addressByAgent: Record<string, string> = {};
+  for (const a of summary.agents ?? []) {
+    txByAgent[a.id] = a.includedTxCount ?? 0;
+    revertsByAgent[a.id] = a.revertCount ?? 0;
+    if (typeof a.address === "string")
+      addressByAgent[a.id] = a.address.toLowerCase();
+  }
+  return {
+    valuesByAgent,
+    baselineIds,
+    txByAgent,
+    revertsByAgent,
+    addressByAgent,
+  };
+}
+
 /**
  * Load the boundary series behind every scenario of a competition. A standing "through round k"
  * is P = V_k − V_0 on exactly these values, so scrubbing replays the score rather than
@@ -170,11 +205,8 @@ export async function loadCompetitionRounds(
 ): Promise<Map<string, ScenarioRounds>> {
   // A period's current segment has no summary.json until it rolls (ADR 0021 §6), so on a live
   // period one scenario always 404s. That is "still running", not "never collected".
-  const live = new Set(
-    await listRuns()
-      .then((index) => index.filter((r) => r.live).map((r) => r.id))
-      .catch(() => []),
-  );
+  const index = await listRuns().catch((): RunIndexEntry[] => []);
+  const live = new Set(index.filter((r) => r.live).map((r) => r.id));
   const entries = await Promise.all(
     competition.file.scenarios.map(async (s) => {
       // An epoch the runner recorded as failed has no run directory and nothing to load; it keeps
@@ -192,42 +224,20 @@ export async function loadCompetitionRounds(
         addressByAgent: {},
       };
       try {
-        const res = await fetch(
-          `/runs/${encodeURIComponent(runId)}/summary.json`,
+        // A finished scenario's summary is read once per page (data/finishedRuns.ts).
+        const fromSummary = await summaryRounds(
+          finishedRunKey(runId, index),
+          () => loadSummaryRounds(runId),
         );
-        if (!res.ok) {
+        if (!fromSummary) {
           if (!live.has(runId)) return null;
           // Still running: the boundaries read so far are its series, and today's rounds count.
           const series = await loadLiveSeries(runId);
           return [scenarioKey(s), { ...empty, ...series }] as const;
         }
-        const summary = (await res.json()) as RunSummary;
-        const valuesByAgent =
-          intervalSeriesOf(summary.valueSeries)?.valuesByAgent ?? {};
-        const baselineIds = (summary.agents ?? [])
-          .filter((a) => a.baseline)
-          .map((a) => a.id);
-        const txByAgent: Record<string, number> = {};
-        const revertsByAgent: Record<string, number> = {};
-        const addressByAgent: Record<string, string> = {};
-        for (const a of summary.agents ?? []) {
-          txByAgent[a.id] = a.includedTxCount ?? 0;
-          revertsByAgent[a.id] = a.revertCount ?? 0;
-          if (typeof a.address === "string")
-            addressByAgent[a.id] = a.address.toLowerCase();
-        }
         return [
           scenarioKey(s),
-          {
-            regime: s.regime,
-            seed: s.seed,
-            runId,
-            valuesByAgent,
-            baselineIds,
-            txByAgent,
-            revertsByAgent,
-            addressByAgent,
-          },
+          { regime: s.regime, seed: s.seed, runId, ...fromSummary },
         ] as const;
       } catch {
         // A scenario whose run dir was not collected has no series. Its stored P still ranks it —

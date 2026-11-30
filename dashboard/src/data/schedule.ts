@@ -12,6 +12,8 @@
 
 import { intervalBlocksOf } from "@core/intervalSeries";
 import { scenarioRunId, type Competition } from "./competition";
+import { finishedRunKey, finishedRunMemo } from "./finishedRuns";
+import type { RunIndexEntry } from "./runArtifacts";
 
 const HEAD_BYTES = 128 * 1024;
 
@@ -45,8 +47,54 @@ async function loadHead(runId: string): Promise<string> {
   return body.text ?? "";
 }
 
+type RunPlan = Pick<ScenarioSchedule, "intervalBlocks" | "windows">;
+
+/** The interval length and the scheduled windows off a run's head; null when it records neither. */
+async function loadPlan(runId: string): Promise<RunPlan | null> {
+  const head = await loadHead(runId);
+  let intervalBlocks = 0;
+  let windows: ScheduledWindow[] = [];
+  for (const line of head.split("\n")) {
+    if (!line.trim()) continue;
+    let event: Record<string, unknown>;
+    try {
+      event = JSON.parse(line) as Record<string, unknown>;
+    } catch {
+      // The last line of a capped read is usually torn. Nothing else to do with it.
+      continue;
+    }
+    // Under either name: a run started before issue #140 recorded `epochBlocks` only.
+    if (event.type === "run_started_realtime")
+      intervalBlocks = intervalBlocksOf(event);
+    if (event.type === "stress_schedule" && Array.isArray(event.events)) {
+      windows = (event.events as Record<string, unknown>[]).flatMap((w) => {
+        const start = num(w.startBlock);
+        const end = num(w.endBlock);
+        if (start === null || end === null || intervalBlocks <= 0) return [];
+        return [
+          {
+            type: String(w.type ?? "event"),
+            // The schedule's blocks are relative to the run's first block, so the round is a
+            // direct division rather than an offset from the first boundary.
+            fromRound: Math.max(1, Math.ceil(start / intervalBlocks)),
+            toRound: Math.max(1, Math.ceil(end / intervalBlocks)),
+            ...(typeof w.venue === "string" ? { venue: w.venue } : {}),
+            ...(typeof w.stable === "string" ? { stable: w.stable } : {}),
+          },
+        ];
+      });
+    }
+  }
+  return intervalBlocks > 0 ? { intervalBlocks, windows } : null;
+}
+
+// A finished run's head is read once per page (data/finishedRuns.ts). A run in progress is read on
+// every refresh: the public view serves a stress window only once it has closed.
+const plans = finishedRunMemo<RunPlan>();
+
 export async function loadSchedules(
   competition: Competition,
+  index: readonly RunIndexEntry[],
 ): Promise<Map<string, ScenarioSchedule>> {
   const entries = await Promise.all(
     competition.file.scenarios.map(async (s) => {
@@ -57,49 +105,13 @@ export async function loadSchedules(
       // --repeat, and a practice period's segments can share a display label (ADR 0021 §6).
       const key = s.runDir;
       try {
-        const head = await loadHead(runId);
-        let intervalBlocks = 0;
-        let windows: ScheduledWindow[] = [];
-        for (const line of head.split("\n")) {
-          if (!line.trim()) continue;
-          let event: Record<string, unknown>;
-          try {
-            event = JSON.parse(line) as Record<string, unknown>;
-          } catch {
-            // The last line of a capped read is usually torn. Nothing else to do with it.
-            continue;
-          }
-          // Under either name: a run started before issue #140 recorded `epochBlocks` only.
-          if (event.type === "run_started_realtime")
-            intervalBlocks = intervalBlocksOf(event);
-          if (event.type === "stress_schedule" && Array.isArray(event.events)) {
-            windows = (event.events as Record<string, unknown>[]).flatMap(
-              (w) => {
-                const start = num(w.startBlock);
-                const end = num(w.endBlock);
-                if (start === null || end === null || intervalBlocks <= 0)
-                  return [];
-                return [
-                  {
-                    type: String(w.type ?? "event"),
-                    // The schedule's blocks are relative to the run's first block, so the round is a
-                    // direct division rather than an offset from the first boundary.
-                    fromRound: Math.max(1, Math.ceil(start / intervalBlocks)),
-                    toRound: Math.max(1, Math.ceil(end / intervalBlocks)),
-                    ...(typeof w.venue === "string" ? { venue: w.venue } : {}),
-                    ...(typeof w.stable === "string"
-                      ? { stable: w.stable }
-                      : {}),
-                  },
-                ];
-              },
-            );
-          }
-        }
-        if (intervalBlocks <= 0) return null;
+        const plan = await plans(finishedRunKey(runId, index), () =>
+          loadPlan(runId),
+        );
+        if (!plan) return null;
         return [
           key,
-          { regime: s.regime, seed: s.seed, runId, intervalBlocks, windows },
+          { regime: s.regime, seed: s.seed, runId, ...plan },
         ] as const;
       } catch {
         // A scenario whose events were not collected simply contributes no windows.

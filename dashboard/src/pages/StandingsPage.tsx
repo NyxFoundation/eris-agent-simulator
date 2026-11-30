@@ -36,12 +36,14 @@ import {
   scoreRace,
   standingsForEpoch,
 } from "@/data/standings";
+import { defaultWorld, worldsOnOffer } from "@/data/defaultWorld";
 import { useMode } from "@/data/mode";
 import { setPinnedAgent, usePinnedAgent } from "@/data/pinnedAgent";
 import { setCursorRange, useCursor } from "@/data/roundCursor";
 import { setSelectedRound } from "@/data/roundSelection";
 import { getSelectedRunId, setSelectedRunId } from "@/data/runSelection";
 import { useCompetitionSnapshot } from "@/data/useCompetitionSnapshot";
+import { useRunIndex } from "@/data/useRunIndex";
 import { InfoTip, TipText } from "@/design-system/InfoTip";
 import { useLocale } from "@/i18n/locale";
 import { t } from "@/i18n/messages";
@@ -509,18 +511,25 @@ export function StandingsPage() {
   }, [data, standings, cursor.round, moves]);
 
   // Keep the scenario selection inside the competition on screen, so drilling into Markets or
-  // Explorer never lands on a world belonging to a different competition.
+  // Explorer never lands on a world belonging to a different competition. Without a choice in it,
+  // the latest world (data/defaultWorld.ts) -- not the first, which is the oldest.
+  const index = useRunIndex();
   useEffect(() => {
-    if (!data) return;
-    const ids = data.competition.file.scenarios.flatMap((s) =>
-      typeof s.runDir === "string"
-        ? [scenarioRunId(data.competition.id, s.runDir)]
-        : [],
+    if (!data || !index) return;
+    const ids = worldsOnOffer(
+      data.competition.id,
+      data.competition.file.scenarios.flatMap((s) =>
+        typeof s.runDir === "string"
+          ? [scenarioRunId(data.competition.id, s.runDir)]
+          : [],
+      ),
+      index,
     );
     const current = getSelectedRunId();
     if (current && ids.includes(current)) return;
-    if (ids[0]) setSelectedRunId(ids[0]);
-  }, [data]);
+    const next = defaultWorld(ids, index);
+    if (next !== current) setSelectedRunId(next);
+  }, [data, index]);
 
   if (loading) {
     return (

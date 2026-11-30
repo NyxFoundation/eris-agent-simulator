@@ -208,7 +208,7 @@ export function useCompetitionSnapshot() {
             : null;
       const [rounds, schedules, live] = await Promise.all([
         loadCompetitionRounds(competition),
-        loadSchedules(competition),
+        loadSchedules(competition, index),
         attributeLive(competition, index),
       ]);
       const inProgress =
