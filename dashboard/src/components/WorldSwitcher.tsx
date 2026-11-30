@@ -8,8 +8,8 @@
 // runs themselves.
 //
 // It also keeps the run selection inside the competition in view: a run chosen on an earlier visit,
-// or in another competition, is replaced by the first world of this one -- so "what is displayed"
-// and "what is selected" stay the same statement for every page.
+// or in another competition, is replaced by the latest world of this one (data/defaultWorld.ts) --
+// so "what is displayed" and "what is selected" stay the same statement for every page.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { runLabel } from "@/components/CompetitionPicker";
@@ -21,6 +21,7 @@ import {
   scenarioRunId,
 } from "@/data/competition";
 import { resolveCompetitionId } from "@/data/competitionSelection";
+import { defaultWorld, worldsOnOffer } from "@/data/defaultWorld";
 import { useMode } from "@/data/mode";
 import { useCursor } from "@/data/roundCursor";
 import { setSelectedRound } from "@/data/roundSelection";
@@ -102,25 +103,41 @@ export function WorldSwitcher() {
         return run ? [run] : [];
       })
     : runs;
-  // A live run is never part of a stored competition, and watching one is the whole point of live
-  // mode.
+  // A live run may be listed by the competition (a practice period names the segment still running)
+  // or not yet (the week's matrix.json names an epoch once it has ended); either way it is offered,
+  // because watching one is the whole point of live mode.
   const liveOutside = runs.filter(
     (r) => r.live && !visibleRuns.some((v) => v.id === r.id),
   );
   const options = [...liveOutside, ...visibleRuns];
-  // A selection that is not among them (chosen on an earlier visit, or in another competition)
-  // falls back to the competition's first world; a live run outside it only when there is none.
+  const chosen =
+    selectedRun !== null && options.some((r) => r.id === selectedRun);
+  // No choice among them (none made, or one made on an earlier visit or in another competition):
+  // the latest world, kept as null where the provider resolves null to it (data/defaultWorld.ts).
+  // It used to be the competition's first world -- its oldest.
+  const fallback = entries
+    ? defaultWorld(
+        inCompetition && competitionValue !== null
+          ? worldsOnOffer(
+              competitionValue,
+              visibleRuns.map((r) => r.id),
+              entries,
+            )
+          : options.map((r) => r.id),
+        entries,
+      )
+    : null;
   const runValue =
-    selectedRun && options.some((r) => r.id === selectedRun)
+    chosen && selectedRun !== null
       ? selectedRun
-      : (visibleRuns[0]?.id ?? liveOutside[0]?.id ?? "");
+      : (fallback ?? runs[0]?.id ?? "");
 
   useEffect(() => {
     // Not before the competition's worlds are known: a guess made against the whole index would be
     // written, then overwritten, and every page would load a world twice.
-    if (!settled) return;
-    if (runValue && runValue !== selectedRun) setSelectedRunId(runValue);
-  }, [settled, runValue, selectedRun]);
+    if (!settled || chosen) return;
+    if (fallback !== selectedRun) setSelectedRunId(fallback);
+  }, [settled, chosen, fallback, selectedRun]);
 
   const rows = useMemo(
     () =>

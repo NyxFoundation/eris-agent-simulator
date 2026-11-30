@@ -1,9 +1,15 @@
 import { useSyncExternalStore } from "react";
 
-const STORAGE_KEY = "eris.selectedRun";
+// v2: what v1 holds was mostly not chosen by the viewer but written by the world switcher's old
+// default, the competition's first (= oldest) world (data/defaultWorld.ts). Kept, it would go on
+// opening that world -- in the live week, a practice segment whose files are ~75 MB -- so every
+// viewer starts again from "latest".
+const STORAGE_KEY = "eris.selectedRun.v2";
+const LEGACY_STORAGE_KEY = "eris.selectedRun";
 
 let selectedRunId: string | null = (() => {
   try {
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
     return localStorage.getItem(STORAGE_KEY);
   } catch {
     return null;
