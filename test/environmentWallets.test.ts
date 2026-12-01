@@ -186,10 +186,25 @@ test("every configured private key is a role key, a participant's wallet, or unu
 // ---- the dynamic half: on every official regime and the practice period, every wallet the
 // coordinator makes is on the list, and no participant's is ----
 
+// The practice period is dated (run.endsAt 2026-11-30T23:59:59+09:00): once it is over, loading the
+// file as it stands is refused ("leaves no blocks to run"), which is right for the devnet and wrong
+// for these tests, which only enumerate its wallets. They load a copy whose end date is moved to
+// 2099; nothing else in the file changes, and it names no other file by a relative path.
+function practiceConfigCopy(): string {
+  const text = readFileSync(resolve(ROOT, "config/practice.yaml"), "utf8");
+  const moved = text.replace(/^(\s*endsAt:\s*)"[^"]*"/m, '$1"2099-12-31T23:59:59+09:00"');
+  assert.notEqual(moved, text, "config/practice.yaml has no run.endsAt to move");
+  const file = join(mkdtempSync(join(tmpdir(), "practice-config-")), "practice.yaml");
+  writeFileSync(file, moved);
+  return file;
+}
+
 test("environmentSigners lists every wallet the coordinator signs with", () => {
+  const practice = practiceConfigCopy();
   for (const path of [...OFFICIAL.map((r) => `config/regimes/${r}.yaml`), "config/practice.yaml"]) {
     const env = { ...ROLE_ENV(), TREASURY_PRIVATE_KEY: generatePrivateKey() };
-    const { config, agents } = load(path, env);
+    const { config, agents } =
+      path === "config/practice.yaml" ? loadRunConfig(practice, env) : load(path, env);
     const signers = environmentSigners(config);
     const listed = new Set<string>(signers.map((s) => s.address));
     const has = (address: string, what: string) =>
@@ -332,7 +347,7 @@ test("sealed-senders takes a plan's regimes and practice's config", async () => 
   const practice = await sealedSenders({
     env: ROLE_ENV(),
     walletSecretPath: secret,
-    configs: [resolve(ROOT, "config/practice.yaml")],
+    configs: [practiceConfigCopy()],
   });
   assert.ok(practice.byKind.flow > 0 && practice.byKind.role === 4);
 });
