@@ -265,7 +265,6 @@ interface CompetitionStanding {
   fieldSize: number;
   /** Score(a) of rules §4.4.1, at the two decimals §4.6 ranks on. Null when no epoch scored. */
   score: number | null;
-  netPnlUsdc: number;
   epochsScored: number;
   /**
    * Epochs the record holds this agent in but did not place it in: no starting value there, which
@@ -342,7 +341,6 @@ function useCompetitionStanding(agentId: string): CompetitionStanding | null {
       tied: row.tied,
       fieldSize: standings.rows.length,
       score: row.score,
-      netPnlUsdc: standings.netPnlByAgent[agentId] ?? 0,
       epochsScored: row.epochs.length,
       epochsUnscored: (standings.unscoredByAgent[agentId] ?? []).length,
       epochsBelowFloor: (standings.belowFloorByAgent[agentId] ?? []).length,
@@ -404,10 +402,6 @@ function StandingTab({ standing }: { standing: CompetitionStanding }) {
             caps={false}
           />
         </div>
-        <Stat
-          label={t("agent.standing.netPnl")}
-          value={formatPnlUsdc(standing.netPnlUsdc)}
-        />
         <div style={{ display: "flex", alignItems: "flex-end", gap: "2px" }}>
           <Stat
             label={t("agent.standing.rounds")}
@@ -969,23 +963,23 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
             <StatCard
               label={t("agent.stat.pnl")}
               value={
-                agent.netPnlUsdc === null
+                agent.pnlUsdc === null
                   ? "—"
-                  : formatPnlUsdc(agent.netPnlUsdc)
+                  : formatPnlUsdc(agent.pnlUsdc)
               }
               // The card only tints its delta line, so the sign is echoed there to keep the
               // red/green signal -- the same shape the Max drawdown card uses.
               tone={
-                agent.netPnlUsdc === null
+                agent.pnlUsdc === null
                   ? undefined
-                  : agent.netPnlUsdc >= 0
+                  : agent.pnlUsdc >= 0
                     ? "success"
                     : "danger"
               }
               delta={
-                agent.netPnlUsdc === null
+                agent.pnlUsdc === null
                   ? undefined
-                  : formatPnlUsdc(agent.netPnlUsdc)
+                  : formatPnlUsdc(agent.pnlUsdc)
               }
             />
             <StatCard

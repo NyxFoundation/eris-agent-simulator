@@ -208,7 +208,7 @@ const en = {
   "agent.back": "← back",
   "agent.stat.score":
     "T (this epoch)",
-  "agent.stat.pnl": "PnL (USDC)",
+  "agent.stat.pnl": "PnL P (USDC)",
   "agent.stat.drawdown": "Max drawdown",
   "agent.standing.rank": "rank",
   "agent.standing.rankValue": "{r} of {n}",
@@ -1383,7 +1383,7 @@ const ja: Record<MessageKey, string> = {
   "agent.back": "← 戻る",
   "agent.stat.score":
     "得点（このエポック）",
-  "agent.stat.pnl": "損益 (USDC)",
+  "agent.stat.pnl": "損益 P (USDC)",
   "agent.stat.drawdown": "最大ドローダウン",
   "agent.standing.rank": "順位",
   "agent.standing.rankValue": "{n} 体中 {r} 位",

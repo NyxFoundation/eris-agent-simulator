@@ -684,7 +684,7 @@ export function StandingsPage() {
     ...regimes.map(() => "minmax(66px, 92px)"),
     ...(hasFlags ? ["56px"] : []),
     ...(details && hasActivity ? ["64px", "64px"] : []),
-    ...(narrow ? [] : ["104px"]),
+    ...(narrow || dayShown === null ? [] : ["104px"]),
     "34px",
   ].join(" ");
   const tableMinWidth = narrow
@@ -928,7 +928,6 @@ export function StandingsPage() {
                   </TipText>
                   <TipText>{t("home.info.columns")}</TipText>
                   {hasFlags && <TipText>{t("home.info.notes")}</TipText>}
-                  {!narrow && <TipText>{t("home.info.netPnl")}</TipText>}
                   {hasActivity && <TipText>{t("home.info.details")}</TipText>}
                   {hasParticipants && (
                     <TipText>{t("home.participantsNote")}</TipText>
@@ -1204,11 +1203,9 @@ export function StandingsPage() {
                           </span>
                         </>
                       )}
-                      {!narrow && (
+                      {!narrow && dayShown !== null && (
                         <span style={{ textAlign: "right" }}>
-                          {dayShown !== null
-                            ? t("home.col.dayReturn")
-                            : t("home.col.netPnl")}
+                          {t("home.col.dayReturn")}
                         </span>
                       )}
                       <span />
@@ -1344,9 +1341,6 @@ export function StandingsPage() {
                               </span>
                             </>
                           )}
-                          {/* Net PnL prices both ends at the run's final marks, so it has no value
-                              "at round k" — while the cursor is mid-competition the finished number
-                              is shown dimmed rather than under a round label. */}
                           {/* The day's return is the P its T was formed from, through the cursor's
                               round like the T beside it -- so it is not dimmed. */}
                           {!narrow && dayShown !== null && (
@@ -1363,23 +1357,6 @@ export function StandingsPage() {
                               {row.epochs[0] === undefined
                                 ? "—"
                                 : formatReturnPct(row.epochs[0].pnl)}
-                            </span>
-                          )}
-                          {!narrow && dayShown === null && (
-                            <span
-                              style={{
-                                textAlign: "right",
-                                font: "var(--text-xs) var(--font-mono)",
-                                color: scrubbing
-                                  ? "var(--text-disabled)"
-                                  : toneColor(
-                                      table.netPnlByAgent[row.id] ?? 0,
-                                    ),
-                              }}
-                            >
-                              {formatPnlUsdc(
-                                table.netPnlByAgent[row.id] ?? 0,
-                              )}
                             </span>
                           )}
                           <button

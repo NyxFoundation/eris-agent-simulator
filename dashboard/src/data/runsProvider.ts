@@ -583,6 +583,7 @@ function buildStandings(
   const pnlByAgent: Record<string, number> = {};
   const ends: Record<string, PracticeEnds> = {};
   const netPnl = new Map<string, number | null>();
+  const pUsdc = new Map<string, number>();
   const drawdown = new Map<string, Array<number | null>>();
   for (const agent of agents) {
     const values = valuesByAgent[agent.id] ?? [];
@@ -607,7 +608,10 @@ function buildStandings(
       const e = scenarioAgentEnds(agent, series);
       if (e !== undefined && p !== undefined) ends[agent.id] = e;
     }
-    if (p !== undefined && Number.isFinite(p)) pnlByAgent[agent.id] = p;
+    if (p !== undefined && Number.isFinite(p)) {
+      pnlByAgent[agent.id] = p;
+      pUsdc.set(agent.id, p);
+    }
     netPnl.set(agent.id, net);
     drawdown.set(agent.id, dd);
   }
@@ -628,6 +632,7 @@ function buildStandings(
       agent: agent.id,
       score: epoch.tByAgent[agent.id] ?? null,
       netPnlUsdc: netPnl.get(agent.id) ?? null,
+      pnlUsdc: pUsdc.get(agent.id) ?? null,
       unscored: agent.scored === false || !(agent.id in pnlByAgent),
       strategy: description,
       strategyCategory: categorize(agent.id, description),
@@ -639,7 +644,7 @@ function buildStandings(
   rows.sort(
     (a, b) =>
       (b.score ?? -Infinity) - (a.score ?? -Infinity) ||
-      (b.netPnlUsdc ?? -Infinity) - (a.netPnlUsdc ?? -Infinity),
+      (b.pnlUsdc ?? -Infinity) - (a.pnlUsdc ?? -Infinity),
   );
   return rows.map((row, i) => ({ ...row, rank: i + 1 }));
 }
@@ -1734,6 +1739,7 @@ export async function fetchAgentDetailSnapshot(
     strategy: standing.strategy,
     score: standing.score,
     netPnlUsdc: standing.netPnlUsdc,
+    pnlUsdc: standing.pnlUsdc,
     unscored: standing.unscored,
     maxDrawdownPercent: standing.maxDrawdownPercent,
     portfolioSeries,

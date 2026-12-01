@@ -91,9 +91,9 @@ function LeaderboardMiniRow({ row }: { row: AgentStanding }) {
   const isTop3 = row.rank <= 3;
   // Null = this run did not place the agent (no starting value), which is not a PnL of zero.
   const pnlColor =
-    row.netPnlUsdc === null
+    row.pnlUsdc === null
       ? "var(--text-disabled)"
-      : row.netPnlUsdc >= 0
+      : row.pnlUsdc >= 0
         ? "var(--success-text)"
         : "var(--danger-text)";
   return (
@@ -123,7 +123,7 @@ function LeaderboardMiniRow({ row }: { row: AgentStanding }) {
         {row.agent}
       </span>
       <span style={{ textAlign: "right", color: pnlColor }}>
-        {row.netPnlUsdc === null ? "—" : formatPnlUsdc(row.netPnlUsdc)}
+        {row.pnlUsdc === null ? "—" : formatPnlUsdc(row.pnlUsdc)}
       </span>
     </div>
   );
