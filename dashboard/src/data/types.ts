@@ -81,6 +81,11 @@ export interface AgentStanding {
    * Null for an agent this run did not place (no V_0 -- registered mid-way), which has no PnL here
    * rather than a PnL of zero. */
   netPnlUsdc: number | null;
+  /** P(a, s) of rules §4.4.1 in USDC, V_K − V_0 (through the cursor's round while replaying): the
+   * figure the epoch's T is formed from, so it orders with `score`. This is what the pages show as
+   * the run's PnL; `netPnlUsdc` (both ends at the final marks) is no longer displayed because it
+   * does not follow the ranking. Null for an agent this run did not place. */
+  pnlUsdc: number | null;
   /** True when the agent is in the record but not in this epoch's population (rules §4.4.2). */
   unscored: boolean;
   strategy: string;
@@ -405,6 +410,8 @@ export interface AgentDetail {
   score: number | null;
   /** Null when this epoch did not place the agent; see AgentStanding.netPnlUsdc. */
   netPnlUsdc: number | null;
+  /** P(a, s) in USDC; see AgentStanding.pnlUsdc. */
+  pnlUsdc: number | null;
   unscored: boolean;
   maxDrawdownPercent: number;
   /** Account value at each scored block — the same cross-sections the score is computed from.
