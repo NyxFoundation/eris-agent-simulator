@@ -178,7 +178,7 @@ function SchedulePanel({ now, locale }: { now: number; locale: Locale }) {
                 color: "var(--text-secondary)",
               }}
             >
-              {formatJstDay(next.milestone.day, locale)} ·{" "}
+              {formatJstDay(next.milestone.day, locale)}{" "}
               <span style={{ color: "var(--pink-300)" }}>
                 {whenLabel(next.daysLeft)}
               </span>
@@ -541,9 +541,10 @@ function RuleCard({
           {definition}
         </span>
       )}
+      {/* Sentences with numbers in them, not data columns: the UI face, not mono. */}
       <span
         style={{
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
           lineHeight: 1.6,
         }}
@@ -553,7 +554,7 @@ function RuleCard({
       <span
         style={{
           marginTop: "auto",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
         }}
       >
@@ -753,21 +754,26 @@ function TopStandingsTable({ now }: { now: number }) {
   // three things the bare table left the reader to guess.
   const done = completedOrdinals(data.competition, data.rounds).length;
   const planned = data.scenariosPlanned;
+  // What the number is and when it last changed, as a sentence. How much of the competition it
+  // covers moved into the race block below, where it is drawn rather than listed.
   const caption = [
     practice ? t("overview.top.whatPractice") : t("overview.top.whatOfficial"),
-    practice
-      ? done === 1
-        ? t("overview.top.spanDaysOne")
-        : t("overview.top.spanDays", { n: done })
-      : planned !== null && done < planned
-        ? t("overview.top.spanEpochs", { done, planned })
-        : t("overview.top.spanEpochsAll", { n: done }),
     data.updatedAtMs !== null
       ? t("overview.top.updated", { time: formatClock(data.updatedAtMs, locale) })
       : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(locale === "ja" ? "。" : ". ");
+  const nextStart = (() => {
+    if (planned === null || done >= planned) return null;
+    const scored = new Set(completedOrdinals(data.competition, data.rounds));
+    const upcoming = (data.competition.file.schedule ?? [])
+      .filter((e) => !scored.has(e.s) && typeof e.startsAt === "string")
+      .map((e) => Date.parse(e.startsAt as string))
+      .filter((ms) => Number.isFinite(ms) && ms > now - 60_000)
+      .sort((a, b) => a - b);
+    return upcoming[0] ?? null;
+  })();
   const scoredCount = (n: number) =>
     practice
       ? n === 1
@@ -797,6 +803,18 @@ function TopStandingsTable({ now }: { now: number }) {
         onClick: () => navigate("/standings"),
       }}
     >
+      {rows.length > 0 && (
+        <RaceLine
+          slots={planned ?? done}
+          done={done}
+          unit={practice ? t("overview.race.unitDays") : t("overview.race.unitEpochs")}
+          nextText={
+            nextStart !== null
+              ? t("overview.race.next", { time: formatClock(nextStart, locale) })
+              : null
+          }
+        />
+      )}
       {rows.length === 0 ? (
         <p
           style={{
@@ -812,6 +830,7 @@ function TopStandingsTable({ now }: { now: number }) {
         <div role="table" aria-label={title}>
           <div
             role="row"
+            className="top-grid"
             style={{
               ...TOP_GRID,
               padding: "8px 16px",
@@ -835,7 +854,7 @@ function TopStandingsTable({ now }: { now: number }) {
             <div
               role="row"
               key={row.id}
-              className="row-link"
+              className="row-link top-grid"
               onClick={() => navigate(`/agent/${encodeURIComponent(row.id)}`)}
               style={{
                 ...TOP_GRID,
@@ -886,6 +905,47 @@ function TopStandingsTable({ now }: { now: number }) {
         </div>
       )}
     </Panel>
+  );
+}
+
+/**
+ * How far through the week we are, drawn as the week itself: one equal box per planned epoch,
+ * filled once it is scored, the next one outlined, with the count ("18 / 60") above it. The
+ * operator dropped the earlier headline sentence about the leader; the table below already says it.
+ */
+function RaceLine({
+  slots,
+  done,
+  unit,
+  nextText,
+}: {
+  slots: number;
+  done: number;
+  unit: string;
+  nextText: string | null;
+}) {
+  const boxes = Math.max(slots, done);
+  return (
+    <div className="race">
+      <p className="race-count">
+        <span className="race-count-done">{done}</span>
+        {boxes > done && <span className="race-count-total"> / {boxes}</span>}
+        <span className="race-count-unit">{unit}</span>
+        {nextText && <span className="race-count-next">{nextText}</span>}
+      </p>
+      {boxes > 0 && (
+        <div className="race-track" aria-hidden="true">
+          {Array.from({ length: boxes }, (_, i) => (
+            <span
+              key={i}
+              className={
+                i < done ? "race-tick race-tick--done" : i === done ? "race-tick race-tick--next" : "race-tick"
+              }
+            />
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -1061,6 +1121,9 @@ export function OverviewPage() {
           </p>
         </header>
 
+        {/* The standings are what people come for during the live week: first, under the title. */}
+        <TopStandings now={now} />
+
         <SchedulePanel now={now} locale={locale} />
 
         <StepsPanel now={now} locale={locale} />
@@ -1119,8 +1182,6 @@ export function OverviewPage() {
             section="2"
           />
         </div>
-
-        <TopStandings now={now} />
 
         <LinksPanel locale={locale} />
       </main>

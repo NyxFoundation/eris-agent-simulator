@@ -18,21 +18,22 @@ export function SiteFooter() {
         flexWrap: "wrap",
         alignItems: "center",
         gap: "4px",
-        font: "var(--text-xs) var(--font-mono)",
-        color: "var(--text-disabled)",
+        font: "var(--text-xs) var(--font-sans)",
+        color: "var(--text-secondary)",
       }}
     >
-      <span>
-        {t("picker.readOnly")} · {t("picker.noSignIn")}
-      </span>
-      {mode.audience && (
+      {/* One fact, not three joined by dots: in the public view, that some of what an epoch in
+          progress holds is withheld (with the reason behind the "?"); elsewhere, that the page
+          is read-only. */}
+      {mode.audience ? (
         <span style={{ display: "inline-flex", alignItems: "center" }}>
-          {" · "}
           {t("mode.audienceBadge")}
           <InfoTip label={t("mode.audienceBadge")}>
             <TipText>{t("mode.audienceNote")}</TipText>
           </InfoTip>
         </span>
+      ) : (
+        <span>{t("picker.readOnly")}</span>
       )}
     </footer>
   );

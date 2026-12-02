@@ -228,6 +228,7 @@ export function WorldMap({
   return (
     <div
       ref={hostRef}
+      className="world-map"
       style={{ width: "100%", overflowX: "auto", overflowY: "hidden" }}
     >
       <WorldSprite />

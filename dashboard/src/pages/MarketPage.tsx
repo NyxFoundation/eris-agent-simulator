@@ -98,6 +98,7 @@ function LeaderboardMiniRow({ row }: { row: AgentStanding }) {
         : "var(--danger-text)";
   return (
     <div
+      className="row-link"
       onClick={() => navigate(`/agent/${row.agent}`)}
       style={{
         display: "grid",

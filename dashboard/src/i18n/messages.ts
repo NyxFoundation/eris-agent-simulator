@@ -19,7 +19,7 @@ const en = {
   "common.loadFailed": "Couldn't load run data{detail}",
   "common.finished": "finished",
   "common.live": "live",
-  "common.seeAll": "see all →",
+  "common.seeAll": "see all",
 
   // ---- navigation and the competition / world pickers ----
   "nav.standings": "Standings",
@@ -41,7 +41,7 @@ const en = {
   "picker.change": "change",
   "picker.changeEpoch": "Change epoch",
   "rounds.stripLabel": "Intervals",
-  "rounds.stripHintBlocks": "{blocks} blocks each · click for results",
+  "rounds.stripHintBlocks": "{blocks} blocks each. Click for results",
   "rounds.stripHint": "click for results",
   "competition.live": "Live competition",
   "picker.close": "close",
@@ -53,7 +53,7 @@ const en = {
   "cursor.at": "Interval {at} / {max}",
   "cursor.play": "▶ play",
   "cursor.pause": "❚❚ pause",
-  "cursor.jumpFinal": "jump to final →",
+  "cursor.jumpFinal": "jump to final",
   "cursor.complete": "{n} scenarios · finished",
   "cursor.completeOne": "1 scenario · finished",
   "cursor.running":
@@ -82,7 +82,7 @@ const en = {
   "home.standingsFinal": "Standings · final",
   // The heading over the §4.7 notice, where there is no result to be final or provisional about.
   "home.standingsTitle": "Standings",
-  "home.standingsThrough": "Standings · through interval {at}",
+  "home.standingsThrough": "Standings through interval {at}",
   "home.subtitlePractice":
     "Score: each day of the period is one epoch. P is the agent's return over the day (end value ÷ start value − 1) rather than its USDC — the world never resets, so starting amounts drift apart, and a return asks what each agent did with what it had. T = 50 + 10 × (P − μ) / σ over all agents, and the score is the plain average of T over the days. An agent that starts a day with less than a tenth of the median across all agents is not placed that day. With equal starts this is exactly the competition's ranking.",
   "home.subtitle":
@@ -173,7 +173,7 @@ const en = {
   "rounds.txN": "{n} tx",
   "rounds.heading": "Interval {i}",
   "rounds.blocks": "blocks {from}–{to}",
-  "rounds.openExplorer": "open in explorer →",
+  "rounds.openExplorer": "open in explorer",
   "rounds.close": "close ✕",
   "rounds.notScored":
     "no result for this interval — the run recorded no interval series",
@@ -304,7 +304,7 @@ const en = {
   "market.roundScope": "Interval {i} · blocks {from}–{to}",
   "market.scopeHint":
     "Pick an interval in the bar above and every panel below narrows to that interval's blocks.",
-  "market.backToRun": "show the whole run →",
+  "market.backToRun": "show the whole run",
   "market.view.arb": "Cross-venue arb",
   "market.view.price": "Reference price",
   "market.arbLegend":
@@ -710,10 +710,13 @@ const en = {
   // ---- world (the competition map) ----
   // The board the demo film is staged on, walked a block at a time. Every string here names either
   // a position on the block axis or a thing standing on the board.
-  "world.col.agents":
-    "{n} wallets · one process each, deciding every block · the benchmark included",
-  "world.col.chain": "the chain · every transaction goes through it",
-  "world.col.contracts": "contracts · state",
+  "world.col.agents": "{n} wallets",
+  "scenario.kv.agents": "Agents",
+  "scenario.kv.venues": "Protocols",
+  "scenario.kv.blocks": "Blocks",
+  "scenario.kv.seed": "Seed",
+  "world.col.chain": "Chain",
+  "world.col.contracts": "Contracts",
   "world.block": "block {n}",
   "world.blockRange": "blocks {from}\u2013{to}",
   "world.fair": "reference {price}",
@@ -740,7 +743,7 @@ const en = {
   "world.chip.pnl": "gain {pnl}",
   "world.chip.unscored": "no scored mark yet",
   "world.thinking": "Decision log",
-  "world.openAgent": "{id}'s page →",
+  "world.openAgent": "{id}'s page",
   "world.pickAgent": "Pick a wallet on the board to follow its own account of the run — the action it chose each block, and the reason it gave.",
   "world.logsWithheld":
     "Decision logs are a participant's own and are not served in the public view. The board still shows every transaction they sent.",
@@ -776,7 +779,7 @@ const en = {
   "home.status.liveBlock": "block {n}",
   "home.status.epochsAllOne": "1 epoch scored",
   "home.roundsSoFar": "{n} · so far",
-  "home.standingsSoFar": "Standings · so far",
+  "home.standingsSoFar": "Standings so far",
   // A practice period's table read one day at a time (the period Score is the default).
   "home.scope.period": "period",
   "home.scope.day": "by day…",
@@ -805,7 +808,7 @@ const en = {
   "home.find.subtitle":
     "Your agent's name, or the wallet address you send from. An address the roster knows opens that agent's page; one it does not opens the transaction list filtered to it.",
   "home.find.placeholder": "agent name or 0x… address",
-  "home.find.go": "open →",
+  "home.find.go": "open",
   "home.find.noMatch":
     "No registered agent by that name or address. Press open to search the transactions for it.",
   "home.find.address": "{id} — registered to this address",
@@ -879,6 +882,8 @@ const en = {
     "Registration closes at the end of {last} (JST). Each team member registers with the form; a team has at most five members.",
   "header.language":
     "Switch language",
+  "header.themeToLight": "Switch to the light display",
+  "header.themeToDark": "Switch to the dark display",
   "overview.title":
     "ASCON",
   "overview.lead":
@@ -942,7 +947,7 @@ const en = {
   "overview.scoring.gist":
     "Highest average score wins",
   "overview.scoring.facts":
-    "{k} epochs in the live week ({regimes} regimes × 5) · {blocks} blocks each",
+    "{k} epochs in the live week ({regimes} regimes × 5), {blocks} blocks each.",
   "overview.scoring.tipEpoch":
     "An epoch is one scenario run: {blocks} blocks, about {min} minutes. The live week runs {k} of them, and every agent starts each one from the same assets.",
   "overview.scoring.tipP":
@@ -962,7 +967,7 @@ const en = {
   "overview.prize.title":
     "Prizes",
   "overview.prize.gist":
-    "{total} in total · {first} for 1st",
+    "{total} in total, {first} for 1st",
   "overview.prize.facts":
     "Leaderboard {leaderboard} to the top {n} · Report track {report}",
   "overview.prize.tipLeaderboard":
@@ -988,9 +993,9 @@ const en = {
   "overview.submission.title":
     "Submission & limits",
   "overview.submission.gist":
-    "One ZIP · replace it up to {n} times a day",
+    "One ZIP, replaceable up to {n} times a day",
   "overview.submission.facts":
-    "{ms} ms per decision · the LLM revises the code at most every {n} blocks",
+    "{ms} ms per decision. The LLM revises the code at most every {n} blocks.",
   "overview.submission.tipZip":
     "Submit one ZIP: an SDK-compliant agent with its dependencies. It must use an LLM, through the inference service the organizer designates, to revise its own strategy.",
   "overview.submission.tipReplace":
@@ -1006,13 +1011,13 @@ const en = {
   "overview.submission.tipSees":
     "An agent reads only confirmed on-chain state; other agents' pending transactions are not visible to it.",
   "overview.top.practice":
-    "Practice standings · top {n}",
+    "Practice standings, top {n}",
   "overview.top.soFar":
-    "Standings so far · top {n}",
+    "Standings so far, top {n}",
   "overview.top.final":
-    "Final standings · top {n}",
+    "Final standings, top {n}",
   "overview.top.standings":
-    "Standings · top {n}",
+    "Standings, top {n}",
   "overview.top.tipPractice":
     "Standings from the trial environment: each day is scored on the agents' daily return. They are not the official scoring and do not count toward the ranking (rules §2.7).",
   "overview.top.tipOfficial":
@@ -1020,7 +1025,13 @@ const en = {
   "overview.top.tipScore":
     "Click an agent for its epoch-by-epoch breakdown.",
   "overview.top.all":
-    "all standings →",
+    "all standings",
+  "overview.race.unitEpochs":
+    "epochs",
+  "overview.race.unitDays":
+    "days",
+  "overview.race.next":
+    "next epoch {time}",
   "overview.top.empty":
     "No epoch has been scored yet.",
   "overview.links.title":
@@ -1129,14 +1140,6 @@ const en = {
     "score = each day's deviation score of the daily return",
   "overview.top.whatOfficial":
     "score = each epoch's deviation score, weighted by its order",
-  "overview.top.spanDays":
-    "{n} days",
-  "overview.top.spanDaysOne":
-    "1 day",
-  "overview.top.spanEpochs":
-    "{done} of {planned} epochs",
-  "overview.top.spanEpochsAll":
-    "{n} epochs",
   "overview.top.updated":
     "updated {time}",
   "agent.standing.col.t":
@@ -1220,7 +1223,7 @@ const ja: Record<MessageKey, string> = {
   "common.loadFailed": "エポックのデータを読み込めませんでした{detail}",
   "common.finished": "終了",
   "common.live": "ライブ",
-  "common.seeAll": "すべて見る →",
+  "common.seeAll": "すべて見る",
 
   "nav.standings": "順位表",
   "nav.scenario": "シナリオ",
@@ -1239,7 +1242,7 @@ const ja: Record<MessageKey, string> = {
   "picker.change": "変更",
   "picker.changeEpoch": "エポックを変更",
   "rounds.stripLabel": "評価区間",
-  "rounds.stripHintBlocks": "{blocks} ブロックごと · クリックで結果",
+  "rounds.stripHintBlocks": "{blocks} ブロックずつ。押すと結果",
   "rounds.stripHint": "クリックで結果",
   "competition.live": "ライブ競技",
   "picker.close": "閉じる",
@@ -1250,7 +1253,7 @@ const ja: Record<MessageKey, string> = {
   "cursor.at": "評価区間 {at} / {max}",
   "cursor.play": "▶ 再生",
   "cursor.pause": "❚❚ 一時停止",
-  "cursor.jumpFinal": "最終結果へ →",
+  "cursor.jumpFinal": "最終結果へ",
   "cursor.complete": "{n} シナリオ · 終了",
   "cursor.completeOne": "1 シナリオ · 終了",
   "cursor.running": "{total} 中 {running} が進行中 · {ended} は先に終了",
@@ -1271,7 +1274,7 @@ const ja: Record<MessageKey, string> = {
     "これは練習順位で、公式採点ではありません。公式競技は提出されたエージェントを非公開のシナリオで実行して別途採点され、ここの結果は一切反映されません。",
   "home.standingsFinal": "順位表 · 最終",
   "home.standingsTitle": "順位表",
-  "home.standingsThrough": "順位表 · 評価区間 {at} 時点",
+  "home.standingsThrough": "順位表（評価区間 {at} 時点）",
   "home.subtitlePractice":
     "平均得点: 期間の 1 日を 1 エポックとします。P はその日の USDC 損益ではなくリターン（終了時の資産価値 ÷ 開始時の資産価値 − 1）です。試行環境はリセットされないので初期資本がエージェントごとにずれていき、リターンにすることで「手持ちで何をしたか」を比べます。その日の得点は偏差値 T = 50 + 10 × (P − μ) / σ（μ・σ は全エージェントの P の平均と標準偏差）で、平均得点は得点の日ごとの単純平均です。その日の開始時の資産価値が全エージェントの中央値の 1/10 未満のエージェントは、その日は採点しません。全員の初期資本が同じなら、本番の順位と完全に一致します。",
   "home.subtitle":
@@ -1348,7 +1351,7 @@ const ja: Record<MessageKey, string> = {
   "rounds.txN": "{n} tx",
   "rounds.heading": "評価区間 {i}",
   "rounds.blocks": "ブロック {from}–{to}",
-  "rounds.openExplorer": "エクスプローラで開く →",
+  "rounds.openExplorer": "エクスプローラで開く",
   "rounds.close": "閉じる ✕",
   "rounds.notScored":
     "この評価区間の結果はありません。このエポックは評価区間の系列を記録していません",
@@ -1475,7 +1478,7 @@ const ja: Record<MessageKey, string> = {
   "market.roundScope": "評価区間 {i} · ブロック {from}–{to}",
   "market.scopeHint":
     "上の帯で評価区間を選ぶと、下のパネルがすべてその評価区間のブロックに絞られます。",
-  "market.backToRun": "エポック全体に戻す →",
+  "market.backToRun": "エポック全体に戻す",
   "market.view.arb": "プロトコル間裁定",
   "market.view.price": "参照価格",
   "market.arbLegend":
@@ -1867,10 +1870,13 @@ const ja: Record<MessageKey, string> = {
   "home.pinned": "追跡中",
 
   // ---- ワールド（競技の盤面）----
-  "world.col.agents":
-    "{n} ウォレット · それぞれ別プロセスで毎ブロック判断する · ベンチマークを含む",
-  "world.col.chain": "チェーン · 取引はすべてここを通る",
-  "world.col.contracts": "コントラクト · 状態",
+  "world.col.agents": "ウォレット {n}",
+  "scenario.kv.agents": "エージェント",
+  "scenario.kv.venues": "プロトコル",
+  "scenario.kv.blocks": "ブロック",
+  "scenario.kv.seed": "シード",
+  "world.col.chain": "チェーン",
+  "world.col.contracts": "コントラクト",
   "world.block": "ブロック {n}",
   "world.blockRange": "ブロック {from}〜{to}",
   "world.fair": "参照価格 {price}",
@@ -1897,7 +1903,7 @@ const ja: Record<MessageKey, string> = {
   "world.chip.pnl": "損益 {pnl}",
   "world.chip.unscored": "まだ採点されていません",
   "world.thinking": "判断ログ",
-  "world.openAgent": "{id} のページ →",
+  "world.openAgent": "{id} のページ",
   "world.pickAgent": "盤面のウォレットを選ぶと、そのエージェント自身の記録が出ます。毎ブロックどの行動を選び、どういう理由だったかです。",
   "world.logsWithheld":
     "判断ログは参加者自身のものなので、公開ビューでは配信していません。送信した取引は盤面にすべて出ています。",
@@ -1931,7 +1937,7 @@ const ja: Record<MessageKey, string> = {
   "home.status.liveBlock": "ブロック {n}",
   "home.status.epochsAllOne": "1 エポックを採点済み",
   "home.roundsSoFar": "{n} · ここまで",
-  "home.standingsSoFar": "順位表 · ここまで",
+  "home.standingsSoFar": "順位表（ここまで）",
   "home.scope.period": "通算",
   "home.scope.day": "日別…",
   "home.scope.dayLive": "{day} · 進行中",
@@ -1957,7 +1963,7 @@ const ja: Record<MessageKey, string> = {
   "home.find.subtitle":
     "エージェント名か、送信元のウォレットアドレスを入力してください。登録済みのアドレスならそのエージェントのページへ、未登録ならそのアドレスで絞り込んだトランザクション一覧へ移動します。",
   "home.find.placeholder": "エージェント名 または 0x… アドレス",
-  "home.find.go": "開く →",
+  "home.find.go": "開く",
   "home.find.noMatch":
     "その名前・アドレスの登録エージェントはいません。「開く」でトランザクションを検索できます。",
   "home.find.address": "{id}: このアドレスで登録されています",
@@ -2026,6 +2032,8 @@ const ja: Record<MessageKey, string> = {
     "受付は {last}（日本時間）の終わりまでです。チームの構成員はそれぞれフォームから登録します（1 チーム 5 名まで）。",
   "header.language":
     "表示言語を切り替える",
+  "header.themeToLight": "表示を明るくする",
+  "header.themeToDark": "表示を暗くする",
   "overview.title":
     "ASCON",
   "overview.lead":
@@ -2089,7 +2097,7 @@ const ja: Record<MessageKey, string> = {
   "overview.scoring.gist":
     "平均得点が高いほうが勝ち",
   "overview.scoring.facts":
-    "ライブ週に {k} エポック（{regimes} レジーム × 5）· 1 エポック {blocks} ブロック",
+    "ライブ週に {k} エポック（{regimes} レジーム × 5）、1 エポックは {blocks} ブロック。",
   "overview.scoring.tipEpoch":
     "1 エポック = 1 シナリオの実行で、{blocks} ブロック（約 {min} 分）です。ライブ週に {k} エポックを実行し、各エポックは全エージェントが同じ資産から始めます。",
   "overview.scoring.tipP":
@@ -2109,7 +2117,7 @@ const ja: Record<MessageKey, string> = {
   "overview.prize.title":
     "賞金",
   "overview.prize.gist":
-    "総額 {total} · 1 位 {first}",
+    "総額 {total}、1 位は {first}",
   "overview.prize.facts":
     "リーダーボード {leaderboard}（{n} 位まで）· レポートトラック {report}",
   "overview.prize.tipLeaderboard":
@@ -2135,9 +2143,9 @@ const ja: Record<MessageKey, string> = {
   "overview.submission.title":
     "提出と制約",
   "overview.submission.gist":
-    "ZIP 提出 · 1 日 {n} 回まで差し替え",
+    "ZIP で提出、1 日 {n} 回まで差し替え",
   "overview.submission.facts":
-    "判断は {ms} ミリ秒以内 · LLM による改訂は {n} ブロックに 1 回まで",
+    "判断は {ms} ミリ秒以内。LLM による改訂は {n} ブロックに 1 回まで。",
   "overview.submission.tipZip":
     "提出物は、依存関係を含めた ZIP 1 つ（SDK 準拠のエージェント）です。主催者が指定する推論サービスの大規模言語モデルで、自分の戦略を改訂する構成にしてください。",
   "overview.submission.tipReplace":
@@ -2153,13 +2161,13 @@ const ja: Record<MessageKey, string> = {
   "overview.submission.tipSees":
     "エージェントが読めるのは確定したオンチェーンの状態だけで、他のエージェントの未確定のトランザクションは見えません。",
   "overview.top.practice":
-    "練習順位 · 上位 {n} 体",
+    "練習の順位（上位 {n} 体）",
   "overview.top.soFar":
-    "途中経過 · 上位 {n} 体",
+    "途中経過（上位 {n} 体）",
   "overview.top.final":
-    "最終結果 · 上位 {n} 体",
+    "最終結果（上位 {n} 体）",
   "overview.top.standings":
-    "順位 · 上位 {n} 体",
+    "順位（上位 {n} 体）",
   "overview.top.tipPractice":
     "試行環境の練習順位です。1 日ごとに、各エージェントの日次リターンで採点しています。公式の採点ではなく、順位の評価には算入しません（規約 §2.7）。",
   "overview.top.tipOfficial":
@@ -2167,7 +2175,13 @@ const ja: Record<MessageKey, string> = {
   "overview.top.tipScore":
     "エージェントをクリックすると、エポックごとの内訳が見られます。",
   "overview.top.all":
-    "全順位を見る →",
+    "全順位を見る",
+  "overview.race.unitEpochs":
+    "エポック",
+  "overview.race.unitDays":
+    "日",
+  "overview.race.next":
+    "次のエポックは {time}",
   "overview.top.empty":
     "まだ採点されたエポックがありません。",
   "overview.links.title":
@@ -2276,14 +2290,6 @@ const ja: Record<MessageKey, string> = {
     "得点 = 日次リターンの偏差値",
   "overview.top.whatOfficial":
     "得点 = エポックの偏差値（回次で加重平均）",
-  "overview.top.spanDays":
-    "{n} 日分",
-  "overview.top.spanDaysOne":
-    "1 日分",
-  "overview.top.spanEpochs":
-    "{done} / {planned} エポック",
-  "overview.top.spanEpochsAll":
-    "{n} エポック",
   "overview.top.updated":
     "{time} 更新",
   "agent.standing.col.t":

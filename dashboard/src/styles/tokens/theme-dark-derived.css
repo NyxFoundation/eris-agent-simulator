@@ -1,0 +1,115 @@
+/* Dark mode, derived from light mode (the light palette is the source of truth).
+
+   Method: every colour light mode sets (theme-light-mode.css) was converted to OKLCH and given a
+   dark counterpart for the same role: same hue, chroma x0.85 (x0.70-0.75 for the red, the pink
+   text and the switch's middle stop, which vibrate on a dark page), lightness mirrored to a role
+   target -- page and surfaces 0.13-0.27, primary text 0.945 (not pure white), secondary text 0.775,
+   links 0.815, accents 0.74-0.78, gains / losses / warnings 0.76-0.84. Where light mode has no
+   equivalent, dark-mode practice: surfaces step UP in lightness with elevation (canvas 0.150 <
+   panel 0.185 < raised 0.220 < overlay 0.265), shadows weaker but still offset. The canvas stays
+   plain (no grid, no glow): the grid is light-only. Contrast is checked against the translucent
+   panel as it renders over the canvas (#120F16): body text 16.1:1, secondary 9.2:1, links 10.5:1,
+   gains 10.6:1, losses 8.4:1, warnings 11.6:1.
+
+   Scoped to html:not([data-theme="light"]) so html[data-theme="light"] (theme-light-mode.css)
+   stays exactly as it was, and loaded after theme-eris.css so these values win in dark. */
+html:not([data-theme="light"]){
+color-scheme:dark;
+--bg-canvas:#0D0911;
+--bg-sunken:#09060C;
+--bg-surface:#141118;
+--bg-surface-raised:#1C1921;
+--bg-surface-overlay:#27232C;
+--border-subtle:rgba(216,200,230,0.12);
+--border-default:rgba(216,200,230,0.2);
+--border-strong:#797181;
+--border-focus:#C19BCA;
+--text-primary:#F0EAF7;
+--text-secondary:#BBB1C5;
+--text-tertiary:#BBB1C5;
+--text-disabled:#6D6575;
+--text-on-accent:#0D0911;
+--text-link:#D2B7DF;
+--text-link-hover:#E7D7F2;
+--accent-primary:#B99FC7;
+--accent-primary-hover:#C7B7D1;
+--accent-primary-active:#D2B7DF;
+--accent-secondary:#D2B7DF;
+--accent-muted:color-mix(in oklch,#C19BCA 16%,#141118);
+--info:#D2B7DF;
+--info-bg:color-mix(in oklch,#C19BCA 16%,#141118);
+--focus-ring:0 0 0 2px var(--bg-canvas),0 0 0 4px #C19BCA;
+--pink-500:#E69BD1;
+--pink-300:#FFB2E3;
+--purple-200:#D0AFE2;
+--glass-bg:rgba(20,17,24,0.72);
+--glass-bg-strong:rgba(13,9,17,0.84);
+--glass-border:rgba(216,200,230,0.16);
+--hairline:rgba(240,234,247,0.28);
+--grid-line:rgba(232,218,242,0.05);
+--shadow-sm:0 1px 2px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.22);
+--shadow-md:0 2px 4px rgba(0,0,0,.30),0 8px 24px rgba(0,0,0,.26);
+--shadow-lg:0 4px 8px rgba(0,0,0,.32),0 16px 40px rgba(0,0,0,.34);
+--shadow-glow:var(--shadow-sm);
+--green-500:#8AD1A1;
+--green-300:#8AD1A1;
+--red-500:#F39386;
+--red-300:#F39386;
+--amber-300:#EDC389;
+--success:#8AD1A1;
+--success-text:#8AD1A1;
+--success-bg:color-mix(in oklch,#8AD1A1 12%,#141118);
+--danger:#F39386;
+--danger-text:#F39386;
+--danger-bg:color-mix(in oklch,#F39386 11%,#141118);
+--warning:#EDC389;
+--warning-text:#EDC389;
+--warning-bg:color-mix(in oklch,#EDC389 12%,#141118);
+}
+html:not([data-theme="light"]) ::selection{background:#5C406B;color:#F0EAF7;}
+
+/* Surfaces: translucent panels and bars over the plain canvas (light: white over the grid). */
+html:not([data-theme="light"]) .glass-panel{background:var(--glass-bg) !important;border:1px solid var(--glass-border) !important;box-shadow:var(--shadow-sm);}
+html:not([data-theme="light"]) .glass-bar{background:var(--glass-bg-strong) !important;border-bottom:1px solid var(--glass-border) !important;box-shadow:none;}
+html:not([data-theme="light"]) header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html:not([data-theme="light"]) .glass-panel{background:#131017 !important;}
+  html:not([data-theme="light"]) .glass-bar{background:#0D0911 !important;}
+}
+
+/* Controls, mirrored from light: outlined interval buttons on the raised surface, done ones tinted,
+   the selected one solid (light: deep purple with white digits -> dark: light purple with dark
+   digits, as a primary-tone pair). */
+html:not([data-theme="light"]) .seg{background:rgba(28,25,33,.72);}
+html:not([data-theme="light"]) .seg:hover{background:var(--bg-surface-overlay);}
+html:not([data-theme="light"]) .seg:focus-visible{outline-color:#C19BCA;}
+html:not([data-theme="light"]) .seg--done{background:color-mix(in oklch,#B99FC7 18%,#141118);border-color:color-mix(in oklch,#B99FC7 36%,#141118);color:#D2B7DF;}
+html:not([data-theme="light"]) .seg--upcoming{background:transparent;}
+html:not([data-theme="light"]) .seg-fill{background:color-mix(in oklch,#E69BD1 38%,#141118);}
+html:not([data-theme="light"]) .seg--selected,html:not([data-theme="light"]) .seg--selected:hover{background:#D2B7DF;border-color:#D2B7DF;color:#0D0911;}
+html:not([data-theme="light"]) .cseg{background:rgba(28,25,33,.72) !important;}
+html:not([data-theme="light"]) .cseg:hover{background:var(--bg-surface-overlay) !important;}
+html:not([data-theme="light"]) .cseg--past{background:color-mix(in oklch,#B99FC7 24%,#141118) !important;}
+html:not([data-theme="light"]) .cseg--current{background:#D2B7DF !important;border-color:#D2B7DF !important;}
+html:not([data-theme="light"]) .cseg:focus-visible{outline-color:#C19BCA;}
+
+/* The epoch switch: light's three-stop gradient mirrored (each stop to its dark lightness), dark
+   text on it as the primary-tone pair; no veil needed. Text contrast 7.7-12.6:1 across the stops. */
+html:not([data-theme="light"]) .world-switch:focus-visible{outline-color:#C19BCA;}
+html:not([data-theme="light"]) .glass-bar button:not(.seg):not(.cseg):not(.world-switch){background:rgba(28,25,33,.8);}
+html:not([data-theme="light"]) .glass-bar button:not(.seg):not(.cseg):not(.world-switch):hover{background:var(--bg-surface-overlay) !important;}
+html:not([data-theme="light"]) .glass-bar button:not(.seg):not(.cseg):not(.world-switch):focus-visible{outline-color:#C19BCA;}
+
+/* Status pills (outlined) and gains / losses. */
+html:not([data-theme="light"]) .badge--accent{color:#D2B7DF !important;}
+html:not([data-theme="light"]) .badge--success{color:#8AD1A1 !important;}
+html:not([data-theme="light"]) .badge--danger{color:#F39386 !important;}
+html:not([data-theme="light"]) .badge--warning{color:#EDC389 !important;}
+
+/* Rows that open something: light's logo-purple tint and left marker, mirrored. */
+html:not([data-theme="light"]) .row-link:hover{background:rgba(207,169,206,.12) !important;box-shadow:inset 3px 0 0 #CFA9CE;}
+/* The canvas grid, paired with light mode's (operator, 12/2: light has it, so dark should too).
+   Light draws rgba(74,52,92,.06) lines on #FDFBFD; dark mirrors that to a pale lavender line at
+   about the same visible strength on #0D0911. Same 48px pitch, fixed to the viewport. */
+html:not([data-theme="light"]) .app-canvas{background-color:var(--bg-canvas) !important;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important;background-size:48px 48px !important;background-attachment:fixed !important;}
+

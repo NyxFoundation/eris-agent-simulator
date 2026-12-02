@@ -292,7 +292,10 @@ export function WorldTimeline({
           ))}
         </div>
 
+        {/* Where the cursor is in the epoch; the keyboard shortcuts are a tooltip, not a caption
+            under every board. */}
         <span
+          title={t("world.keys")}
           style={{
             marginLeft: "auto",
             font: "var(--text-xs) var(--font-mono)",
@@ -300,12 +303,12 @@ export function WorldTimeline({
             textAlign: "right",
           }}
         >
-          {frame && frame.round > 0
-            ? t("world.inRound", { n: frame.round })
-            : ""}
-          {frame ? ` · ${frame.clock}` : ""}
-          {" · "}
-          {t("world.keys")}
+          {[
+            frame && frame.round > 0 ? t("world.inRound", { n: frame.round }) : null,
+            frame ? frame.clock : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
       </div>
     </div>

@@ -14,8 +14,14 @@
 --shadow-sm:0 1px 2px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.22);
 --shadow-md:0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.3);
 --shadow-glow:var(--shadow-sm);
-/* Tertiary text one step lighter, so captions on the translucent surfaces clear 4.5:1. */
---text-tertiary:var(--gray-300);
+/* Two text greys, not three: primary and one secondary. The third level (tertiary) read as
+   "fine print everywhere"; it now matches secondary, and only disabled text is dimmer. */
+--text-tertiary:var(--text-secondary);
+/* Reading sizes. The smallest step carried every label, note and status line at 12px, and that
+   wall of fine print is most of what made the pages look generated. Labels and notes are 13px,
+   UI text 14px, body 15px; 12px is left to true captions (axis ticks, footnotes) set in px. */
+--text-xs:13px;
+--text-sm:14px;
 --font-sans:'Geist','LINE Seed JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
 --font-display:'Quicksand','LINE Seed JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
 }
@@ -37,8 +43,8 @@ h1{font-family:var(--font-display) !important;font-weight:500 !important;font-si
    element. */
 /* Plain canvas (operator's trial, 12/2): no background light and no grid; the panels stay translucent over the flat --bg-canvas. */
 .app-canvas{background-image:none !important;background-color:var(--bg-canvas);}
-.glass-panel{background:var(--glass-bg) !important;border:1px solid var(--glass-border) !important;border-radius:var(--radius-lg) !important;box-shadow:inset 0 1px 0 rgba(255,240,250,.07),var(--shadow-sm);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
-.glass-bar{background:var(--glass-bg-strong) !important;border-bottom:1px solid var(--glass-border) !important;box-shadow:inset 0 1px 0 rgba(255,240,250,.06);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
+.glass-panel{background:var(--glass-bg) !important;border:1px solid var(--glass-border) !important;border-radius:var(--radius-lg) !important;box-shadow:var(--shadow-sm);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
+.glass-bar{background:var(--glass-bg-strong) !important;border-bottom:1px solid var(--glass-border) !important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
 header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass-panel{background:var(--bg-surface) !important;}
@@ -71,8 +77,6 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
 
 /* The epoch switch is the page's primary action: erisnet's one gradient button, logo purple to
    logo pink. A 36% veil of the canvas sits over the gradient so white text keeps 4.5:1 across it. */
-.world-switch{background:linear-gradient(rgba(14,12,17,.36),rgba(14,12,17,.36)),linear-gradient(90deg,#805880 0%,#D898C8 100%) !important;border:1px solid rgba(216,152,200,.6) !important;color:#fff !important;border-radius:var(--radius-sm) !important;box-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3);text-shadow:0 1px 1px rgba(0,0,0,.25);}
-.world-switch:hover{filter:brightness(1.08);color:#fff !important;background:linear-gradient(rgba(14,12,17,.36),rgba(14,12,17,.36)),linear-gradient(90deg,#805880 0%,#D898C8 100%) !important;}
 .world-switch:focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
 /* Every other button on the bars: outlined, the same height. */
 .glass-bar button:not(.seg):not(.cseg):not(.world-switch){border:1px solid var(--border-default) !important;border-radius:var(--radius-sm) !important;background:rgba(28,24,34,.8);color:var(--text-primary);min-height:28px;font-family:var(--font-sans) !important;cursor:pointer;}
@@ -80,7 +84,7 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
 .glass-bar button:not(.seg):not(.cseg):not(.world-switch):focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
 
 /* Status pills, outlined like erisnet's OK / PEND / REVERT: a thin border in the tone, no fill. */
-.badge{background:transparent !important;border:1px solid currentColor;border-radius:3px !important;padding:2px 7px !important;font-family:var(--font-mono) !important;text-transform:uppercase !important;letter-spacing:.06em !important;line-height:1.3;}
+.badge{background:transparent !important;border:1px solid currentColor;border-radius:999px !important;padding:1px 9px !important;font-family:var(--font-sans) !important;font-weight:500;text-transform:none !important;letter-spacing:0 !important;line-height:1.4;}
 .badge--success{color:var(--green-300) !important;}
 .badge--danger{color:var(--red-300) !important;}
 .badge--warning{color:var(--amber-300) !important;}
@@ -90,3 +94,24 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
    thirty two-digit labels no longer fit and ran into each other. There the numbers go (the title
    still names each interval) and the buttons sit closer, still one press target each. */
 @media (max-width:900px){.seg-strip--many{gap:2px;padding:6px;}.seg-strip--many .seg-num{display:none;}.seg-strip--many .seg{border-radius:3px;}}
+/* The scenario board is laid out to fixed chip widths (worldLayout.ts): it keeps the old sizes so
+   long agent names and balances still fit their chips. */
+.world-map{--text-xs:12px;--text-sm:13px;}
+
+/* The race block on the overview's standings card: the landing page's one emphatic element. The
+   headline is set in the display face at reading-distance size; the week is drawn as its epochs. */
+.race{padding:18px 16px 14px;border-bottom:1px solid var(--border-subtle);}
+.race-count{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;color:var(--text-secondary);font:var(--text-sm) var(--font-sans);}
+.race-count-done{font:600 28px/1 var(--font-mono);color:var(--text-primary);font-variant-numeric:tabular-nums;}
+.race-count-total{font:500 18px/1 var(--font-mono);color:var(--text-secondary);font-variant-numeric:tabular-nums;margin-left:-4px;}
+.race-count-next{margin-left:12px;}
+.race-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(4px,14px);justify-content:start;gap:3px;}
+.race-tick{display:block;height:14px;border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1px var(--border-strong);}
+.race-tick--done{background:var(--purple-300, #b89ccf);box-shadow:none;}
+.race-tick--next{box-shadow:inset 0 0 0 1.5px var(--pink-500);}
+@media (max-width:600px){.race-track{gap:1px;}}
+/* The epoch switch in both modes (operator, 12/2): no gradient, glow or depth, but still the one
+   control on the bar that reads as primary: a light tint of the link colour, a link-colour border
+   and semibold text; the tint deepens under the pointer or while its menu is open. */
+.world-switch{background:color-mix(in oklch,var(--text-link) 14%,transparent) !important;border:1px solid var(--text-link) !important;border-radius:var(--radius-sm) !important;color:var(--text-link) !important;box-shadow:none !important;text-shadow:none !important;filter:none !important;font-weight:600 !important;}
+.world-switch:hover,.world-switch[aria-expanded="true"]{background:color-mix(in oklch,var(--text-link) 24%,transparent) !important;border-color:var(--text-link) !important;color:var(--text-link-hover) !important;filter:none !important;}

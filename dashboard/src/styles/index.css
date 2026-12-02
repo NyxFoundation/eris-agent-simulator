@@ -9,6 +9,9 @@
 @import './tokens/layout.css';
 /* Variant B last, so its font and palette values win over the token files above. */
 @import './tokens/theme-eris.css';
+/* Light mode, opt-in from the header: every value scoped under html[data-theme="light"]. */
+@import './tokens/theme-dark-derived.css';
+@import './tokens/theme-light-mode.css';
 
 /* Rows that navigate somewhere: inline styles cannot express :hover, so the one hover
    affordance lives here. */
@@ -16,7 +19,10 @@
   cursor: pointer;
 }
 .row-link:hover {
-  background: var(--bg-surface-raised);
+  /* !important: some rows (the scenario board's wallet chips, a pinned standings row) set their own
+     inline background, which otherwise hid the hover entirely. */
+  background: color-mix(in oklch, var(--text-link) 10%, var(--bg-surface-raised)) !important;
+  box-shadow: inset 3px 0 0 var(--text-link);
 }
 
 @keyframes marker-pulse {
@@ -35,3 +41,64 @@
    :focus-visible, and it is the one control on that bar people come to the page to use. */
 .world-switch:hover{background:color-mix(in oklch, var(--text-link) 22%, transparent) !important;color:var(--text-link-hover) !important;}
 .world-switch:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+
+/* The header (SiteHeader): inline styles cannot carry :hover or :focus-visible. Each nav item
+   lights up under the pointer, in both modes, so the bar reads as a row of places to go; the
+   language and light/dark buttons share one hover. */
+.nav-link{transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard);}
+.nav-link:hover{color:var(--text-primary) !important;background:color-mix(in oklch,var(--text-link) 14%,transparent);}
+.nav-link:focus-visible{outline:2px solid var(--pink-300);outline-offset:-2px;}
+.header-btn{transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard);}
+.header-btn:hover{border-color:var(--pink-500) !important;background:color-mix(in oklch,var(--text-link) 14%,transparent) !important;}
+.header-btn:focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.nav-link,.header-btn{transition:none;}}
+
+/* Selects (design-system/Select): they sat on the sunken colour with a faint border and read as
+   static text (operator, 12/2, on the explorer's scope picker). Raised surface, a link-tinted
+   border, and a pointer state. */
+.ui-select{cursor:pointer;transition:border-color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard);}
+.ui-select:hover:not(:disabled){border-color:var(--text-link) !important;background:color-mix(in oklch,var(--text-link) 8%,var(--bg-surface-raised)) !important;}
+.ui-select:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.ui-select{transition:none;}}
+
+/* The standings' scenario list on a phone (StandingsPage ScenarioRow): four columns left the
+   events column 13px wide, so "予定なし" wrapped one character per line and each row grew to 88px.
+   Under 640px the first three columns share the width and the events go on their own line. */
+@media (max-width:640px){
+  .scn-grid{grid-template-columns:minmax(0,1.2fr) 64px minmax(0,1.3fr) !important;row-gap:4px;white-space:nowrap;}
+  .scn-events{white-space:normal;}
+  .scn-events{grid-column:1/-1;}
+  .scn-events-head{display:none;}
+}
+
+/* The score chart (ScoreRaceChart) on a phone: keep the drawing at a readable width and let it
+   scroll sideways instead of shrinking its labels to ~4px. */
+@media (max-width:640px){.score-race-scroll{overflow-x:auto;}.score-race-scroll>svg{min-width:640px;}}
+
+/* Hover for everything else that can be clicked (operator, 12/3: "anything that is a link but shows
+   no change under the pointer"). An audit of every page in both modes found text links, small
+   buttons (the "?" tips, panel actions, filters, tabs, chart legend), clickable spans (back links,
+   the block-axis toggle) and the score chart's lines and labels with no visible change. One
+   treatment per kind, shared rather than per element:
+   - text links: the link-hover colour and an underline;
+   - buttons: the same tint as the header (.header-btn / .nav-link), border in the link colour
+     where there is one;
+   - inline clickable text (span/div with cursor: pointer): link-hover colour and underline;
+   - the score chart: a thicker line, a link-coloured label.
+   Controls with their own hover (header, interval buttons, epoch switch, rows) are left out. */
+a[href]:not(.nav-link):not(.brand-link):hover{color:var(--text-link-hover) !important;text-decoration:underline;text-underline-offset:3px;}
+.brand-link{transition:opacity var(--duration-fast) var(--ease-standard);}
+.brand-link:hover{opacity:.78;}
+button:not(:disabled):not(.seg):not(.cseg):not(.world-switch):not(.header-btn):not(.theme-toggle):hover{background-color:color-mix(in oklch,var(--text-link) 14%,transparent) !important;border-color:var(--text-link) !important;color:var(--text-link-hover) !important;}
+button:not(:disabled):not(.seg):not(.cseg):not(.world-switch):not(.header-btn):not(.theme-toggle):focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+span[style*="cursor: pointer"]:hover,div[style*="cursor: pointer"]:not(.row-link):hover{color:var(--text-link-hover) !important;text-decoration:underline;text-underline-offset:3px;}
+select:not(:disabled){cursor:pointer;}
+select:not(:disabled):hover{border-color:var(--text-link) !important;}
+svg path[style*="cursor: pointer"]:hover{stroke-width:3.5px;}
+svg text[style*="cursor: pointer"]:hover{fill:var(--text-link-hover);text-decoration:underline;}
+
+/* Overview top-5 table on a phone: the "scored" column (18 エポック) took the width the agent name
+   needed, so names were cut ("Active…") and the header wrapped. Under 640px it goes; every row
+   scores the same number of epochs, and the standings page keeps it. */
+@media (max-width:640px){.top-grid{grid-template-columns:28px minmax(0,1fr) 72px !important;}.top-grid>:nth-child(4){display:none;}}
+
