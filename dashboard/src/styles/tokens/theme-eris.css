@@ -1,0 +1,22 @@
+/* UI variant B (erisnet.xyz look): the light tokens in theme-light.css, plus the few raw palette
+   values the components use directly. Those were picked for a near-black canvas (pink-300 as text,
+   purple-200 as an icon colour) and read as almost white on #FDFBFD, so this variant moves them to
+   the same hues at a weight a light page can carry. */
+:root{
+--pink-500:#C46FAE;
+--pink-300:#A8478A;
+--purple-200:#7E5B91;
+--amber-300:#A86B12;
+/* Surfaces: translucent white over the canvas grid. */
+--glass-bg:rgba(255,255,255,0.62);
+--glass-bg-strong:rgba(255,255,255,0.78);
+--glass-border:rgba(74,52,92,0.14);
+--glass-blur:blur(10px) saturate(1.2);
+--hairline:rgba(27,22,33,0.82);
+--shadow-sm:0 1px 2px rgba(27,22,33,.05),0 2px 8px rgba(27,22,33,.05);
+--shadow-md:0 2px 4px rgba(27,22,33,.05),0 8px 24px rgba(27,22,33,.08);
+--shadow-glow:var(--shadow-sm);
+--text-secondary:#5E5468;
+--text-tertiary:#7A7083;
+}
+html{color-scheme:light;}

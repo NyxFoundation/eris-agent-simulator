@@ -106,7 +106,7 @@ function RoundSegment({
         position: "relative",
         cursor: "pointer",
         background:
-          interval.status === "upcoming" ? "var(--gray-900)" : "var(--bg-surface)",
+          interval.status === "upcoming" ? "var(--bg-sunken)" : "var(--bg-surface)",
         boxShadow: selected
           ? "inset 0 3px 0 var(--pink-300), inset 0 0 0 1px var(--pink-300)"
           : "inset 2px 0 0 var(--bg-canvas), inset 3px 0 0 var(--border-strong)",
