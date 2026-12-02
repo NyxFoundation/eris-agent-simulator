@@ -740,16 +740,8 @@ export function StandingsPage() {
                 </InfoTip>
               </span>
             )}
-            {/* Said once, behind the badge; saying it in three places at once said it in none
-                (issue #84 M). */}
-            {mode.audience && (
-              <span style={{ display: "inline-flex", alignItems: "center" }}>
-                <span style={BADGE}>{t("mode.audienceBadge")}</span>
-                <InfoTip label={t("mode.audienceBadge")}>
-                  <TipText>{t("mode.audienceNote")}</TipText>
-                </InfoTip>
-              </span>
-            )}
+            {/* The public-view note lives once, in the footer (issue #84 M); a badge beside the
+                title told every visitor about a mode they cannot leave. */}
             {/* How competition, scenario, interval and block nest -- the one thing a reader needs
                 before "rank moved at interval 14" means anything. */}
             <span
@@ -774,10 +766,10 @@ export function StandingsPage() {
             <p
               style={{
                 margin: 0,
-                font: "var(--text-sm) var(--font-mono)",
-                color: inProgress
-                  ? "var(--warning-text)"
-                  : "var(--text-secondary)",
+                // A sentence of status, not a warning: amber mono said "something is wrong" every
+                // day of the live week.
+                font: "var(--text-sm) var(--font-sans)",
+                color: "var(--text-secondary)",
               }}
             >
               {statusParts.join(" · ")}
