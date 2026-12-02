@@ -37,7 +37,7 @@ import type { ExplorerBlock, ExplorerTransaction } from "@/data/types";
 const TX_PAGE = 60;
 
 const SECTION_LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-sans)",
+  font: "var(--weight-medium) 9px var(--font-mono)",
   letterSpacing: "var(--tracking-widest)",
   textTransform: "uppercase" as const,
   color: "var(--text-tertiary)",
@@ -134,7 +134,7 @@ function BlockRow({
       <div style={{ textAlign: "right", flexShrink: 0 }}>
         <div
           style={{
-            font: "var(--text-sm) var(--font-sans)",
+            font: "var(--text-sm) var(--font-mono)",
             color: "var(--text-secondary)",
           }}
         >
@@ -185,7 +185,7 @@ function TransactionRow({
       <div style={{ minWidth: 0, flex: 1 }}>
         <div
           style={{
-            font: "var(--weight-semibold) var(--text-sm) var(--font-sans)",
+            font: "var(--weight-semibold) var(--text-sm) var(--font-mono)",
             color: href ? "var(--text-link)" : "var(--text-primary)",
           }}
         >
@@ -205,7 +205,7 @@ function TransactionRow({
         </div>
         <div
           style={{
-            font: "var(--text-xs) var(--font-sans)",
+            font: "var(--text-xs) var(--font-mono)",
             color: "var(--text-tertiary)",
           }}
         >
@@ -660,7 +660,7 @@ export function ExplorerPage() {
             </span>
             <span
               style={{
-                font: "var(--text-xs) var(--font-sans)",
+                font: "var(--text-xs) var(--font-mono)",
                 color: "var(--text-tertiary)",
               }}
             >
@@ -671,7 +671,7 @@ export function ExplorerPage() {
             <div
               style={{
                 padding: "16px 18px",
-                font: "var(--text-sm) var(--font-sans)",
+                font: "var(--text-sm) var(--font-mono)",
                 color: "var(--text-tertiary)",
               }}
             >
@@ -722,7 +722,7 @@ export function ExplorerPage() {
             </span>
             <span
               style={{
-                font: "var(--text-xs) var(--font-sans)",
+                font: "var(--text-xs) var(--font-mono)",
                 color: "var(--text-tertiary)",
               }}
             >
@@ -761,7 +761,7 @@ export function ExplorerPage() {
             <div
               style={{
                 padding: "16px 18px",
-                font: "var(--text-sm) var(--font-sans)",
+                font: "var(--text-sm) var(--font-mono)",
                 color: "var(--text-tertiary)",
               }}
             >
@@ -790,7 +790,7 @@ export function ExplorerPage() {
               onClick={() => setShown((n) => n + TX_PAGE)}
               style={{
                 margin: "10px 18px",
-                font: "var(--text-xs) var(--font-sans)",
+                font: "var(--text-xs) var(--font-mono)",
                 padding: "5px 10px",
                 border: "1px solid var(--border-subtle)",
                 borderRadius: "var(--radius-sm)",

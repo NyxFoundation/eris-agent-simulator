@@ -469,7 +469,7 @@ export function WorldMap({
               <div
                 style={{
                   padding: "12px 10px",
-                  font: "var(--text-xs) var(--font-sans)",
+                  font: "var(--text-xs) var(--font-mono)",
                   color: "var(--text-disabled)",
                 }}
               >
@@ -531,7 +531,7 @@ export function WorldMap({
             style={{
               padding: "6px 10px",
               borderTop: "1px solid var(--border-subtle)",
-              font: "var(--text-xs) var(--font-sans)",
+              font: "var(--text-xs) var(--font-mono)",
               color: "var(--text-tertiary)",
               display: "flex",
               justifyContent: "space-between",

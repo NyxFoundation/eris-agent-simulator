@@ -34,7 +34,7 @@ import type {
 } from "@/data/types";
 
 const SECTION_LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-sans)",
+  font: "var(--weight-medium) 9px var(--font-mono)",
   letterSpacing: "var(--tracking-widest)",
   textTransform: "uppercase" as const,
   color: "var(--text-tertiary)",
@@ -521,7 +521,7 @@ export function MarketPage() {
             {protocols.length === 0 && (
               <span
                 style={{
-                  font: "var(--text-xs) var(--font-sans)",
+                  font: "var(--text-xs) var(--font-mono)",
                   color: "var(--text-tertiary)",
                 }}
               >
@@ -608,7 +608,7 @@ export function MarketPage() {
           <span
             onClick={() => setSelectedRound(null)}
             style={{
-              font: "var(--text-xs) var(--font-sans)",
+              font: "var(--text-xs) var(--font-mono)",
               color: "var(--text-link)",
               cursor: "pointer",
             }}
@@ -712,7 +712,7 @@ export function MarketPage() {
                             display: "inline-flex",
                             alignItems: "center",
                             gap: "2px",
-                            font: "11px var(--font-sans)",
+                            font: "11px var(--font-mono)",
                             color: "var(--text-tertiary)",
                           }}
                         >
@@ -753,7 +753,7 @@ export function MarketPage() {
             <div
               style={{
                 padding: "24px 20px",
-                font: "var(--text-sm) var(--font-sans)",
+                font: "var(--text-sm) var(--font-mono)",
                 color: "var(--text-tertiary)",
               }}
             >
@@ -797,7 +797,7 @@ export function MarketPage() {
             {!mode.standings && (
               <span
                 style={{
-                  font: "11px var(--font-sans)",
+                  font: "11px var(--font-mono)",
                   color: "var(--text-tertiary)",
                 }}
               >
@@ -848,7 +848,7 @@ export function MarketPage() {
               <p
                 style={{
                   margin: "6px 0 0",
-                  font: "11px var(--font-sans)",
+                  font: "11px var(--font-mono)",
                   lineHeight: 1.5,
                   color: "var(--text-tertiary)",
                 }}
@@ -867,7 +867,7 @@ export function MarketPage() {
             {!mode.audience && feed.length === 0 && (
               <span
                 style={{
-                  font: "11px var(--font-sans)",
+                  font: "11px var(--font-mono)",
                   color: "var(--text-tertiary)",
                   paddingTop: "6px",
                 }}

@@ -468,7 +468,7 @@ export function ScenarioPage({
         <a
           onClick={() => navigate("/standings")}
           style={{
-            font: "var(--text-xs) var(--font-sans)",
+            font: "var(--text-xs) var(--font-mono)",
             letterSpacing: "var(--tracking-wide)",
             textTransform: "uppercase",
             color: "var(--text-tertiary)",
@@ -506,7 +506,7 @@ export function ScenarioPage({
         </div>
         <span
           style={{
-            font: "var(--text-sm) var(--font-sans)",
+            font: "var(--text-sm) var(--font-mono)",
             color: "var(--text-secondary)",
           }}
         >
@@ -639,7 +639,7 @@ export function ScenarioPage({
               ) : (
                 <span
                   style={{
-                    font: "var(--text-xs) var(--font-sans)",
+                    font: "var(--text-xs) var(--font-mono)",
                     color: "var(--text-disabled)",
                   }}
                 >

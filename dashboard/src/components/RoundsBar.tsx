@@ -161,7 +161,7 @@ function RoundResults({ interval }: { interval: RoundInterval }) {
             navigate("/explorer");
           }}
           style={{
-            font: "var(--text-xs) var(--font-sans)",
+            font: "var(--text-xs) var(--font-mono)",
             color: "var(--text-link)",
             cursor: "pointer",
           }}
@@ -172,7 +172,7 @@ function RoundResults({ interval }: { interval: RoundInterval }) {
           onClick={() => setSelectedRound(null)}
           style={{
             marginLeft: "auto",
-            font: "var(--text-xs) var(--font-sans)",
+            font: "var(--text-xs) var(--font-mono)",
             color: "var(--text-link)",
             cursor: "pointer",
           }}
@@ -194,7 +194,7 @@ function RoundResults({ interval }: { interval: RoundInterval }) {
       ) : interval.results.length === 0 ? (
         <span
           style={{
-            font: "var(--text-sm) var(--font-sans)",
+            font: "var(--text-sm) var(--font-mono)",
             color: "var(--text-tertiary)",
           }}
         >
@@ -346,7 +346,7 @@ function ReplayControls({
         onClick={() => startReplay(round.runId, first, last)}
         title={t("rounds.replayStartTitle")}
         style={{
-          font: "var(--text-xs) var(--font-sans)",
+          font: "var(--text-xs) var(--font-mono)",
           color: "var(--text-link)",
           cursor: "pointer",
         }}
@@ -374,7 +374,7 @@ function ReplayControls({
         <span
           onClick={stopReplay}
           style={{
-            font: "var(--text-xs) var(--font-sans)",
+            font: "var(--text-xs) var(--font-mono)",
             color: "var(--text-link)",
             cursor: "pointer",
           }}
@@ -398,7 +398,7 @@ function ReplayControls({
       <span
         onClick={() => setReplayPlaying(!replay.playing)}
         style={{
-          font: "var(--text-sm) var(--font-sans)",
+          font: "var(--text-sm) var(--font-mono)",
           color: "var(--pink-300)",
           cursor: "pointer",
           width: "14px",
@@ -446,7 +446,7 @@ function ReplayControls({
       <span
         onClick={stopReplay}
         style={{
-          font: "var(--text-xs) var(--font-sans)",
+          font: "var(--text-xs) var(--font-mono)",
           color: "var(--text-link)",
           cursor: "pointer",
         }}
@@ -583,7 +583,7 @@ export function RoundsBar({
             display: "flex",
             alignItems: "center",
             padding: "0 var(--space-3)",
-            font: "var(--text-xs) var(--font-sans)",
+            font: "var(--text-xs) var(--font-mono)",
             color: "var(--text-tertiary)",
           }}
         >
@@ -623,7 +623,7 @@ export function RoundsBar({
           <WorldSwitcher />
           <span
             style={{
-              font: "var(--text-sm) var(--font-sans)",
+              font: "var(--text-sm) var(--font-mono)",
               color: running ? "var(--pink-300)" : "var(--text-secondary)",
             }}
           >
