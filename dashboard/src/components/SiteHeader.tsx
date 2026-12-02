@@ -83,6 +83,7 @@ function Brand({ wordmark = true }: { wordmark?: boolean }) {
   return (
     <a
       href="/"
+      className="brand-link"
       onClick={inAppClick("/")}
       aria-label={t("header.home")}
       style={{

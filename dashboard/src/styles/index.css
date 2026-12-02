@@ -18,7 +18,10 @@
   cursor: pointer;
 }
 .row-link:hover {
-  background: var(--bg-surface-raised);
+  /* !important: some rows (the scenario board's wallet chips, a pinned standings row) set their own
+     inline background, which otherwise hid the hover entirely. */
+  background: color-mix(in oklch, var(--text-link) 10%, var(--bg-surface-raised)) !important;
+  box-shadow: inset 3px 0 0 var(--text-link);
 }
 
 @keyframes marker-pulse {
@@ -70,4 +73,26 @@
 /* The score chart (ScoreRaceChart) on a phone: keep the drawing at a readable width and let it
    scroll sideways instead of shrinking its labels to ~4px. */
 @media (max-width:640px){.score-race-scroll{overflow-x:auto;}.score-race-scroll>svg{min-width:640px;}}
+
+/* Hover for everything else that can be clicked (operator, 12/3: "anything that is a link but shows
+   no change under the pointer"). An audit of every page in both modes found text links, small
+   buttons (the "?" tips, panel actions, filters, tabs, chart legend), clickable spans (back links,
+   the block-axis toggle) and the score chart's lines and labels with no visible change. One
+   treatment per kind, shared rather than per element:
+   - text links: the link-hover colour and an underline;
+   - buttons: the same tint as the header (.header-btn / .nav-link), border in the link colour
+     where there is one;
+   - inline clickable text (span/div with cursor: pointer): link-hover colour and underline;
+   - the score chart: a thicker line, a link-coloured label.
+   Controls with their own hover (header, interval buttons, epoch switch, rows) are left out. */
+a[href]:not(.nav-link):not(.brand-link):hover{color:var(--text-link-hover) !important;text-decoration:underline;text-underline-offset:3px;}
+.brand-link{transition:opacity var(--duration-fast) var(--ease-standard);}
+.brand-link:hover{opacity:.78;}
+button:not(:disabled):not(.seg):not(.cseg):not(.world-switch):not(.header-btn):not(.theme-toggle):hover{background-color:color-mix(in oklch,var(--text-link) 14%,transparent) !important;border-color:var(--text-link) !important;color:var(--text-link-hover) !important;}
+button:not(:disabled):not(.seg):not(.cseg):not(.world-switch):not(.header-btn):not(.theme-toggle):focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+span[style*="cursor: pointer"]:hover,div[style*="cursor: pointer"]:not(.row-link):hover{color:var(--text-link-hover) !important;text-decoration:underline;text-underline-offset:3px;}
+select:not(:disabled){cursor:pointer;}
+select:not(:disabled):hover{border-color:var(--text-link) !important;}
+svg path[style*="cursor: pointer"]:hover{stroke-width:3.5px;}
+svg text[style*="cursor: pointer"]:hover{fill:var(--text-link-hover);text-decoration:underline;}
 
