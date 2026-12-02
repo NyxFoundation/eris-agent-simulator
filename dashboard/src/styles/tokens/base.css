@@ -1,5 +1,6 @@
 *{box-sizing:border-box}
-body{background:var(--bg-canvas);color:var(--text-primary);font-family:var(--font-sans);margin:0}
+body{background:var(--bg-canvas);color:var(--text-primary);font-family:var(--font-sans);
+font-variant-numeric:tabular-nums;margin:0}
 a{color:var(--text-link)}
 a:hover{color:var(--text-link-hover)}
 ::selection{background:var(--purple-500);color:var(--gray-50)}

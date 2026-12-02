@@ -812,8 +812,9 @@ function TopStandingsTable({ now }: { now: number }) {
             role="row"
             style={{
               ...TOP_GRID,
-              padding: "8px 16px",
-              borderBottom: "1px solid var(--border-subtle)",
+              padding: "10px 16px",
+              borderBottom: "1px solid var(--border-default)",
+              background: "var(--bg-surface-raised)",
               font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
               color: "var(--text-secondary)",
             }}

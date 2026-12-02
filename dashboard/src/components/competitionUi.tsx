@@ -27,9 +27,13 @@ export function Panel({
   return (
     <section
       style={{
-        border: "1px solid var(--border-subtle)",
-        borderRadius: "var(--radius-sm)",
+        border: "1px solid var(--border-default)",
+        borderRadius: "var(--radius-md)",
         background: "var(--bg-surface)",
+        // Depth with an offset, not a glow: the panel sits on the canvas instead of being drawn
+        // onto it as a hairline box.
+        boxShadow: "var(--shadow-panel)",
+        overflow: "hidden",
         display: "flex",
         flexDirection: "column",
         minWidth: 0,

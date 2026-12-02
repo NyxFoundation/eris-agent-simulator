@@ -78,8 +78,9 @@ const PARTICIPANT_GRID =
 const TABLE_HEAD: React.CSSProperties = {
   display: "grid",
   columnGap: "8px",
-  padding: "9px 16px",
-  borderBottom: "1px solid var(--border-subtle)",
+  padding: "10px 16px",
+  borderBottom: "1px solid var(--border-default)",
+  background: "var(--bg-surface-raised)",
   font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
   color: "var(--text-secondary)",
 };
@@ -1429,8 +1430,9 @@ export function StandingsPage() {
                   display: "grid",
                   gridTemplateColumns: SCENARIO_GRID,
                   columnGap: "8px",
-                  padding: "9px 16px",
-                  borderBottom: "1px solid var(--border-subtle)",
+                  padding: "10px 16px",
+                  borderBottom: "1px solid var(--border-default)",
+                  background: "var(--bg-surface-raised)",
                   font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
                   color: "var(--text-secondary)",
                 }}

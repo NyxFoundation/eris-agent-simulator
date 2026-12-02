@@ -589,7 +589,7 @@ export function RoundsBar({
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: "flex-start",
           alignItems: "center",
           gap: "var(--space-3)",
           minHeight: "56px",
@@ -653,7 +653,20 @@ export function RoundsBar({
           )}
           </span>
         </span>
-        <ReplayControls round={round} transport={transport} />
+        {/* Pushed to the right edge: with "finished" no longer repeated there, space-between left
+            the replay button floating in the middle of the bar. */}
+        <span
+          style={{
+            marginLeft: "auto",
+            display: "inline-flex",
+            alignItems: "center",
+            minWidth: 0,
+            // A running replay's scrubber wants the free width; the bare "replay" button does not.
+            flex: round.replay && transport ? "1 1 260px" : "0 1 auto",
+          }}
+        >
+          <ReplayControls round={round} transport={transport} />
+        </span>
         <span
           style={{
             // The countdown is worth the large size while an epoch runs; a replay's percentage is
