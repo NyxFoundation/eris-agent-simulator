@@ -639,7 +639,7 @@ export function RoundsBar({
               : t("common.finished")}
           {round.intervals.length > 0 && (
             <>
-              {" · "}
+              {"　"}
               {round.intervalBlocks > 0
                 ? t("rounds.progressBlocks", {
                     done: doneCount,

@@ -178,7 +178,7 @@ function SchedulePanel({ now, locale }: { now: number; locale: Locale }) {
                 color: "var(--text-secondary)",
               }}
             >
-              {formatJstDay(next.milestone.day, locale)} ·{" "}
+              {formatJstDay(next.milestone.day, locale)}{" "}
               <span style={{ color: "var(--pink-300)" }}>
                 {whenLabel(next.daysLeft)}
               </span>

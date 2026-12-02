@@ -770,14 +770,19 @@ export function StandingsPage() {
                 // day of the live week.
                 font: "var(--text-sm) var(--font-sans)",
                 color: "var(--text-secondary)",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "2px 18px",
               }}
             >
-              {statusParts.join(" · ")}
+              {/* Each fact on its own, spaced by the flex gap rather than joined with middle dots. */}
+              {statusParts.map((part) => (
+                <span key={part}>{part}</span>
+              ))}
               {data.live?.roundEndsAtMs != null && (
-                <>
-                  {" · "}
+                <span>
                   <Countdown at={data.live.roundEndsAtMs} />
-                </>
+                </span>
               )}
             </p>
           )}
