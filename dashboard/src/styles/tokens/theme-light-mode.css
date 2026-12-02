@@ -1,0 +1,4 @@
+/* Light mode (opt-in; dark stays the default). Every rule is scoped under html[data-theme="light"],
+   which src/lib/theme.ts sets and index.html restores before the first paint, so nothing here can
+   change the dark look. */
+html[data-theme="light"]{color-scheme:light;}
