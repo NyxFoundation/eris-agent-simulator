@@ -83,3 +83,27 @@ html[data-theme="light"] .glass-bar button:not(.seg):not(.cseg):not(.world-switc
 
 /* Status pills stay outlined; their accent is the light purple. */
 html[data-theme="light"] .badge--accent{color:var(--purple-600) !important;}
+
+/* Gains and losses. Dark mode's green and red are pastel tints made for a near-black page; on
+   white they washed out (the operator found the average scores hard to read in #406). Light mode
+   uses deep tones that stay plainly green and red: both clear 4.5:1 on every light surface, and the
+   red is the darker of the two, so they still differ by lightness for red-green colour blindness. */
+html[data-theme="light"]{
+--green-500:#1E7A48;
+--green-300:#1E7A48;
+--red-500:#A8231C;
+--red-300:#A8231C;
+--amber-300:#8A5D0E;
+--success:#1E7A48;
+--success-text:#1E7A48;
+--success-bg:color-mix(in oklch,#1E7A48 10%,white);
+--danger:#A8231C;
+--danger-text:#A8231C;
+--danger-bg:color-mix(in oklch,#A8231C 9%,white);
+--warning:#8A5D0E;
+--warning-text:#8A5D0E;
+--warning-bg:color-mix(in oklch,#8A5D0E 10%,white);
+}
+html[data-theme="light"] .badge--success{color:#1E7A48 !important;}
+html[data-theme="light"] .badge--danger{color:#A8231C !important;}
+html[data-theme="light"] .badge--warning{color:#8A5D0E !important;}
