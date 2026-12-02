@@ -608,16 +608,31 @@ export function RoundsBar({
       >
         <span
           style={{
-            font: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
-            letterSpacing: "var(--tracking-widest)",
-            color: running ? "var(--pink-300)" : "var(--text-tertiary)",
-            textTransform: "uppercase",
+            display: "inline-flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "var(--space-2) var(--space-3)",
           }}
         >
-          {worldName}{" "}
-          {/* Step to another world of the same competition without leaving the page. */}
-          <WorldSwitcher /> ·{" "}
+          {/* The world on screen is the page's subject: named at reading size, with the control to
+              step to another one right beside it (it used to be 11px uppercase mono, and the
+              "change" link was the smallest thing on the bar). */}
+          <span
+            style={{
+              font: "var(--weight-semibold) var(--text-md) var(--font-sans)",
+              color: running ? "var(--pink-300)" : "var(--text-primary)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {worldName}
+          </span>
+          <WorldSwitcher />
+          <span
+            style={{
+              font: "var(--text-sm) var(--font-mono)",
+              color: running ? "var(--pink-300)" : "var(--text-secondary)",
+            }}
+          >
           {round.replay
             ? t("rounds.replay")
             : running
@@ -638,11 +653,16 @@ export function RoundsBar({
                   })}
             </>
           )}
+          </span>
         </span>
         <ReplayControls round={round} transport={transport} />
         <span
           style={{
-            font: "var(--weight-bold) var(--text-lg) var(--font-mono)",
+            // The countdown is worth the large size while an epoch runs; "finished" is not, and at
+            // 20px it was the loudest word on a finished epoch's bar.
+            font: running
+              ? "var(--weight-bold) var(--text-lg) var(--font-mono)"
+              : "var(--text-sm) var(--font-mono)",
             color: running ? "var(--pink-300)" : "var(--text-tertiary)",
           }}
         >

@@ -28,3 +28,8 @@
   from { width: 0%; }
   to { width: 100%; }
 }
+
+/* The epoch switch on the interval bar (WorldSwitcher). Inline styles cannot carry :hover or
+   :focus-visible, and it is the one control on that bar people come to the page to use. */
+.world-switch:hover{background:color-mix(in oklch, var(--text-link) 22%, transparent) !important;color:var(--text-link-hover) !important;}
+.world-switch:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
