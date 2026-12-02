@@ -16,8 +16,8 @@
 --shadow-glow:var(--shadow-sm);
 /* Tertiary text one step lighter, so captions on the translucent surfaces clear 4.5:1. */
 --text-tertiary:var(--gray-300);
---font-sans:'Geist','BIZ UDPGothic','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
---font-display:'Quicksand','BIZ UDPGothic','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
+--font-sans:'Geist','IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
+--font-display:'Quicksand','IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
 }
 html{color-scheme:dark;}
 
