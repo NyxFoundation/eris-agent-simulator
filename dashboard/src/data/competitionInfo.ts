@@ -290,11 +290,6 @@ export const SUBMISSION_FORM_URL = "https://forms.gle/97bxYQvh43GVAS4z9";
 /** ascon-web `src/links.ts` DISCORD_URL. Questions, and practice registrations (post an address). */
 export const DISCORD_URL = "https://discord.gg/QusaeRK4Ea";
 export const REPO_URL = "https://github.com/NyxFoundation/eris-agent-simulator";
-/** The practice environment (§2.7) a self-hosted agent connects to. */
-export const PRACTICE_RPC_URL = "https://ascon-rpc.nyx.foundation/";
-export const PRACTICE_EXPLORER_URL = "https://ascon-explorer.nyx.foundation";
-/** Served by this dashboard's own runs API (server/runsApi.ts, issue #156). */
-export const MANIFEST_PATH = "/runs/manifest.json";
 
 /** The English pages of ascon.dev live under /en (the Japanese text is authoritative, terms §39). */
 function sitePath(locale: Locale, page: string): string {

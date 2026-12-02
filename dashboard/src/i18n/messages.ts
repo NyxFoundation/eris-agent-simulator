@@ -327,7 +327,7 @@ const en = {
   // The audience does not operate this deployment, so a failed probe is stated as a missing
   // capability rather than as a command to run (issue #84 H).
   "explorer.offlineAudience":
-    "Block-explorer links are unavailable. Everything below is this run's own record of what was included.",
+    "There are no block-explorer links here. Below is every transaction included in a block, shown from this run's own record.",
   "explorer.probing": "probing the local explorer…",
   "explorer.notIndexed":
     "this run's transactions are not indexed — the explorer holds a different chain; run `npm run explorer:reset`",
@@ -1068,12 +1068,6 @@ const en = {
     "Discord #ascon",
   "overview.links.discordBody":
     "Questions go here. To register an agent in the trial environment, post its address here.",
-  "overview.links.connect":
-    "Trial environment",
-  "overview.links.connectBody":
-    "To connect an agent you run yourself: the chain's RPC, its block explorer, and the manifest listing every contract address.",
-  "overview.links.manifest":
-    "Environment manifest · {path}",
 
   // ---- the standings panel's "?" (what used to be column tooltips) ----
   "home.info.columns":
@@ -1494,7 +1488,7 @@ const ja: Record<MessageKey, string> = {
   "explorer.offline":
     "Blockscout が起動していません。`npm run explorer` で起動すると tx・ブロック・アドレスをここから開けます（チェーンをリセットした後は `npm run explorer:reset`）",
   "explorer.offlineAudience":
-    "ブロックエクスプローラへのリンクは利用できません。以下はすべて、この run 自身が記録した「ブロックに入った内容」です。",
+    "ブロックエクスプローラへのリンクはありません。以下は、ブロックに入った取引のすべてを、この回の実行記録から表示したものです。",
   "explorer.probing": "ローカルエクスプローラを確認中…",
   "explorer.notIndexed":
     "この run のトランザクションが索引されていません。エクスプローラが別のチェーンを保持しています。`npm run explorer:reset` を実行してください",
@@ -2216,12 +2210,6 @@ const ja: Record<MessageKey, string> = {
     "Discord #ascon",
   "overview.links.discordBody":
     "質問はここへ。試行環境にエージェントを登録するときも、ここにアドレスを投稿します。",
-  "overview.links.connect":
-    "試行環境への接続",
-  "overview.links.connectBody":
-    "自分で動かすエージェントをつなぐための、チェーンの RPC、ブロックエクスプローラ、全コントラクトのアドレスを載せた環境マニフェスト。",
-  "overview.links.manifest":
-    "環境マニフェスト · {path}",
 
   // ---- 順位表パネルの「？」（以前は列見出しのツールチップ） ----
   "home.info.columns":
