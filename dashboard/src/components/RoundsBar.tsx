@@ -568,6 +568,45 @@ export function RoundsBar({
         // absolutely positioned 34px label — then reaches past the last segment. The segment
         // clips it, but the strip has to own the clip too, or those few pixels scroll the page.
         <div style={{ display: "flex", width: "100%", overflow: "hidden" }}>
+          {/* What the strip is: without this the numbered cells read as an unexplained header. */}
+          <div
+            style={{
+              flex: "0 1 auto",
+              minWidth: "84px",
+              maxWidth: "min(240px, 32vw)",
+              height: "40px",
+              padding: "0 var(--space-3)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              gap: "1px",
+              background: "var(--bg-canvas)",
+              borderRight: "1px solid var(--border-strong)",
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+            }}
+          >
+            <span
+              style={{
+                font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
+                color: "var(--text-primary)",
+              }}
+            >
+              {t("rounds.stripLabel")}
+            </span>
+            <span
+              style={{
+                font: "var(--text-xs) var(--font-sans)",
+                color: "var(--text-tertiary)",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {round.intervalBlocks > 0
+                ? t("rounds.stripHintBlocks", { blocks: round.intervalBlocks })
+                : t("rounds.stripHint")}
+            </span>
+          </div>
           {round.intervals.map((interval) => (
             <RoundSegment
               key={interval.index}
