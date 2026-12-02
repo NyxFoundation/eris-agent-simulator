@@ -1061,6 +1061,9 @@ export function OverviewPage() {
           </p>
         </header>
 
+        {/* The standings are what people come for during the live week: first, under the title. */}
+        <TopStandings now={now} />
+
         <SchedulePanel now={now} locale={locale} />
 
         <StepsPanel now={now} locale={locale} />
@@ -1119,8 +1122,6 @@ export function OverviewPage() {
             section="2"
           />
         </div>
-
-        <TopStandings now={now} />
 
         <LinksPanel locale={locale} />
       </main>
