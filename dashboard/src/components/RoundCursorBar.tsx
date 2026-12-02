@@ -21,10 +21,8 @@ import {
 import { t } from "@/i18n/messages";
 
 const LABEL = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
-  color: "var(--text-tertiary)",
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  color: "var(--text-secondary)",
 };
 
 function Segment({

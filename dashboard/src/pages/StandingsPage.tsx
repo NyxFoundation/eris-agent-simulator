@@ -80,10 +80,8 @@ const TABLE_HEAD: React.CSSProperties = {
   columnGap: "8px",
   padding: "9px 16px",
   borderBottom: "1px solid var(--border-subtle)",
-  font: "var(--text-xs) var(--font-mono)",
-  color: "var(--text-tertiary)",
-  letterSpacing: "var(--tracking-wide)",
-  textTransform: "uppercase",
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  color: "var(--text-secondary)",
 };
 const TABLE_ROW: React.CSSProperties = {
   display: "grid",
@@ -114,10 +112,8 @@ const SHOW_MORE_BUTTON: React.CSSProperties = {
   margin: "10px 16px",
 };
 const BADGE: React.CSSProperties = {
-  font: "var(--weight-medium) 10px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase",
-  color: "var(--text-tertiary)",
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  color: "var(--text-secondary)",
   border: "1px solid var(--border-subtle)",
   borderRadius: "var(--radius-sm)",
   padding: "3px 7px",
@@ -144,9 +140,7 @@ function UnitLadder() {
         <TipText key={rung.label}>
           <span
             style={{
-              font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-              letterSpacing: "var(--tracking-wide)",
-              textTransform: "uppercase",
+              font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
               color: "var(--text-primary)",
             }}
           >
@@ -758,10 +752,8 @@ export function StandingsPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "2px",
-                font: "var(--text-xs) var(--font-mono)",
-                color: "var(--text-tertiary)",
-                letterSpacing: "var(--tracking-wide)",
-                textTransform: "uppercase",
+                font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+                color: "var(--text-secondary)",
               }}
             >
               {t("units.title")}
@@ -1439,10 +1431,8 @@ export function StandingsPage() {
                   columnGap: "8px",
                   padding: "9px 16px",
                   borderBottom: "1px solid var(--border-subtle)",
-                  font: "var(--text-xs) var(--font-mono)",
-                  color: "var(--text-tertiary)",
-                  letterSpacing: "var(--tracking-wide)",
-                  textTransform: "uppercase",
+                  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+                  color: "var(--text-secondary)",
                 }}
               >
                 <span>{t("home.scenarios.col.scenario")}</span>

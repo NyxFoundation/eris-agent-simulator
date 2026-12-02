@@ -29,9 +29,7 @@ const TONE: Record<LogTone, string> = {
 };
 
 const PANEL_TITLE = {
-  font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
+  font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
   color: "var(--text-secondary)",
 };
 

@@ -257,10 +257,8 @@ function NavLink({
         height: vertical ? "52px" : "var(--header-h)",
         padding: vertical ? "0 var(--space-4)" : "0 12px",
         boxSizing: "border-box",
-        color: active ? "var(--text-primary)" : "var(--text-tertiary)",
-        font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-        letterSpacing: "var(--tracking-widest)",
-        textTransform: "uppercase",
+        color: active ? "var(--text-primary)" : "var(--text-secondary)",
+        font: `${active ? "var(--weight-semibold)" : "var(--weight-medium)"} var(--text-sm) var(--font-sans)`,
         textDecoration: "none",
         whiteSpace: "nowrap",
         ...(vertical

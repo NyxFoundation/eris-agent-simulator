@@ -34,10 +34,8 @@ import type {
 } from "@/data/types";
 
 const SECTION_LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
-  color: "var(--text-tertiary)",
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  color: "var(--text-secondary)",
 };
 
 const RANK_COLORS: Record<number, string> = {
@@ -531,9 +529,7 @@ export function MarketPage() {
               <span
                 key={p}
                 style={{
-                  font: "10px var(--font-mono)",
-                  letterSpacing: "var(--tracking-wide)",
-                  textTransform: "uppercase",
+                  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
                   color: "var(--text-secondary)",
                   border: "1px solid var(--border-subtle)",
                   borderRadius: "var(--radius-sm)",

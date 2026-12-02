@@ -37,10 +37,8 @@ import type { ExplorerBlock, ExplorerTransaction } from "@/data/types";
 const TX_PAGE = 60;
 
 const SECTION_LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
-  color: "var(--text-tertiary)",
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  color: "var(--text-secondary)",
 };
 
 const searchHint = (kind: string): string => {

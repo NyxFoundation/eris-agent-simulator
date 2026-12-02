@@ -46,17 +46,13 @@ const TONE_COLOR: Record<TapeTone, string> = {
 };
 
 const PANEL_TITLE = {
-  font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
+  font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
   color: "var(--text-secondary)",
 };
 
 const COLUMN_LABEL = {
-  font: "var(--text-xs) var(--font-mono)",
-  color: "var(--text-tertiary)",
-  letterSpacing: "var(--tracking-wide)",
-  textTransform: "uppercase" as const,
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  color: "var(--text-secondary)",
 };
 
 /** Where the replay head goes when the reader leaves mid-walk. */
@@ -468,10 +464,8 @@ export function ScenarioPage({
         <a
           onClick={() => navigate("/standings")}
           style={{
-            font: "var(--text-xs) var(--font-mono)",
-            letterSpacing: "var(--tracking-wide)",
-            textTransform: "uppercase",
-            color: "var(--text-tertiary)",
+            font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+            color: "var(--text-secondary)",
             cursor: "pointer",
             textDecoration: "none",
           }}

@@ -62,10 +62,8 @@ function formatTxCount(interval: RoundInterval): string {
 }
 
 const LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
-  color: "var(--text-tertiary)",
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  color: "var(--text-secondary)",
 };
 
 function RoundSegment({
