@@ -879,27 +879,6 @@ export function StandingsPage() {
           </Panel>
         ) : (
           <>
-            {race && dayShown === null && (
-              <Panel
-                title={t("home.chart.title")}
-                info={
-                  <TipText>
-                    {t("home.chart.subtitle", {
-                      n: Math.min(10, race.order.length),
-                    })}
-                  </TipText>
-                }
-              >
-                <div style={{ padding: "12px 12px 0" }}>
-                  <ScoreRaceChart
-                    race={race}
-                    pinned={pinned}
-                    onPick={togglePin}
-                  />
-                </div>
-              </Panel>
-            )}
-
             <Panel
               title={
                 dayDetail
@@ -1398,6 +1377,27 @@ export function StandingsPage() {
                 </button>
               )}
             </Panel>
+
+            {race && dayShown === null && (
+              <Panel
+                title={t("home.chart.title")}
+                info={
+                  <TipText>
+                    {t("home.chart.subtitle", {
+                      n: Math.min(10, race.order.length),
+                    })}
+                  </TipText>
+                }
+              >
+                <div style={{ padding: "12px 12px 0" }}>
+                  <ScoreRaceChart
+                    race={race}
+                    pinned={pinned}
+                    onPick={togglePin}
+                  />
+                </div>
+              </Panel>
+            )}
           </>
         )}
 
