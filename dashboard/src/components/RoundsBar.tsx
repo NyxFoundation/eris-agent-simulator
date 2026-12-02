@@ -518,6 +518,11 @@ export function RoundsBar({
         width: "100%",
         background: "var(--bg-sunken)",
         borderBottom: "1px solid var(--border-subtle)",
+        // The bar's backdrop blur makes it its own stacking context, so the epoch menu's z-index
+        // only counts inside it; the sticky transport bar below (z-index 5) then painted over the
+        // open menu. Lifting the whole bar above it (and below the site header's 30) fixes that.
+        position: "relative",
+        zIndex: 20,
       }}
     >
       {round.intervals.length > 0 ? (
