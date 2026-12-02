@@ -764,13 +764,6 @@ function TopStandingsTable({ now }: { now: number }) {
   ]
     .filter(Boolean)
     .join(locale === "ja" ? "。" : ". ");
-  const spanText = practice
-    ? done === 1
-      ? t("overview.top.spanDaysOne")
-      : t("overview.top.spanDays", { n: done })
-    : planned !== null && done < planned
-      ? t("overview.top.spanEpochs", { done, planned })
-      : t("overview.top.spanEpochsAll", { n: done });
   const nextStart = (() => {
     if (planned === null || done >= planned) return null;
     const scored = new Set(completedOrdinals(data.competition, data.rounds));
@@ -812,11 +805,9 @@ function TopStandingsTable({ now }: { now: number }) {
     >
       {rows.length > 0 && (
         <RaceLine
-          leader={rows[0]}
-          second={rows[1] ?? null}
           slots={planned ?? done}
           done={done}
-          spanText={spanText}
+          unit={practice ? t("overview.race.unitDays") : t("overview.race.unitEpochs")}
           nextText={
             nextStart !== null
               ? t("overview.race.next", { time: formatClock(nextStart, locale) })
@@ -917,44 +908,33 @@ function TopStandingsTable({ now }: { now: number }) {
 }
 
 /**
- * The one loud thing on the landing page: who leads, by how much, and how far through the week we
- * are. A sentence rather than a big number with a small label, and the week drawn as its actual
- * epochs (one tick each, filled once scored) because the competition *is* that sequence.
+ * How far through the week we are, drawn as the week itself: one equal box per planned epoch,
+ * filled once it is scored, the next one outlined, with the count ("18 / 60") above it. The
+ * operator dropped the earlier headline sentence about the leader; the table below already says it.
  */
 function RaceLine({
-  leader,
-  second,
   slots,
   done,
-  spanText,
+  unit,
   nextText,
 }: {
-  leader: { id: string; score: number | null };
-  second: { id: string; score: number | null } | null;
   slots: number;
   done: number;
-  spanText: string;
+  unit: string;
   nextText: string | null;
 }) {
-  const gap =
-    second && leader.score !== null && second.score !== null
-      ? leader.score - second.score
-      : null;
-  const headline =
-    second && gap !== null
-      ? t("overview.race.leadsBy", {
-          leader: leader.id,
-          second: second.id,
-          gap: gap.toFixed(2),
-        })
-      : t("overview.race.leads", { leader: leader.id });
-  const ticks = Math.max(slots, done);
+  const boxes = Math.max(slots, done);
   return (
     <div className="race">
-      <p className="race-headline">{headline}</p>
-      {ticks > 0 && (
+      <p className="race-count">
+        <span className="race-count-done">{done}</span>
+        {boxes > done && <span className="race-count-total"> / {boxes}</span>}
+        <span className="race-count-unit">{unit}</span>
+        {nextText && <span className="race-count-next">{nextText}</span>}
+      </p>
+      {boxes > 0 && (
         <div className="race-track" aria-hidden="true">
-          {Array.from({ length: ticks }, (_, i) => (
+          {Array.from({ length: boxes }, (_, i) => (
             <span
               key={i}
               className={
@@ -964,10 +944,6 @@ function RaceLine({
           ))}
         </div>
       )}
-      <p className="race-meta">
-        <span>{spanText}</span>
-        {nextText && <span>{nextText}</span>}
-      </p>
     </div>
   );
 }
