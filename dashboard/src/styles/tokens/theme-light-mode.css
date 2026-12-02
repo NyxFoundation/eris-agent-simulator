@@ -109,5 +109,5 @@ html[data-theme="light"] .badge--warning{color:#8A5D0E !important;}
 /* Rows that open something (standings, epoch lists, the market rail). The shared hover is
    --bg-surface-raised, which in light mode is the same white as the panel it sits on, so the row
    gave no sign it could be clicked. Here it takes a purple tint and a left marker. */
-html[data-theme="light"] .row-link:hover{background:rgba(128,88,128,.13);box-shadow:inset 3px 0 0 #805880;}
+html[data-theme="light"] .row-link:hover{background:rgba(128,88,128,.13) !important;box-shadow:inset 3px 0 0 #805880;}
 
