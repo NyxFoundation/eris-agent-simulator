@@ -1024,6 +1024,12 @@ const en = {
     "Click an agent for its epoch-by-epoch breakdown.",
   "overview.top.all":
     "all standings →",
+  "overview.race.leadsBy":
+    "{leader} leads, {gap} points ahead of {second}",
+  "overview.race.leads":
+    "{leader} leads",
+  "overview.race.next":
+    "next epoch {time}",
   "overview.top.empty":
     "No epoch has been scored yet.",
   "overview.links.title":
@@ -2174,6 +2180,12 @@ const ja: Record<MessageKey, string> = {
     "エージェントをクリックすると、エポックごとの内訳が見られます。",
   "overview.top.all":
     "全順位を見る →",
+  "overview.race.leadsBy":
+    "{leader} が首位、2 位の {second} と {gap} 点差",
+  "overview.race.leads":
+    "{leader} が首位",
+  "overview.race.next":
+    "次のエポックは {time}",
   "overview.top.empty":
     "まだ採点されたエポックがありません。",
   "overview.links.title":

@@ -754,21 +754,33 @@ function TopStandingsTable({ now }: { now: number }) {
   // three things the bare table left the reader to guess.
   const done = completedOrdinals(data.competition, data.rounds).length;
   const planned = data.scenariosPlanned;
+  // What the number is and when it last changed, as a sentence. How much of the competition it
+  // covers moved into the race block below, where it is drawn rather than listed.
   const caption = [
     practice ? t("overview.top.whatPractice") : t("overview.top.whatOfficial"),
-    practice
-      ? done === 1
-        ? t("overview.top.spanDaysOne")
-        : t("overview.top.spanDays", { n: done })
-      : planned !== null && done < planned
-        ? t("overview.top.spanEpochs", { done, planned })
-        : t("overview.top.spanEpochsAll", { n: done }),
     data.updatedAtMs !== null
       ? t("overview.top.updated", { time: formatClock(data.updatedAtMs, locale) })
       : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(locale === "ja" ? "。" : ". ");
+  const spanText = practice
+    ? done === 1
+      ? t("overview.top.spanDaysOne")
+      : t("overview.top.spanDays", { n: done })
+    : planned !== null && done < planned
+      ? t("overview.top.spanEpochs", { done, planned })
+      : t("overview.top.spanEpochsAll", { n: done });
+  const nextStart = (() => {
+    if (planned === null || done >= planned) return null;
+    const scored = new Set(completedOrdinals(data.competition, data.rounds));
+    const upcoming = (data.competition.file.schedule ?? [])
+      .filter((e) => !scored.has(e.s) && typeof e.startsAt === "string")
+      .map((e) => Date.parse(e.startsAt as string))
+      .filter((ms) => Number.isFinite(ms) && ms > now - 60_000)
+      .sort((a, b) => a - b);
+    return upcoming[0] ?? null;
+  })();
   const scoredCount = (n: number) =>
     practice
       ? n === 1
@@ -798,6 +810,20 @@ function TopStandingsTable({ now }: { now: number }) {
         onClick: () => navigate("/standings"),
       }}
     >
+      {rows.length > 0 && (
+        <RaceLine
+          leader={rows[0]}
+          second={rows[1] ?? null}
+          slots={planned ?? done}
+          done={done}
+          spanText={spanText}
+          nextText={
+            nextStart !== null
+              ? t("overview.race.next", { time: formatClock(nextStart, locale) })
+              : null
+          }
+        />
+      )}
       {rows.length === 0 ? (
         <p
           style={{
@@ -887,6 +913,62 @@ function TopStandingsTable({ now }: { now: number }) {
         </div>
       )}
     </Panel>
+  );
+}
+
+/**
+ * The one loud thing on the landing page: who leads, by how much, and how far through the week we
+ * are. A sentence rather than a big number with a small label, and the week drawn as its actual
+ * epochs (one tick each, filled once scored) because the competition *is* that sequence.
+ */
+function RaceLine({
+  leader,
+  second,
+  slots,
+  done,
+  spanText,
+  nextText,
+}: {
+  leader: { id: string; score: number | null };
+  second: { id: string; score: number | null } | null;
+  slots: number;
+  done: number;
+  spanText: string;
+  nextText: string | null;
+}) {
+  const gap =
+    second && leader.score !== null && second.score !== null
+      ? leader.score - second.score
+      : null;
+  const headline =
+    second && gap !== null
+      ? t("overview.race.leadsBy", {
+          leader: leader.id,
+          second: second.id,
+          gap: gap.toFixed(2),
+        })
+      : t("overview.race.leads", { leader: leader.id });
+  const ticks = Math.max(slots, done);
+  return (
+    <div className="race">
+      <p className="race-headline">{headline}</p>
+      {ticks > 0 && (
+        <div className="race-track" aria-hidden="true">
+          {Array.from({ length: ticks }, (_, i) => (
+            <span
+              key={i}
+              className={
+                i < done ? "race-tick race-tick--done" : i === done ? "race-tick race-tick--next" : "race-tick"
+              }
+            />
+          ))}
+        </div>
+      )}
+      <p className="race-meta">
+        <span>{spanText}</span>
+        {nextText && <span>{nextText}</span>}
+      </p>
+    </div>
   );
 }
 
