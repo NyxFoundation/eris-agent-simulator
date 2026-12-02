@@ -1,9 +1,10 @@
 // Where every node on the world map sits, and how a transaction travels between two of them.
 //
-// The coordinates are the map's own, not the screen's: nodes are placed in a fixed 1320-wide space
-// and the whole board is scaled to whatever width the page has. Everything here is arithmetic on
-// that space — no measuring of rendered elements — so a wire and the dot travelling it are drawn
-// from the same numbers as the boxes they connect, and a resize moves all three together.
+// The coordinates are the map's own, not the screen's: nodes are placed in a fixed-width space
+// (MAP_W, one chip column wider when the field takes three) and the whole board is scaled to
+// whatever width the page has. Everything here is arithmetic on that space — no measuring of
+// rendered elements — so a wire and the dot travelling it are drawn from the same numbers as the
+// boxes they connect, and a resize moves all three together.
 
 export interface Box {
   x: number;
@@ -40,9 +41,11 @@ const VENUE_W = 356;
 const VENUE_H = 66;
 const VENUE_PITCH = 84;
 
-/** The elbow of an agent→chain wire, and of a chain→venue one. */
-export const AGENT_MID_X = 500;
-export const VENUE_MID_X = 1014;
+/** The elbow of an agent→chain wire, and of a chain→venue one, on a two-column board. */
+const AGENT_MID_X = 500;
+const VENUE_MID_X = 1014;
+/** Where the contracts column's heading starts, on a two-column board. */
+const CONTRACTS_X = 980;
 
 export interface WorldLayout {
   width: number;
@@ -50,18 +53,30 @@ export interface WorldLayout {
   agents: Map<string, Box>;
   venues: Map<string, Box>;
   chain: Box;
+  /** The elbow of an agent→chain wire: between the last wallet column and the chain. */
+  agentMidX: number;
+  /** The elbow of a chain→venue wire. */
+  venueMidX: number;
+  /** Where the contracts column's heading starts. */
+  contractsX: number;
 }
 
 /**
  * Agents fill two columns top-down; a field larger than 48 takes three, which is the point where a
  * two-column block is taller than the venues it has to line up with. Venues keep one column: there
  * are never many, and they are the side of the board the eye returns to.
+ *
+ * The chain and the venues sit to the right of however many wallet columns there are. They used to
+ * be placed for two columns at fixed x, so a third column (x 516–748) ran under the block panel
+ * (x 534) and the wallets and the block were drawn on top of each other. A third column now widens
+ * the board by one column and moves everything right of the wallets along with it.
  */
 export function layoutWorld(
   agentIds: string[],
   venueIds: string[],
 ): WorldLayout {
   const cols = agentIds.length > 48 ? 3 : 2;
+  const shift = (cols - 2) * (CHIP_W + CHIP_GAP);
   const rows = Math.ceil(agentIds.length / cols);
   const agents = new Map<string, Box>();
   agentIds.forEach((id, i) => {
@@ -83,7 +98,7 @@ export function layoutWorld(
   const venueTop = TOP + Math.max(0, (height - TOP - 16 - venuesH) / 2);
   venueIds.forEach((id, i) => {
     venues.set(id, {
-      x: VENUE_X,
+      x: VENUE_X + shift,
       y: venueTop + i * VENUE_PITCH,
       w: VENUE_W,
       h: VENUE_H,
@@ -91,12 +106,15 @@ export function layoutWorld(
   });
 
   return {
-    width: MAP_W,
+    width: MAP_W + shift,
     height,
     agents,
     venues,
+    agentMidX: AGENT_MID_X + shift,
+    venueMidX: VENUE_MID_X + shift,
+    contractsX: CONTRACTS_X + shift,
     chain: {
-      x: CHAIN_X,
+      x: CHAIN_X + shift,
       y: TOP + (height - TOP - 16 - CHAIN_H) / 2,
       w: CHAIN_W,
       h: CHAIN_H,
