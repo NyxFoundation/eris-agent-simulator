@@ -830,6 +830,7 @@ function TopStandingsTable({ now }: { now: number }) {
         <div role="table" aria-label={title}>
           <div
             role="row"
+            className="top-grid"
             style={{
               ...TOP_GRID,
               padding: "8px 16px",
@@ -853,7 +854,7 @@ function TopStandingsTable({ now }: { now: number }) {
             <div
               role="row"
               key={row.id}
-              className="row-link"
+              className="row-link top-grid"
               onClick={() => navigate(`/agent/${encodeURIComponent(row.id)}`)}
               style={{
                 ...TOP_GRID,

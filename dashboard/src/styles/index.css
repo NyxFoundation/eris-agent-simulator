@@ -97,3 +97,8 @@ select:not(:disabled):hover{border-color:var(--text-link) !important;}
 svg path[style*="cursor: pointer"]:hover{stroke-width:3.5px;}
 svg text[style*="cursor: pointer"]:hover{fill:var(--text-link-hover);text-decoration:underline;}
 
+/* Overview top-5 table on a phone: the "scored" column (18 エポック) took the width the agent name
+   needed, so names were cut ("Active…") and the header wrapped. Under 640px it goes; every row
+   scores the same number of epochs, and the standings page keeps it. */
+@media (max-width:640px){.top-grid{grid-template-columns:28px minmax(0,1fr) 72px !important;}.top-grid>:nth-child(4){display:none;}}
+
