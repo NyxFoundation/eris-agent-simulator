@@ -85,3 +85,7 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
 .badge--warning{color:var(--amber-300) !important;}
 .badge--accent{color:var(--purple-200) !important;}
 .badge--neutral{color:var(--text-secondary) !important;border-color:var(--border-default);}
+/* A live epoch has 30 intervals: at a laptop width each button keeps its number, but under ~900px
+   thirty two-digit labels no longer fit and ran into each other. There the numbers go (the title
+   still names each interval) and the buttons sit closer, still one press target each. */
+@media (max-width:900px){.seg-strip--many{gap:2px;padding:6px;}.seg-strip--many .seg-num{display:none;}.seg-strip--many .seg{border-radius:3px;}}

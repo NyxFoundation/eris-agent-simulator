@@ -342,17 +342,22 @@ function ReplayControls({
     )
       return null;
     return (
-      <span
+      // A real button, pushed to the right end of the bar: the bar spreads its children with
+      // space-between, and on a finished epoch the status on its right is empty, which left this
+      // control floating in the middle.
+      <button
+        type="button"
         onClick={() => startReplay(round.runId, first, last)}
         title={t("rounds.replayStartTitle")}
         style={{
-          font: "var(--text-xs) var(--font-mono)",
+          marginLeft: "auto",
+          padding: "0 var(--space-3)",
+          font: "var(--weight-medium) var(--text-sm) var(--font-sans)",
           color: "var(--text-link)",
-          cursor: "pointer",
         }}
       >
         {t("rounds.replayStart")}
-      </span>
+      </button>
     );
   }
 
@@ -520,7 +525,7 @@ export function RoundsBar({
         // absolutely positioned 34px label — then reaches past the last segment. The segment
         // clips it, but the strip has to own the clip too, or those few pixels scroll the page.
         <div
-          className={`seg-strip${round.intervals.length > 60 ? " seg-strip--dense" : ""}`}
+          className={`seg-strip${round.intervals.length > 60 ? " seg-strip--dense" : round.intervals.length > 12 ? " seg-strip--many" : ""}`}
           style={{ display: "flex", width: "100%", overflow: "hidden" }}
         >
           {/* What the strip is: without this the numbered cells read as an unexplained header. */}
