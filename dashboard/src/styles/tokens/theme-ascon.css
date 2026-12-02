@@ -69,10 +69,10 @@
   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
 
   /* ascon.dev's type: Space Grotesk for text, Space Mono for data, Instrument Serif as an accent.
-     Japanese in BIZ UDPGothic (the operator's choice), with the platform gothics behind it. */
-  --font-sans: 'Space Grotesk', 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, -apple-system, sans-serif;
-  --font-mono: 'Space Mono', 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, ui-monospace, monospace;
-  --font-serif: 'Instrument Serif', 'BIZ UDPGothic', serif;
+     Japanese in M PLUS 1 (the operator's choice), with the platform gothics behind it. */
+  --font-sans: 'Space Grotesk', 'M PLUS 1', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'M PLUS 1', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', 'M PLUS 1', serif;
 
   --radius-sm: 8px;
   --radius-md: 14px;
