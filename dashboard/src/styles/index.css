@@ -19,7 +19,10 @@
   cursor: pointer;
 }
 .row-link:hover {
-  background: var(--bg-surface-raised);
+  /* !important: some rows (the scenario board's wallet chips, a pinned standings row) set their own
+     inline background, which otherwise hid the hover entirely. */
+  background: color-mix(in oklch, var(--text-link) 10%, var(--bg-surface-raised)) !important;
+  box-shadow: inset 3px 0 0 var(--text-link);
 }
 
 @keyframes marker-pulse {
@@ -57,4 +60,40 @@
 .ui-select:hover:not(:disabled){border-color:var(--text-link) !important;background:color-mix(in oklch,var(--text-link) 8%,var(--bg-surface-raised)) !important;}
 .ui-select:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.ui-select{transition:none;}}
+
+/* The standings' scenario list on a phone (StandingsPage ScenarioRow): four columns left the
+   events column 13px wide, so "予定なし" wrapped one character per line and each row grew to 88px.
+   Under 640px the first three columns share the width and the events go on their own line. */
+@media (max-width:640px){
+  .scn-grid{grid-template-columns:minmax(0,1.2fr) 64px minmax(0,1.3fr) !important;row-gap:4px;white-space:nowrap;}
+  .scn-events{white-space:normal;}
+  .scn-events{grid-column:1/-1;}
+  .scn-events-head{display:none;}
+}
+
+/* The score chart (ScoreRaceChart) on a phone: keep the drawing at a readable width and let it
+   scroll sideways instead of shrinking its labels to ~4px. */
+@media (max-width:640px){.score-race-scroll{overflow-x:auto;}.score-race-scroll>svg{min-width:640px;}}
+
+/* Hover for everything else that can be clicked (operator, 12/3: "anything that is a link but shows
+   no change under the pointer"). An audit of every page in both modes found text links, small
+   buttons (the "?" tips, panel actions, filters, tabs, chart legend), clickable spans (back links,
+   the block-axis toggle) and the score chart's lines and labels with no visible change. One
+   treatment per kind, shared rather than per element:
+   - text links: the link-hover colour and an underline;
+   - buttons: the same tint as the header (.header-btn / .nav-link), border in the link colour
+     where there is one;
+   - inline clickable text (span/div with cursor: pointer): link-hover colour and underline;
+   - the score chart: a thicker line, a link-coloured label.
+   Controls with their own hover (header, interval buttons, epoch switch, rows) are left out. */
+a[href]:not(.nav-link):not(.brand-link):hover{color:var(--text-link-hover) !important;text-decoration:underline;text-underline-offset:3px;}
+.brand-link{transition:opacity var(--duration-fast) var(--ease-standard);}
+.brand-link:hover{opacity:.78;}
+button:not(:disabled):not(.seg):not(.cseg):not(.world-switch):not(.header-btn):not(.theme-toggle):hover{background-color:color-mix(in oklch,var(--text-link) 14%,transparent) !important;border-color:var(--text-link) !important;color:var(--text-link-hover) !important;}
+button:not(:disabled):not(.seg):not(.cseg):not(.world-switch):not(.header-btn):not(.theme-toggle):focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+span[style*="cursor: pointer"]:hover,div[style*="cursor: pointer"]:not(.row-link):hover{color:var(--text-link-hover) !important;text-decoration:underline;text-underline-offset:3px;}
+select:not(:disabled){cursor:pointer;}
+select:not(:disabled):hover{border-color:var(--text-link) !important;}
+svg path[style*="cursor: pointer"]:hover{stroke-width:3.5px;}
+svg text[style*="cursor: pointer"]:hover{fill:var(--text-link-hover);text-decoration:underline;}
 

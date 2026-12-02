@@ -78,6 +78,8 @@ const PARTICIPANT_GRID =
 const TABLE_HEAD: React.CSSProperties = {
   display: "grid",
   columnGap: "8px",
+  // One line per heading: on a phone "エージェント" wrapped in its narrowed column.
+  whiteSpace: "nowrap",
   padding: "9px 16px",
   borderBottom: "1px solid var(--border-subtle)",
   font: "var(--text-xs) var(--font-mono)",
@@ -255,7 +257,7 @@ function ScenarioRow({
         };
   return (
     <div
-      className={open ? "row-link" : undefined}
+      className={open ? "row-link scn-grid" : "scn-grid"}
       onClick={open}
       style={{
         display: "grid",
@@ -336,6 +338,7 @@ function ScenarioRow({
         </span>
       )}
       <span
+        className="scn-events"
         style={{
           display: "flex",
           flexWrap: "wrap",
@@ -678,7 +681,9 @@ export function StandingsPage() {
   const columns = [
     "30px",
     "44px",
-    "minmax(140px, 1fr)",
+    // On a phone the agent column gives way (ellipsis) so rank, name and the average score fit
+    // the screen; at 375px a 140px floor pushed the score off the first view.
+    narrow ? "minmax(0, 1fr)" : "minmax(140px, 1fr)",
     "96px",
     ...(narrow || dayShown !== null ? [] : ["92px"]),
     ...regimes.map(() => "minmax(66px, 92px)"),
@@ -1220,6 +1225,8 @@ export function StandingsPage() {
                               color: "var(--text-link)",
                               overflow: "hidden",
                               textOverflow: "ellipsis",
+                              whiteSpace: "nowrap",
+                              minWidth: 0,
                             }}
                             title={
                               table.participantOf[row.id]
@@ -1430,6 +1437,7 @@ export function StandingsPage() {
           <div style={{ overflowX: "auto" }}>
             <div style={{ minWidth: narrow ? 0 : "560px" }}>
               <div
+                className="scn-grid"
                 style={{
                   display: "grid",
                   gridTemplateColumns: SCENARIO_GRID,
@@ -1447,7 +1455,9 @@ export function StandingsPage() {
                 <span>
                   {mode.standings ? t("home.scenarios.col.leader") : ""}
                 </span>
-                <span>{t("home.scenarios.col.events")}</span>
+                <span className="scn-events-head">
+                  {t("home.scenarios.col.events")}
+                </span>
               </div>
               {scenarioRows.map((row) => (
                 <ScenarioRow

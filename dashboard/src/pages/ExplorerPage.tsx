@@ -526,8 +526,8 @@ export function ExplorerPage() {
           flexWrap: "wrap",
         }}
       >
-        <span style={SECTION_LABEL_STYLE}>{t("market.scope")}</span>
         <Select
+          ariaLabel={t("market.scope")}
           value={selectedRound === null ? "all" : String(selectedRound)}
           options={[
             {
