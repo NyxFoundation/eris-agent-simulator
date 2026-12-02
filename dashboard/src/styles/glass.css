@@ -149,3 +149,46 @@ body::before {
 .glass-tab:hover { background: rgba(255,255,255,0.6) !important; }
 .glass-tab[aria-selected="true"] { background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.75)) !important; color: var(--text-primary) !important;
   box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(40,22,52,0.10), 0 4px 12px -4px rgba(74,40,96,0.25); }
+
+/* ---- Type ----------------------------------------------------------------------------------- */
+
+/* Numbers line up in every column. */
+body { font-variant-numeric: tabular-nums; }
+
+/* Page titles in the display face, light and large like erisnet.xyz. */
+h1, h2 { font-family: var(--font-display) !important; font-weight: 600 !important; letter-spacing: -0.01em; }
+
+/* The tiny tracked uppercase mono label is the dark theme's voice; on glass it reads as noise.
+   Every label that carries it inline becomes a sentence-case UI label instead. */
+[style*="text-transform: uppercase"] {
+  text-transform: none !important;
+  letter-spacing: 0.005em !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* ---- Cards -------------------------------------------------------------------------------- */
+
+/* Smaller surfaces that are drawn as bordered cards inline (stat cards, overview cards, the board's
+   chips and block panel): the same glass edges and shadow, without their own backdrop blur
+   (the colour field is already soft, and dozens of blurred layers would cost scroll frames). */
+[style*="background: var(--bg-surface)"][style*="border: 1px solid"]:not(.glass):not(button):not(input):not(select),
+[style*="background: var(--bg-surface-raised)"][style*="border: 1px solid"]:not(.glass):not(.glass-pop):not(button):not(input):not(select) {
+  background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42)) !important;
+  border-color: rgba(255,255,255,0.7) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(91,63,106,0.08),
+    0 1px 2px rgba(40,22,52,0.05), 0 8px 20px -10px rgba(74,40,96,0.22) !important;
+}
+
+/* The standings' interval cursor: the same glass keys, smaller. */
+.glass-cstrip { gap: 3px; padding: 5px 8px; }
+.glass-cstrip[data-dense="true"] { gap: 0; padding: 3px 0; }
+.glass-cseg {
+  height: 18px !important; border-radius: 6px !important; border: 1px solid rgba(255,255,255,0.7) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(40,22,52,0.08) !important;
+}
+.glass-cstrip[data-dense="true"] .glass-cseg { border-radius: 0 !important; border-width: 0 !important; box-shadow: none !important; }
+.glass-cseg[data-state="past"] { background: linear-gradient(180deg, rgba(180,138,203,0.6), rgba(155,111,180,0.55)) !important; }
+.glass-cseg[data-state="current"] { background: linear-gradient(135deg, #7A5689, #C1609F) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 0 0 2px rgba(255,255,255,0.8), 0 4px 10px -2px rgba(193,96,159,0.5) !important; }
+.glass-cseg:hover { filter: brightness(1.06); }

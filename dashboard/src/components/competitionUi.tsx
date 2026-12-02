@@ -38,7 +38,7 @@ export function Panel({
     >
       <header
         style={{
-          padding: "13px 16px",
+          padding: "16px 20px",
           borderBottom: "1px solid var(--border-subtle)",
           display: "flex",
           alignItems: "flex-start",
@@ -62,11 +62,9 @@ export function Panel({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "4px",
-              font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-              letterSpacing: "var(--tracking-widest)",
-              textTransform: "uppercase",
-              color: "var(--text-secondary)",
+              gap: "6px",
+              font: "var(--weight-semibold) var(--text-md) var(--font-display)",
+              color: "var(--text-primary)",
             }}
           >
             {title}

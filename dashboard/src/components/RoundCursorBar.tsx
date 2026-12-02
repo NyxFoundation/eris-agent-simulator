@@ -39,6 +39,9 @@ function Segment({
   return (
     <button
       type="button"
+      className="glass-cseg"
+      data-state={state}
+      aria-pressed={state === "current"}
       onClick={onSelect}
       title={t("rounds.heading", { i: index })}
       style={{
@@ -86,6 +89,7 @@ export function RoundCursorBar({
 
   return (
     <div
+      className="glass-bar"
       style={{
         borderBottom: "1px solid var(--border-subtle)",
         background: "var(--bg-sunken)",
@@ -94,7 +98,11 @@ export function RoundCursorBar({
         zIndex: 5,
       }}
     >
-      <div style={{ display: "flex" }}>
+      <div
+        className="glass-cstrip"
+        data-dense={maxRound > 60 ? "true" : "false"}
+        style={{ display: "flex" }}
+      >
         {Array.from({ length: maxRound }, (_, i) => i + 1).map((i) => (
           <Segment
             key={i}
@@ -130,6 +138,8 @@ export function RoundCursorBar({
 
         <button
           type="button"
+          className="glass-pill"
+          aria-pressed={playing}
           onClick={() => setCursorPlaying(!playing)}
           style={{
             border: "1px solid var(--border-default)",
@@ -150,6 +160,8 @@ export function RoundCursorBar({
             <button
               key={s}
               type="button"
+              className="glass-pill"
+              aria-pressed={s === speed}
               onClick={() => setCursorSpeed(s as CursorSpeed)}
               style={{
                 border: "1px solid var(--border-subtle)",
