@@ -1,0 +1,68 @@
+/* Variant C: the colour field glass refracts, and the glass surfaces themselves. */
+
+html { background: #F4EEF8; }
+
+/* Large soft colour fields, fixed to the viewport. Only transform animates (compositor-only), and
+   not at all under prefers-reduced-motion. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -18vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 14% 18%, rgba(205, 140, 220, 0.55), transparent 62%),
+    radial-gradient(44vmax 44vmax at 86% 12%, rgba(150, 112, 196, 0.42), transparent 64%),
+    radial-gradient(50vmax 46vmax at 72% 86%, rgba(240, 168, 206, 0.55), transparent 62%),
+    radial-gradient(40vmax 40vmax at 18% 92%, rgba(172, 158, 236, 0.45), transparent 62%),
+    radial-gradient(30vmax 30vmax at 50% 50%, rgba(255, 255, 255, 0.55), transparent 70%);
+  animation: glass-drift 70s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes glass-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(3vmax, -2vmax, 0) rotate(7deg); }
+  100% { transform: translate3d(-2vmax, 2.5vmax, 0) rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* A glass container: translucent fill under a specular sheen, blur of what is behind, a lit
+   top-left edge and a shaded bottom-right edge, and a soft layered drop shadow. */
+.glass {
+  background: var(--glass-sheen), linear-gradient(var(--glass-fill), var(--glass-fill)) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-inset), var(--glass-shadow) !important;
+  border-radius: var(--glass-radius) !important;
+}
+/* Dense content (tables, logs): the same glass, filled more so text keeps its contrast. */
+.glass.glass-strong {
+  background: var(--glass-sheen), linear-gradient(var(--glass-fill-strong), var(--glass-fill-strong)) !important;
+}
+/* Full-width bars (the site header, the interval toolbar): glass without the card shape. */
+.glass-bar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.38)) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255,255,255,0.7) !important;
+  box-shadow: inset 0 -1px 0 rgba(91,63,106,0.10), 0 6px 20px -8px rgba(74,40,96,0.18) !important;
+}
+/* Popovers float above glass, so they are the most opaque layer. */
+.glass-pop {
+  background: var(--glass-sheen), linear-gradient(rgba(255,255,255,0.80), rgba(255,255,255,0.80)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid rgba(255,255,255,0.75) !important;
+  box-shadow: var(--glass-inset), 0 4px 10px rgba(40,22,52,.08), 0 30px 60px -12px rgba(74,40,96,.30) !important;
+  border-radius: 16px !important;
+}
+
+/* Without backdrop-filter, translucent white over the colour field is too thin to read on:
+   every glass layer becomes an opaque light surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass.glass-strong, .glass-pop { background: #FBF8FD !important; }
+  .glass-bar { background: #F8F4FB !important; }
+}

@@ -236,6 +236,7 @@ export function WorldSwitcher() {
       {open && (
         <div
           ref={listRef}
+          className="glass-pop"
           role="dialog"
           aria-label={t("picker.world")}
           style={{

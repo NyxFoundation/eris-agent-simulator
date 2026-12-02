@@ -557,10 +557,13 @@ export function RoundsBar({
 
   return (
     <div
+      className="glass-bar"
       style={{
         width: "100%",
         background: "var(--bg-sunken)",
         borderBottom: "1px solid var(--border-subtle)",
+        position: "relative",
+        zIndex: 20,
       }}
     >
       {round.intervals.length > 0 ? (
