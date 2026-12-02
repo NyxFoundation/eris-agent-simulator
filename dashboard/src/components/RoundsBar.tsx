@@ -658,8 +658,8 @@ export function RoundsBar({
         <ReplayControls round={round} transport={transport} />
         <span
           style={{
-            // The countdown is worth the large size while an epoch runs; "finished" is not, and at
-            // 20px it was the loudest word on a finished epoch's bar.
+            // The countdown is worth the large size while an epoch runs; a replay's percentage is
+            // not. ("finished" at 20px used to be the loudest word on a finished epoch's bar.)
             font: running
               ? "var(--weight-bold) var(--text-lg) var(--font-mono)"
               : "var(--text-sm) var(--font-mono)",
@@ -676,7 +676,9 @@ export function RoundsBar({
               })
             : running
               ? t("rounds.left", { t: countdown })
-              : t("common.finished")}
+              : // The status line on the left already says "finished"; saying it twice on one bar
+                // was noise. The span stays so the replay controls keep their place.
+                null}
         </span>
       </div>
       {selected && <RoundResults interval={selected} />}
