@@ -214,6 +214,7 @@ function LanguageToggle() {
   return (
     <button
       type="button"
+      className="header-btn"
       onClick={() => setLocale(other)}
       aria-label={t("header.language")}
       style={{
@@ -235,33 +236,55 @@ function LanguageToggle() {
   );
 }
 
-/** Light / dark, beside the language switch and drawn the same way; labelled with the mode it
- * switches to. Dark is the default (src/lib/theme.ts). */
+/** Light / dark, beside the language switch: a round button showing the mode it switches to (a sun
+ * in dark mode, a moon in light mode), with the words in its label and tooltip. Dark is the default
+ * (src/lib/theme.ts). */
 function ThemeToggle() {
   const theme = useTheme();
   const next = theme === "light" ? "dark" : "light";
+  const label = t(next === "light" ? "header.themeToLight" : "header.themeToDark");
   return (
     <button
       type="button"
       onClick={() => setTheme(next)}
-      aria-label={t(next === "light" ? "header.themeToLight" : "header.themeToDark")}
+      aria-label={label}
+      title={label}
       aria-pressed={theme === "light"}
-      className="theme-toggle"
+      className="header-btn theme-toggle"
       style={{
+        width: "32px",
         height: "32px",
-        padding: "0 11px",
+        padding: 0,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
         border: "1px solid var(--border-default)",
         borderRadius: "var(--radius-full)",
         background: "transparent",
         color: "var(--text-primary)",
-        font: "var(--text-xs) var(--font-sans)",
         cursor: "pointer",
-        whiteSpace: "nowrap",
         flexShrink: 0,
       }}
     >
-      {t(next === "light" ? "header.themeLight" : "header.themeDark")}
+      {next === "light" ? <SunIcon /> : <MoonIcon />}
     </button>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <circle cx="12" cy="12" r="4.2" fill="currentColor" fillOpacity="0.18" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="currentColor" fillOpacity="0.18" />
+    </svg>
   );
 }
 
@@ -279,6 +302,7 @@ function NavLink({
   return (
     <a
       href={item.path}
+      className="nav-link"
       onClick={inAppClick(item.path, onNavigate)}
       aria-current={active ? "page" : undefined}
       style={{

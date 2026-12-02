@@ -37,3 +37,15 @@
    :focus-visible, and it is the one control on that bar people come to the page to use. */
 .world-switch:hover{background:color-mix(in oklch, var(--text-link) 22%, transparent) !important;color:var(--text-link-hover) !important;}
 .world-switch:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+
+/* The header (SiteHeader): inline styles cannot carry :hover or :focus-visible. Each nav item
+   lights up under the pointer, in both modes, so the bar reads as a row of places to go; the
+   language and light/dark buttons share one hover. */
+.nav-link{transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard);}
+.nav-link:hover{color:var(--text-primary) !important;background:color-mix(in oklch,var(--text-link) 14%,transparent);}
+.nav-link:focus-visible{outline:2px solid var(--pink-300);outline-offset:-2px;}
+.header-btn{transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard);}
+.header-btn:hover{border-color:var(--pink-500) !important;background:color-mix(in oklch,var(--text-link) 14%,transparent) !important;}
+.header-btn:focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.nav-link,.header-btn{transition:none;}}
+
