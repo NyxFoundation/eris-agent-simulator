@@ -882,6 +882,10 @@ const en = {
     "Registration closes at the end of {last} (JST). Each team member registers with the form; a team has at most five members.",
   "header.language":
     "Switch language",
+  "header.themeLight": "Light",
+  "header.themeDark": "Dark",
+  "header.themeToLight": "Switch to the light display",
+  "header.themeToDark": "Switch to the dark display",
   "overview.title":
     "ASCON",
   "overview.lead":
@@ -2032,6 +2036,10 @@ const ja: Record<MessageKey, string> = {
     "受付は {last}（日本時間）の終わりまでです。チームの構成員はそれぞれフォームから登録します（1 チーム 5 名まで）。",
   "header.language":
     "表示言語を切り替える",
+  "header.themeLight": "ライト",
+  "header.themeDark": "ダーク",
+  "header.themeToLight": "表示を明るくする",
+  "header.themeToDark": "表示を暗くする",
   "overview.title":
     "ASCON",
   "overview.lead":

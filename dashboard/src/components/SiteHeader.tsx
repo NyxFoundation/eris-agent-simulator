@@ -21,6 +21,7 @@ import {
 import { isSeedProvider } from "@/data/provider";
 import { InfoTip, TipText } from "@/design-system/InfoTip";
 import { setLocale, useLocale } from "@/i18n/locale";
+import { setTheme, useTheme } from "@/lib/theme";
 import { t } from "@/i18n/messages";
 import { useIsMobile } from "@/lib/breakpoints";
 import { useMediaQuery } from "@/lib/useMediaQuery";
@@ -234,6 +235,36 @@ function LanguageToggle() {
   );
 }
 
+/** Light / dark, beside the language switch and drawn the same way; labelled with the mode it
+ * switches to. Dark is the default (src/lib/theme.ts). */
+function ThemeToggle() {
+  const theme = useTheme();
+  const next = theme === "light" ? "dark" : "light";
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={t(next === "light" ? "header.themeToLight" : "header.themeToDark")}
+      aria-pressed={theme === "light"}
+      className="theme-toggle"
+      style={{
+        height: "32px",
+        padding: "0 11px",
+        border: "1px solid var(--border-default)",
+        borderRadius: "var(--radius-full)",
+        background: "transparent",
+        color: "var(--text-primary)",
+        font: "var(--text-xs) var(--font-sans)",
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+        flexShrink: 0,
+      }}
+    >
+      {t(next === "light" ? "header.themeLight" : "header.themeDark")}
+    </button>
+  );
+}
+
 function NavLink({
   item,
   active,
@@ -353,6 +384,7 @@ export function SiteHeader({ activePage }: { activePage?: NavKey }) {
         >
           <RegisterButton compact={false} />
           <SubmitButton compact={false} />
+          <ThemeToggle />
           <LanguageToggle />
         </div>
       </header>
@@ -381,6 +413,7 @@ export function SiteHeader({ activePage }: { activePage?: NavKey }) {
         >
           <RegisterButton compact />
           <SubmitButton compact />
+          <ThemeToggle />
           <LanguageToggle />
           <button
             type="button"

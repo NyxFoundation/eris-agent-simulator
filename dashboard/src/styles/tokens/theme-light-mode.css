@@ -107,3 +107,8 @@ html[data-theme="light"]{
 html[data-theme="light"] .badge--success{color:#1E7A48 !important;}
 html[data-theme="light"] .badge--danger{color:#A8231C !important;}
 html[data-theme="light"] .badge--warning{color:#8A5D0E !important;}
+
+/* The header's light/dark switch (SiteHeader ThemeToggle): inline styles cannot carry the focus
+   ring or the hover. Not scoped: it is the same in both modes. */
+.theme-toggle:hover{border-color:var(--pink-500) !important;}
+.theme-toggle:focus-visible{outline:2px solid var(--border-focus,var(--pink-300));outline-offset:2px;}
