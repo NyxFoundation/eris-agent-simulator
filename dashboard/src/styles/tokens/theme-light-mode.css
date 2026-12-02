@@ -74,8 +74,6 @@ html[data-theme="light"] .cseg--current{background:var(--purple-600) !important;
 html[data-theme="light"] .cseg:focus-visible{outline-color:var(--purple-400);}
 
 /* The epoch switch: #406's gradient, no dark veil (the light page does not need one). */
-html[data-theme="light"] .world-switch,html[data-theme="light"] .world-switch:hover{background:linear-gradient(90deg,#6B4F79 0%,#A8478A 55%,#D9A6CC 100%) !important;border:none !important;color:#fff !important;box-shadow:0 1px 2px rgba(27,22,33,.12),0 4px 12px rgba(168,71,138,.18);text-shadow:0 1px 1px rgba(27,22,33,.2);}
-html[data-theme="light"] .world-switch:hover{filter:brightness(1.06);}
 html[data-theme="light"] .world-switch:focus-visible{outline-color:var(--purple-400);}
 html[data-theme="light"] .glass-bar button:not(.seg):not(.cseg):not(.world-switch){background:rgba(255,255,255,.8);}
 html[data-theme="light"] .glass-bar button:not(.seg):not(.cseg):not(.world-switch):hover{background:#fff !important;}
