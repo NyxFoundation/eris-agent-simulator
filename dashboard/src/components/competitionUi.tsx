@@ -58,6 +58,7 @@ export function Panel({
           }}
         >
           <span
+            className="panel-title"
             style={{
               display: "flex",
               alignItems: "center",

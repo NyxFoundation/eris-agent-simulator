@@ -1,14 +1,15 @@
 /* The web fonts come first: an @import must precede every other statement, and once the token
    files are inlined, one placed in typography.css lands after colors.css's rules. */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Quicksand:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 @import 'tailwindcss';
 @import './tokens/colors.css';
 @import './tokens/theme-light.css';
-@import './tokens/theme-eris.css';
 @import './tokens/typography.css';
 @import './tokens/spacing.css';
 @import './tokens/base.css';
 @import './tokens/layout.css';
+/* Variant B last, so its font and palette values win over the token files above. */
+@import './tokens/theme-eris.css';
 
 /* Rows that navigate somewhere: inline styles cannot express :hover, so the one hover
    affordance lives here. */

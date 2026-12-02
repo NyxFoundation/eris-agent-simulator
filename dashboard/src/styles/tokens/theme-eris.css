@@ -15,8 +15,20 @@
 --hairline:rgba(27,22,33,0.82);
 --shadow-sm:0 1px 2px rgba(27,22,33,.05),0 2px 8px rgba(27,22,33,.05);
 --shadow-md:0 2px 4px rgba(27,22,33,.05),0 8px 24px rgba(27,22,33,.08);
+--shadow-lg:0 4px 8px rgba(27,22,33,.06),0 16px 40px rgba(27,22,33,.12);
 --shadow-glow:var(--shadow-sm);
 --text-secondary:#5E5468;
 --text-tertiary:#7A7083;
+--font-sans:'Geist','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
+--font-display:'Quicksand','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
 }
 html{color-scheme:light;}
+
+/* Type. Page titles, panel titles and headline numbers in Quicksand, as erisnet sets its display
+   lines; everything else in Geist, with JetBrains Mono left to data. The components style inline,
+   so the variant reaches them with !important rather than editing each one. */
+h1{font-family:var(--font-display) !important;font-weight:500 !important;font-size:clamp(26px,2.3vw,34px) !important;letter-spacing:-0.01em !important;line-height:1.15 !important;}
+.panel-title{font:500 var(--text-base)/1.3 var(--font-display) !important;letter-spacing:0 !important;text-transform:none !important;color:var(--text-primary) !important;}
+.display-num{font-family:var(--font-display) !important;font-weight:500 !important;letter-spacing:-0.01em;}
+/* The tracked-caps mono labels: sentence case in the UI face. */
+[style*="text-transform: uppercase"]{text-transform:none !important;font-family:var(--font-sans) !important;letter-spacing:0 !important;}

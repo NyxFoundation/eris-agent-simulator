@@ -28,6 +28,7 @@ export function StatCard({
     >
       <span style={{ font: "var(--text-sm) var(--font-sans)", color: "var(--text-tertiary)" }}>{label}</span>
       <span
+        className="display-num"
         style={{
           font: "var(--weight-semibold) var(--text-2xl) var(--font-mono)",
           color: "var(--text-primary)",
