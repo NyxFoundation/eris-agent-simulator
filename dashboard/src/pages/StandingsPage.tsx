@@ -80,10 +80,9 @@ const TABLE_HEAD: React.CSSProperties = {
   columnGap: "8px",
   padding: "9px 16px",
   borderBottom: "1px solid var(--border-subtle)",
-  font: "var(--text-xs) var(--font-mono)",
+  font: "var(--text-xs) var(--font-sans)",
   color: "var(--text-tertiary)",
-  letterSpacing: "var(--tracking-wide)",
-  textTransform: "uppercase",
+  letterSpacing: "0.01em",
 };
 const TABLE_ROW: React.CSSProperties = {
   display: "grid",
@@ -114,9 +113,8 @@ const SHOW_MORE_BUTTON: React.CSSProperties = {
   margin: "10px 16px",
 };
 const BADGE: React.CSSProperties = {
-  font: "var(--weight-medium) 10px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase",
+  font: "var(--weight-medium) 10px var(--font-sans)",
+  letterSpacing: "0.01em",
   color: "var(--text-tertiary)",
   border: "1px solid var(--border-subtle)",
   borderRadius: "var(--radius-sm)",
@@ -144,9 +142,8 @@ function UnitLadder() {
         <TipText key={rung.label}>
           <span
             style={{
-              font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-              letterSpacing: "var(--tracking-wide)",
-              textTransform: "uppercase",
+              font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
+              letterSpacing: "0.01em",
               color: "var(--text-primary)",
             }}
           >
@@ -724,7 +721,7 @@ export function StandingsPage() {
               title={data.competition.id}
               style={{
                 margin: 0,
-                font: "var(--weight-bold) 21px var(--font-sans)",
+                font: "var(--weight-bold) 28px/1.1 var(--font-sans)",
                 letterSpacing: "var(--tracking-tight)",
               }}
             >
@@ -758,10 +755,9 @@ export function StandingsPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "2px",
-                font: "var(--text-xs) var(--font-mono)",
+                font: "var(--text-xs) var(--font-sans)",
                 color: "var(--text-tertiary)",
-                letterSpacing: "var(--tracking-wide)",
-                textTransform: "uppercase",
+                letterSpacing: "0.01em",
               }}
             >
               {t("units.title")}
@@ -774,7 +770,7 @@ export function StandingsPage() {
             <p
               style={{
                 margin: 0,
-                font: "var(--text-sm) var(--font-mono)",
+                font: "var(--text-sm) var(--font-sans)",
                 color: inProgress
                   ? "var(--warning-text)"
                   : "var(--text-secondary)",
@@ -1439,10 +1435,9 @@ export function StandingsPage() {
                   columnGap: "8px",
                   padding: "9px 16px",
                   borderBottom: "1px solid var(--border-subtle)",
-                  font: "var(--text-xs) var(--font-mono)",
+                  font: "var(--text-xs) var(--font-sans)",
                   color: "var(--text-tertiary)",
-                  letterSpacing: "var(--tracking-wide)",
-                  textTransform: "uppercase",
+                  letterSpacing: "0.01em",
                 }}
               >
                 <span>{t("home.scenarios.col.scenario")}</span>

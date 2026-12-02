@@ -427,9 +427,8 @@ export function WorldMap({
               justifyContent: "space-between",
               alignItems: "baseline",
               padding: "9px 11px 7px",
-              font: "var(--weight-semibold) var(--text-sm) var(--font-mono)",
-              letterSpacing: "var(--tracking-wide)",
-              textTransform: "uppercase",
+              font: "var(--weight-semibold) var(--text-sm) var(--font-sans)",
+              letterSpacing: "0.01em",
               color: "var(--text-secondary)",
             }}
           >
@@ -634,9 +633,8 @@ function ColumnHeading({
         overflow: "hidden",
         textOverflow: "ellipsis",
         whiteSpace: "nowrap",
-        font: "var(--text-xs) var(--font-mono)",
-        letterSpacing: "var(--tracking-wide)",
-        textTransform: "uppercase",
+        font: "var(--text-xs) var(--font-sans)",
+        letterSpacing: "0.01em",
         color: "var(--text-tertiary)",
       }}
     >

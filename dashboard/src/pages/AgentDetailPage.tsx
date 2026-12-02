@@ -38,9 +38,8 @@ import { cssVar } from "@/lib/cssVar";
 import type { AgentPosition, AgentTrade, VenueChart } from "@/data/types";
 
 const SECTION_LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
+  font: "var(--weight-medium) 9px var(--font-sans)",
+  letterSpacing: "0.01em",
   color: "var(--text-tertiary)",
 };
 
@@ -527,11 +526,10 @@ function StandingTab({ standing }: { standing: CompetitionStanding }) {
                     display: "grid",
                     gridTemplateColumns: "60px 1fr 110px 90px 80px",
                     padding: "6px 8px",
-                    font: "var(--text-xs) var(--font-mono)",
+                    font: "var(--text-xs) var(--font-sans)",
                     color: "var(--text-tertiary)",
                     borderBottom: "1px solid var(--border-subtle)",
-                    textTransform: "uppercase",
-                    letterSpacing: "var(--tracking-wide)",
+                    letterSpacing: "0.01em",
                   }}
                 >
                   <span>s</span>
@@ -601,11 +599,10 @@ function StandingTab({ standing }: { standing: CompetitionStanding }) {
                       display: "grid",
                       gridTemplateColumns: "1fr 80px 100px 100px",
                       padding: "6px 8px",
-                      font: "var(--text-xs) var(--font-mono)",
+                      font: "var(--text-xs) var(--font-sans)",
                       color: "var(--text-tertiary)",
                       borderBottom: "1px solid var(--border-subtle)",
-                      textTransform: "uppercase",
-                      letterSpacing: "var(--tracking-wide)",
+                      letterSpacing: "0.01em",
                     }}
                   >
                     <span>{t("agent.standing.col.regime")}</span>
@@ -1068,9 +1065,8 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                     display: "grid",
                     gridTemplateColumns: POSITIONS_GRID,
                     minWidth: "fit-content",
-                    font: "9px var(--font-mono)",
+                    font: "9px var(--font-sans)",
                     color: "var(--text-tertiary)",
-                    textTransform: "uppercase",
                     padding: "0 2px 4px",
                   }}
                 >
@@ -1151,10 +1147,9 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                   : ROUNDS_GRID_NO_RANK,
                 padding: "10px 16px",
                 background: "var(--bg-surface)",
-                font: "9px var(--font-mono)",
+                font: "9px var(--font-sans)",
                 color: "var(--text-tertiary)",
-                textTransform: "uppercase",
-                letterSpacing: "var(--tracking-wide)",
+                letterSpacing: "0.01em",
                 borderBottom: "1px solid var(--border-subtle)",
               }}
             >
@@ -1271,10 +1266,9 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                 minWidth: "fit-content",
                 padding: "10px 16px",
                 background: "var(--bg-surface)",
-                font: "9px var(--font-mono)",
+                font: "9px var(--font-sans)",
                 color: "var(--text-tertiary)",
-                textTransform: "uppercase",
-                letterSpacing: "var(--tracking-wide)",
+                letterSpacing: "0.01em",
                 borderBottom: "1px solid var(--border-subtle)",
               }}
             >
@@ -1315,10 +1309,9 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                 minWidth: "fit-content",
                 padding: "10px 16px",
                 background: "var(--bg-surface)",
-                font: "9px var(--font-mono)",
+                font: "9px var(--font-sans)",
                 color: "var(--text-tertiary)",
-                textTransform: "uppercase",
-                letterSpacing: "var(--tracking-wide)",
+                letterSpacing: "0.01em",
                 borderBottom: "1px solid var(--border-subtle)",
               }}
             >

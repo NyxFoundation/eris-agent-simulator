@@ -21,9 +21,8 @@ import {
 import { t } from "@/i18n/messages";
 
 const LABEL = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
+  font: "var(--weight-medium) var(--text-xs) var(--font-sans)",
+  letterSpacing: "0.01em",
   color: "var(--text-tertiary)",
 };
 
@@ -37,26 +36,18 @@ function Segment({
   onSelect: () => void;
 }) {
   return (
+    // The same pills as the interval bar (variant D): scored = accent tint, the cursor = the
+    // accent gradient, not yet reached = dashed.
     <button
       type="button"
+      className={`seg ${state === "current" ? "is-selected" : state === "past" ? "is-done" : "is-upcoming"}`}
       onClick={onSelect}
+      aria-pressed={state === "current"}
       title={t("rounds.heading", { i: index })}
-      style={{
-        flex: 1,
-        minWidth: "6px",
-        height: "22px",
-        border: "none",
-        padding: 0,
-        cursor: "pointer",
-        background:
-          state === "current"
-            ? "var(--pink-500)"
-            : state === "past"
-              ? "color-mix(in oklch, var(--pink-500), transparent 68%)"
-              : "var(--bg-surface-raised)",
-        borderRight: "1px solid var(--bg-canvas)",
-      }}
-    />
+      style={{ height: "26px" }}
+    >
+      <span className="seg-label">{String(index).padStart(2, "0")}</span>
+    </button>
   );
 }
 
@@ -88,13 +79,15 @@ export function RoundCursorBar({
     <div
       style={{
         borderBottom: "1px solid var(--border-subtle)",
-        background: "var(--bg-sunken)",
+        background: "color-mix(in oklch, var(--bg-surface) 82%, transparent)",
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
         position: "sticky",
         top: "var(--header-h)",
         zIndex: 5,
       }}
     >
-      <div style={{ display: "flex" }}>
+      <div className={`seg-row${maxRound > 48 ? " is-dense" : ""}`}>
         {Array.from({ length: maxRound }, (_, i) => i + 1).map((i) => (
           <Segment
             key={i}
@@ -130,17 +123,9 @@ export function RoundCursorBar({
 
         <button
           type="button"
+          className="btn-primary"
           onClick={() => setCursorPlaying(!playing)}
-          style={{
-            border: "1px solid var(--border-default)",
-            borderRadius: "var(--radius-sm)",
-            background: playing ? "var(--pink-500)" : "transparent",
-            color: playing ? "var(--gray-950)" : "var(--text-secondary)",
-            font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-            padding: "3px 11px",
-            cursor: "pointer",
-            letterSpacing: "var(--tracking-wide)",
-          }}
+          style={{ height: "30px" }}
         >
           {playing ? t("cursor.pause") : t("cursor.play")}
         </button>
@@ -150,18 +135,10 @@ export function RoundCursorBar({
             <button
               key={s}
               type="button"
+              className="btn"
+              aria-pressed={s === speed}
               onClick={() => setCursorSpeed(s as CursorSpeed)}
-              style={{
-                border: "1px solid var(--border-subtle)",
-                borderRadius: "var(--radius-sm)",
-                background:
-                  s === speed ? "var(--bg-surface-raised)" : "transparent",
-                color:
-                  s === speed ? "var(--text-primary)" : "var(--text-tertiary)",
-                font: "var(--text-xs) var(--font-mono)",
-                padding: "3px 8px",
-                cursor: "pointer",
-              }}
+              style={{ height: "28px", padding: "0 10px", font: "var(--text-xs) var(--font-mono)" }}
             >
               {s}x
             </button>
@@ -171,15 +148,9 @@ export function RoundCursorBar({
         {!atEnd && (
           <button
             type="button"
+            className="btn"
             onClick={() => seekCursor(null)}
-            style={{
-              border: "none",
-              background: "transparent",
-              color: "var(--text-link)",
-              font: "var(--text-xs) var(--font-mono)",
-              cursor: "pointer",
-              padding: 0,
-            }}
+            style={{ height: "28px" }}
           >
             {t("cursor.jumpFinal")}
           </button>

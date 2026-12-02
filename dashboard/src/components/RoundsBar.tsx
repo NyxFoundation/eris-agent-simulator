@@ -62,9 +62,8 @@ function formatTxCount(interval: RoundInterval): string {
 }
 
 const LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
+  font: "var(--weight-medium) 9px var(--font-sans)",
+  letterSpacing: "0.01em",
   color: "var(--text-tertiary)",
 };
 
@@ -200,7 +199,7 @@ function RoundResults({ interval }: { interval: RoundInterval }) {
       ) : interval.results.length === 0 ? (
         <span
           style={{
-            font: "var(--text-sm) var(--font-mono)",
+            font: "var(--text-sm) var(--font-sans)",
             color: "var(--text-tertiary)",
           }}
         >
@@ -608,7 +607,7 @@ export function RoundsBar({
           <WorldSwitcher />
           <span
             style={{
-              font: "var(--text-sm) var(--font-mono)",
+              font: "var(--text-sm) var(--font-sans)",
               color: running ? "var(--pink-300)" : "var(--text-secondary)",
             }}
           >
@@ -641,7 +640,7 @@ export function RoundsBar({
             // not. ("finished" at 20px used to be the loudest word on a finished epoch's bar.)
             font: running
               ? "var(--weight-bold) var(--text-lg) var(--font-mono)"
-              : "var(--text-sm) var(--font-mono)",
+              : "var(--text-sm) var(--font-sans)",
             color: running ? "var(--pink-300)" : "var(--text-tertiary)",
           }}
         >

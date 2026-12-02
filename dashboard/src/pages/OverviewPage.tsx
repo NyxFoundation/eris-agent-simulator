@@ -63,15 +63,16 @@ import { navigate } from "@/navigation";
 const TOP_N = 5;
 
 const EYEBROW: React.CSSProperties = {
-  font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase",
+  font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
+  letterSpacing: "0.01em",
   color: "var(--text-secondary)",
 };
 
 const LINK: React.CSSProperties = {
   color: "var(--text-link)",
   textDecoration: "none",
+  // Prose, not data: Space Mono's section sign reads as a dollar sign ("Rules $4.4").
+  fontFamily: "var(--font-sans)",
 };
 
 const FORMULA: React.CSSProperties = {
@@ -229,7 +230,7 @@ function SchedulePanel({ now, locale }: { now: number; locale: Locale }) {
             >
               <span
                 style={{
-                  font: "var(--text-xs) var(--font-mono)",
+                  font: "var(--text-xs) var(--font-sans)",
                   color:
                     status === "now"
                       ? "var(--pink-300)"
@@ -399,7 +400,7 @@ function StepsPanel({ now, locale }: { now: number; locale: Locale }) {
                       <span
                         style={{
                           marginLeft: "6px",
-                          font: "var(--text-xs) var(--font-mono)",
+                          font: "var(--text-xs) var(--font-sans)",
                           color: "var(--text-tertiary)",
                         }}
                       >
@@ -410,7 +411,7 @@ function StepsPanel({ now, locale }: { now: number; locale: Locale }) {
                   {status && (
                     <span
                       style={{
-                        font: "var(--text-xs) var(--font-mono)",
+                        font: "var(--text-xs) var(--font-sans)",
                         color: status.tone,
                       }}
                     >
@@ -543,7 +544,7 @@ function RuleCard({
       )}
       <span
         style={{
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
           lineHeight: 1.6,
         }}
@@ -553,7 +554,7 @@ function RuleCard({
       <span
         style={{
           marginTop: "auto",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
         }}
       >
@@ -816,10 +817,9 @@ function TopStandingsTable({ now }: { now: number }) {
               ...TOP_GRID,
               padding: "8px 16px",
               borderBottom: "1px solid var(--border-subtle)",
-              font: "var(--text-xs) var(--font-mono)",
+              font: "var(--text-xs) var(--font-sans)",
               color: "var(--text-tertiary)",
-              letterSpacing: "var(--tracking-wide)",
-              textTransform: "uppercase",
+              letterSpacing: "0.01em",
             }}
           >
             <span role="columnheader">{t("overview.top.col.rank")}</span>
@@ -875,7 +875,7 @@ function TopStandingsTable({ now }: { now: number }) {
                 role="cell"
                 style={{
                   textAlign: "right",
-                  font: "var(--text-xs) var(--font-mono)",
+                  font: "var(--text-xs) var(--font-sans)",
                   color: "var(--text-secondary)",
                 }}
               >
@@ -939,7 +939,7 @@ function LinkGroup({
           display: "flex",
           flexDirection: "column",
           gap: "3px",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           minWidth: 0,
         }}
       >
@@ -1030,10 +1030,12 @@ export function OverviewPage() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <h1
+              className="grad-text"
               style={{
                 margin: 0,
-                font: "var(--weight-bold) 24px var(--font-sans)",
-                letterSpacing: "var(--tracking-tight)",
+                // ascon.dev's wordmark: bold Space Grotesk in the accent gradient.
+                font: "var(--weight-bold) 40px/1.05 var(--font-sans)",
+                letterSpacing: "-0.01em",
               }}
             >
               {t("overview.title")}

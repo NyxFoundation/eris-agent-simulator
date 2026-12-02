@@ -160,9 +160,8 @@ export function StateChart({ chart }: { chart: VenueChart }) {
       >
         <span
           style={{
-            font: "var(--weight-medium) 9px var(--font-mono)",
-            letterSpacing: "var(--tracking-widest)",
-            textTransform: "uppercase",
+            font: "var(--weight-medium) 9px var(--font-sans)",
+            letterSpacing: "0.01em",
             color: "var(--text-tertiary)",
           }}
         >

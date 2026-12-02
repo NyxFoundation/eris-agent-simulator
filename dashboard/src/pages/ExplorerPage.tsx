@@ -37,9 +37,8 @@ import type { ExplorerBlock, ExplorerTransaction } from "@/data/types";
 const TX_PAGE = 60;
 
 const SECTION_LABEL_STYLE = {
-  font: "var(--weight-medium) 9px var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
+  font: "var(--weight-medium) 9px var(--font-sans)",
+  letterSpacing: "0.01em",
   color: "var(--text-tertiary)",
 };
 

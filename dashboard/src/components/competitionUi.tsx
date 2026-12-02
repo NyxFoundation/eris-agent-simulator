@@ -27,17 +27,20 @@ export function Panel({
   return (
     <section
       style={{
-        border: "1px solid var(--border-subtle)",
-        borderRadius: "var(--radius-sm)",
+        // ascon.dev's card (.app-card): surface, a 13% hairline, 14px radius, and a soft drop.
+        border: "1px solid var(--border-default)",
+        borderRadius: "var(--radius-md)",
         background: "var(--bg-surface)",
+        boxShadow: "var(--shadow-md)",
         display: "flex",
         flexDirection: "column",
         minWidth: 0,
+        overflow: "hidden",
       }}
     >
       <header
         style={{
-          padding: "13px 16px",
+          padding: "16px 18px 14px",
           borderBottom: "1px solid var(--border-subtle)",
           display: "flex",
           alignItems: "flex-start",
@@ -61,11 +64,11 @@ export function Panel({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "4px",
-              font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-              letterSpacing: "var(--tracking-widest)",
-              textTransform: "uppercase",
-              color: "var(--text-secondary)",
+              gap: "6px",
+              // ascon.dev's card title (.app-name): Space Grotesk 17px semibold, tight tracking.
+              font: "var(--weight-semibold) 17px var(--font-sans)",
+              letterSpacing: "-0.01em",
+              color: "var(--text-primary)",
             }}
           >
             {title}
@@ -74,9 +77,9 @@ export function Panel({
           {subtitle && (
             <span
               style={{
-                font: "var(--text-xs) var(--font-sans)",
-                color: "var(--text-tertiary)",
-                lineHeight: 1.5,
+                font: "var(--text-sm) var(--font-sans)",
+                color: "var(--text-secondary)",
+                lineHeight: 1.55,
                 // A panel is as wide as its table; its explanation is not. Widening the page for a
                 // 1556px standings table would otherwise have set this paragraph on a 1700px
                 // measure, which nobody can track back to the start of the next line.
@@ -102,15 +105,8 @@ export function Panel({
               <button
                 type="button"
                 onClick={action.onClick}
-                style={{
-                  border: "none",
-                  background: "transparent",
-                  color: "var(--text-link)",
-                  font: "var(--text-xs) var(--font-mono)",
-                  cursor: "pointer",
-                  padding: 0,
-                  whiteSpace: "nowrap",
-                }}
+                className="btn"
+                style={{ whiteSpace: "nowrap", height: "30px" }}
               >
                 {action.label}
               </button>

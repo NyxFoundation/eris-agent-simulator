@@ -46,17 +46,15 @@ const TONE_COLOR: Record<TapeTone, string> = {
 };
 
 const PANEL_TITLE = {
-  font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-  letterSpacing: "var(--tracking-widest)",
-  textTransform: "uppercase" as const,
-  color: "var(--text-secondary)",
+  font: "var(--weight-semibold) 15px var(--font-sans)",
+  letterSpacing: "-0.005em",
+  color: "var(--text-primary)",
 };
 
 const COLUMN_LABEL = {
-  font: "var(--text-xs) var(--font-mono)",
+  font: "var(--text-xs) var(--font-sans)",
   color: "var(--text-tertiary)",
-  letterSpacing: "var(--tracking-wide)",
-  textTransform: "uppercase" as const,
+  letterSpacing: "0.01em",
 };
 
 /** Where the replay head goes when the reader leaves mid-walk. */
@@ -468,9 +466,8 @@ export function ScenarioPage({
         <a
           onClick={() => navigate("/standings")}
           style={{
-            font: "var(--text-xs) var(--font-mono)",
-            letterSpacing: "var(--tracking-wide)",
-            textTransform: "uppercase",
+            font: "var(--text-xs) var(--font-sans)",
+            letterSpacing: "0.01em",
             color: "var(--text-tertiary)",
             cursor: "pointer",
             textDecoration: "none",
@@ -488,7 +485,7 @@ export function ScenarioPage({
           <h1
             style={{
               margin: 0,
-              font: "var(--weight-bold) 21px var(--font-sans)",
+              font: "var(--weight-bold) 28px/1.1 var(--font-sans)",
               letterSpacing: "var(--tracking-tight)",
               color: "var(--text-primary)",
             }}
@@ -506,7 +503,7 @@ export function ScenarioPage({
         </div>
         <span
           style={{
-            font: "var(--text-sm) var(--font-mono)",
+            font: "var(--text-sm) var(--font-sans)",
             color: "var(--text-secondary)",
           }}
         >

@@ -18,7 +18,7 @@ export function StatCard({
       style={{
         background: "var(--bg-surface)",
         border: "1px solid var(--border-subtle)",
-        borderRadius: "var(--radius-lg)",
+        borderRadius: "var(--radius-md)",
         padding: "var(--space-4) var(--space-5)",
         display: "flex",
         flexDirection: "column",
