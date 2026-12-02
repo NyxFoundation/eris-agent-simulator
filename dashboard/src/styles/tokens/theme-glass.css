@@ -1,49 +1,28 @@
-/* Variant C: light "liquid glass" theme.
+/* Variant C: liquid glass on the dashboard's own dark palette.
  *
- * The components are written against the dark palette, and many use the raw ramps directly
- * (--gray-900 as a surface, --gray-50 as text, --pink-300 as accent text). So this theme flips the
- * ramps themselves -- 950 is now the lightest and 50 the darkest -- and every semantic token in
- * colors.css (which is defined on the ramps) and every raw use flips with it. Accent hues are
- * darkened so they stay readable as text on a light glass surface (>= 4.5:1 on white). */
+ * colors.css is the palette and stays as it is (dark canvas, light text, pink/purple accents).
+ * This file only makes the surfaces translucent so the colour field behind the page shows through
+ * them, and defines the glass recipe the glass classes share. */
 :root{
---gray-950:#FBF9FD;--gray-900:#F4F0F8;--gray-800:#ECE6F1;--gray-700:#E0D8E8;--gray-600:#CFC5D9;
---gray-500:#B0A4BC;--gray-400:#736880;--gray-300:#5F5469;--gray-200:#4A4054;--gray-100:#33293C;--gray-50:#1B1621;
-
---purple-950:#FAF6FC;--purple-900:#F2EAF6;--purple-800:#E8DCEF;--purple-700:#D8C4E3;--purple-600:#B494C6;
---purple-500:#86669A;--purple-400:#7A5689;--purple-300:#6B4F79;--purple-200:#5B3F6A;--purple-100:#8E3F78;--purple-50:#3E2A4A;
-
---pink-500:#C1609F;--pink-300:#963A7A;
-
---green-500:#2E9A5A;--green-300:#1C7040;--green-900:#E1F4E8;
---red-500:#D23E55;--red-300:#A92740;--red-900:#FBE4E8;
---amber-500:#C4861A;--amber-300:#7F540A;--amber-900:#FAEFD9;
-
-/* Surfaces are translucent: the colour field behind the page shows through every layer. */
+/* The page itself is the colour field (glass.css), so the canvas is clear. */
 --bg-canvas:transparent;
---bg-surface:rgba(255,255,255,0.40);
---bg-surface-raised:rgba(255,255,255,0.64);
---bg-surface-overlay:rgba(255,255,255,0.82);
---bg-sunken:rgba(255,255,255,0.28);
---border-subtle:rgba(91,63,106,0.12);
---border-default:rgba(91,63,106,0.20);
---border-strong:rgba(91,63,106,0.32);
---text-on-accent:#FFFFFF;
+/* The dark surfaces, translucent: gray-900 / gray-800 / gray-700 / the sunken black. */
+--bg-surface:rgba(21,18,26,0.55);
+--bg-surface-raised:rgba(28,24,34,0.66);
+--bg-surface-overlay:rgba(38,32,48,0.82);
+--bg-sunken:rgba(10,9,12,0.42);
+/* Hairlines as light on dark glass rather than opaque greys. */
+--border-subtle:rgba(243,238,246,0.07);
+--border-default:rgba(243,238,246,0.12);
+--border-strong:rgba(243,238,246,0.20);
 
---shadow-sm:0 1px 2px rgba(40,22,52,.06),0 2px 6px rgba(40,22,52,.05);
---shadow-md:0 2px 4px rgba(40,22,52,.05),0 10px 24px rgba(40,22,52,.09);
---shadow-lg:0 4px 8px rgba(40,22,52,.06),0 24px 56px rgba(74,40,96,.18);
---shadow-glow:0 0 0 1px rgba(107,79,121,.18),0 8px 24px rgba(107,79,121,.14);
---focus-ring:0 0 0 2px rgba(255,255,255,.9),0 0 0 4px #9B5FB0;
-
-/* Glass recipe, shared by every glass surface. */
---glass-fill:rgba(255,255,255,0.42);
---glass-fill-strong:rgba(255,255,255,0.72);
---glass-fill-soft:rgba(255,255,255,0.26);
---glass-blur:blur(24px) saturate(1.7);
---glass-edge:rgba(255,255,255,0.6);
---glass-sheen:linear-gradient(180deg,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0.12) 38%,rgba(255,255,255,0) 60%);
---glass-inset:inset 1px 1px 0 rgba(255,255,255,0.85),inset -1px -1px 0 rgba(91,63,106,0.10);
---glass-shadow:0 1px 2px rgba(40,22,52,.05),0 8px 24px rgba(40,22,52,.07),0 28px 56px -16px rgba(91,50,110,.20);
+/* Glass recipe. */
+--glass-fill:rgba(21,18,26,0.52);
+--glass-fill-strong:rgba(21,18,26,0.80);
+--glass-blur:blur(24px) saturate(1.6);
+--glass-edge:rgba(255,255,255,0.08);
+--glass-sheen:linear-gradient(180deg,rgba(255,255,255,0.075) 0%,rgba(255,255,255,0.02) 36%,rgba(255,255,255,0) 60%);
+--glass-inset:inset 1px 1px 0 rgba(255,255,255,0.10),inset -1px -1px 0 rgba(0,0,0,0.40);
+--glass-shadow:0 1px 2px rgba(0,0,0,.40),0 10px 28px rgba(0,0,0,.35),0 30px 60px -20px rgba(0,0,0,.55);
 --glass-radius:18px;
 }
-::selection{background:#E2C7EE;color:#1B1621}

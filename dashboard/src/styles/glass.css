@@ -1,6 +1,6 @@
 /* Variant C: the colour field glass refracts, and the glass surfaces themselves. */
 
-html { background: #F4EEF8; }
+html { background: #0E0C11; }
 
 /* Large soft colour fields, fixed to the viewport. Only transform animates (compositor-only), and
    not at all under prefers-reduced-motion. */
@@ -11,11 +11,11 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(38vmax 38vmax at 14% 18%, rgba(205, 140, 220, 0.55), transparent 62%),
-    radial-gradient(44vmax 44vmax at 86% 12%, rgba(150, 112, 196, 0.42), transparent 64%),
-    radial-gradient(50vmax 46vmax at 72% 86%, rgba(240, 168, 206, 0.55), transparent 62%),
-    radial-gradient(40vmax 40vmax at 18% 92%, rgba(172, 158, 236, 0.45), transparent 62%),
-    radial-gradient(30vmax 30vmax at 50% 50%, rgba(255, 255, 255, 0.55), transparent 70%);
+    radial-gradient(38vmax 38vmax at 14% 18%, rgba(107, 79, 121, 0.42), transparent 62%),
+    radial-gradient(44vmax 44vmax at 86% 12%, rgba(72, 58, 150, 0.30), transparent 64%),
+    radial-gradient(50vmax 46vmax at 72% 86%, rgba(150, 52, 120, 0.30), transparent 62%),
+    radial-gradient(40vmax 40vmax at 18% 92%, rgba(84, 64, 140, 0.28), transparent 62%),
+    radial-gradient(30vmax 30vmax at 50% 50%, rgba(201, 169, 224, 0.05), transparent 70%);
   animation: glass-drift 70s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -44,43 +44,45 @@ body::before {
 }
 /* Full-width bars (the site header, the interval toolbar): glass without the card shape. */
 .glass-bar {
-  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.38)) !important;
+  background: linear-gradient(180deg, rgba(28,24,34,0.74), rgba(21,18,26,0.56)) !important;
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid rgba(255,255,255,0.7) !important;
-  box-shadow: inset 0 -1px 0 rgba(91,63,106,0.10), 0 6px 20px -8px rgba(74,40,96,0.18) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(0,0,0,0.45), 0 10px 24px -12px rgba(0,0,0,0.7) !important;
 }
 /* Popovers float above glass, so they are the most opaque layer. A popover inside a glass bar
    cannot blur the page under the bar (the bar is its backdrop root), so the fill alone has to
    hide the text behind it. */
 .glass-pop {
-  background: var(--glass-sheen), #FCF9FD !important;
+  background: var(--glass-sheen), #1C1822 !important;
   -webkit-backdrop-filter: blur(28px) saturate(1.8);
   backdrop-filter: blur(28px) saturate(1.8);
-  border: 1px solid rgba(255,255,255,0.75) !important;
-  box-shadow: var(--glass-inset), 0 4px 10px rgba(40,22,52,.08), 0 30px 60px -12px rgba(74,40,96,.30) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  box-shadow: var(--glass-inset), 0 4px 10px rgba(0,0,0,.45), 0 30px 60px -12px rgba(0,0,0,.65) !important;
   border-radius: 16px !important;
 }
 
-/* Without backdrop-filter, translucent white over the colour field is too thin to read on:
-   every glass layer becomes an opaque light surface. */
+/* Without backdrop-filter, a translucent dark fill over the colour field lets the field's
+   colour wash through text: every glass layer becomes an opaque dark surface instead. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass, .glass.glass-strong, .glass-pop { background: #FBF8FD !important; }
-  .glass-bar { background: #F8F4FB !important; }
+  .glass, .glass.glass-strong { background: #15121A !important; }
+  .glass-pop { background: #1C1822 !important; }
+  .glass-bar { background: #15121A !important; }
+  .glass-pill, .glass-seg, .glass-cseg { background: #1C1822 !important; }
 }
 
 /* ---- Controls: glass pills ---------------------------------------------------------------- */
 
-/* A pill: a small piece of glass with a lit top edge. Pressed / selected pills sink (inner shadow,
-   darker tint); hover lifts them (brighter fill). */
+/* A pill: a small piece of dark glass with a lit top edge. Pressed / selected pills sink (inner
+   shadow, purple fill); hover lifts them (brighter fill). */
 .glass-pill {
   border-radius: 999px !important;
-  border: 1px solid rgba(255,255,255,0.75) !important;
-  background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.46)) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.6);
-  backdrop-filter: blur(12px) saturate(1.6);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(91,63,106,0.10),
-    0 1px 2px rgba(40,22,52,0.08), 0 4px 12px -4px rgba(74,40,96,0.18) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(0,0,0,0.45),
+    0 1px 2px rgba(0,0,0,0.45), 0 6px 14px -6px rgba(0,0,0,0.6) !important;
   color: var(--text-primary) !important;
   font-family: var(--font-sans) !important;
   min-height: 30px;
@@ -88,69 +90,68 @@ body::before {
   padding-right: 12px !important;
   transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), background var(--duration-fast);
 }
-.glass-pill:hover { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.66)) !important; transform: translateY(-1px); }
+.glass-pill:hover { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06)) !important; transform: translateY(-1px); }
 .glass-pill:active { transform: translateY(0); }
 .glass-pill[aria-pressed="true"], .glass-pill[aria-selected="true"] {
-  background: linear-gradient(180deg, rgba(122,86,137,0.92), rgba(160,90,150,0.88)) !important;
+  background: linear-gradient(180deg, #6B4F79, #83598C) !important;
   color: #FFFFFF !important;
-  border-color: rgba(255,255,255,0.35) !important;
-  box-shadow: inset 0 2px 6px rgba(40,10,50,0.35), inset 0 -1px 0 rgba(255,255,255,0.25), 0 1px 2px rgba(40,22,52,0.10) !important;
+  border-color: rgba(255,255,255,0.16) !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(255,255,255,0.12), 0 1px 2px rgba(0,0,0,0.4) !important;
 }
-.glass-pill:focus-visible, .glass-seg:focus-visible, .world-switch:focus-visible, .glass-tab:focus-visible {
-  outline: 2px solid #9B5FB0; outline-offset: 2px;
+.glass-pill:focus-visible, .glass-seg:focus-visible, .world-switch:focus-visible, .glass-tab:focus-visible, .glass-cseg:focus-visible {
+  outline: 2px solid var(--purple-200); outline-offset: 2px;
 }
 
-/* The epoch switch: the page's primary action, a tinted glass pill in purple -> pink. */
+/* The epoch switch: the page's primary action, a tinted purple -> pink glass pill. */
 .world-switch {
   border-radius: 999px !important;
-  border: 1px solid rgba(255,255,255,0.55) !important;
-  background: linear-gradient(135deg, rgba(107,79,121,0.92), rgba(193,96,159,0.88)) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.6);
-  backdrop-filter: blur(12px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  background: linear-gradient(135deg, rgba(94,68,112,0.95), rgba(154,90,140,0.92)) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
   color: #FFFFFF !important;
   padding: 0 16px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 4px rgba(40,10,50,0.25),
-    0 2px 6px rgba(74,40,96,0.25), 0 10px 24px -8px rgba(193,96,159,0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -2px 4px rgba(0,0,0,0.35),
+    0 2px 6px rgba(0,0,0,0.45), 0 10px 22px -10px rgba(0,0,0,0.7) !important;
   transition: transform var(--duration-fast) var(--ease-standard), filter var(--duration-fast);
 }
-.world-switch:hover { filter: brightness(1.08); transform: translateY(-1px); background: linear-gradient(135deg, rgba(107,79,121,0.96), rgba(193,96,159,0.94)) !important; color: #FFFFFF !important; }
-.world-switch[aria-expanded="true"] { transform: translateY(0); box-shadow: inset 0 2px 8px rgba(40,10,50,0.45), 0 1px 2px rgba(74,40,96,0.2) !important; }
+.world-switch:hover { filter: brightness(1.1); transform: translateY(-1px); background: linear-gradient(135deg, rgba(94,68,112,1), rgba(154,90,140,1)) !important; color: #FFFFFF !important; }
+.world-switch[aria-expanded="true"] { transform: translateY(0); box-shadow: inset 0 2px 8px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.4) !important; }
 
-/* The interval strip: a segmented control of glass keys on a recessed glass tray. */
+/* The interval strip: a segmented control of glass keys on a recessed tray. */
 .glass-strip { gap: 4px; padding: 6px 8px; align-items: stretch; }
 .glass-strip[data-dense="true"] { gap: 0; padding: 4px 0; }
 .glass-seg {
   height: 34px !important;
   border-radius: 10px !important;
-  border: 1px solid rgba(255,255,255,0.7) !important;
-  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.38)) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(91,63,106,0.10), 0 1px 3px rgba(40,22,52,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.4) !important;
   transition: transform var(--duration-fast) var(--ease-standard), background var(--duration-fast);
 }
 .glass-strip[data-dense="true"] .glass-seg { border-radius: 0 !important; border-width: 0 1px 0 0 !important; box-shadow: none !important; }
-.glass-seg:hover { transform: translateY(-1px); background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.6)) !important; }
-.glass-seg > div:first-child { opacity: 0.55; }            /* the done/live fill, softened into a tint */
-.glass-seg[data-status="done"] > div:first-child { background: linear-gradient(180deg, #B48ACB, #9B6FB4) !important; opacity: 0.55; }
-.glass-seg[data-status="live"] > div:first-child { background: linear-gradient(90deg, #E7A3CF, #C1609F) !important; opacity: 0.8; }
-.glass-seg[data-status="upcoming"] { opacity: 0.6; }
+.glass-seg:hover { transform: translateY(-1px); background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05)) !important; }
+.glass-seg[data-status="done"] > div:first-child { background: linear-gradient(180deg, #5A4466, #4A3A54) !important; opacity: 0.95; }
+.glass-seg[data-status="live"] > div:first-child { background: linear-gradient(90deg, rgba(220,152,204,0.55), #DC98CC) !important; opacity: 0.9; }
+.glass-seg[data-status="upcoming"] { opacity: 0.55; }
 .glass-seg span { color: var(--text-primary) !important; }
 .glass-seg[aria-pressed="true"] {
-  background: linear-gradient(180deg, rgba(122,86,137,0.95), rgba(160,90,150,0.92)) !important;
-  border-color: rgba(255,255,255,0.4) !important;
-  box-shadow: inset 0 2px 6px rgba(40,10,50,0.4), 0 0 0 2px rgba(255,255,255,0.7) !important;
+  background: linear-gradient(180deg, #83598C, #9B72A8) !important;
+  border-color: rgba(255,255,255,0.25) !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.45), 0 0 0 2px rgba(234,193,224,0.55) !important;
   transform: translateY(0);
 }
 .glass-seg[aria-pressed="true"] > div:first-child { opacity: 0 !important; }
 .glass-seg[aria-pressed="true"] span { color: #FFFFFF !important; }
 
-/* Tabs: a glass segmented group, the active tab a pressed pill. */
+/* Tabs: a glass segmented group, the active tab a raised pill. */
 .glass-tabs { border-bottom: none !important; padding: 4px !important; gap: 4px !important; border-radius: 999px;
-  background: rgba(255,255,255,0.35); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
-  border: 1px solid rgba(255,255,255,0.6); box-shadow: inset 0 1px 2px rgba(91,63,106,0.10); width: fit-content; max-width: 100%; }
+  background: rgba(10,9,12,0.35); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 3px rgba(0,0,0,0.5); width: fit-content; max-width: 100%; }
 .glass-tab { border-bottom: none !important; margin-bottom: 0 !important; border-radius: 999px !important; padding: 7px 16px !important; }
-.glass-tab:hover { background: rgba(255,255,255,0.6) !important; }
-.glass-tab[aria-selected="true"] { background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.75)) !important; color: var(--text-primary) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(40,22,52,0.10), 0 4px 12px -4px rgba(74,40,96,0.25); }
+.glass-tab:hover { background: rgba(255,255,255,0.07) !important; }
+.glass-tab[aria-selected="true"] { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.07)) !important; color: var(--text-primary) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.4), 0 2px 8px -2px rgba(0,0,0,0.6); }
 
 /* ---- Type ----------------------------------------------------------------------------------- */
 
@@ -172,25 +173,28 @@ h1, h2 { font-family: var(--font-display) !important; font-weight: 600 !importan
 
 /* Smaller surfaces that are drawn as bordered cards inline (stat cards, overview cards, the board's
    chips and block panel): the same glass edges and shadow, without their own backdrop blur
-   (the colour field is already soft, and dozens of blurred layers would cost scroll frames). */
+   (dozens of blurred layers would cost scroll frames). */
 [style*="background: var(--bg-surface)"][style*="border: 1px solid"]:not(.glass):not(button):not(input):not(select),
 [style*="background: var(--bg-surface-raised)"][style*="border: 1px solid"]:not(.glass):not(.glass-pop):not(button):not(input):not(select) {
-  background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42)) !important;
-  border-color: rgba(255,255,255,0.7) !important;
+  background: linear-gradient(180deg, rgba(43,37,52,0.78), rgba(28,24,34,0.70)) !important;
+  border-color: rgba(255,255,255,0.09) !important;
   border-radius: 14px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(91,63,106,0.08),
-    0 1px 2px rgba(40,22,52,0.05), 0 8px 20px -10px rgba(74,40,96,0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.40),
+    0 1px 2px rgba(0,0,0,0.40), 0 10px 22px -12px rgba(0,0,0,0.65) !important;
 }
+
+/* Dense content (tables, decision logs): a more opaque layer under the rows. */
+.glass table { background: rgba(14,12,17,0.35); }
 
 /* The standings' interval cursor: the same glass keys, smaller. */
 .glass-cstrip { gap: 3px; padding: 5px 8px; }
 .glass-cstrip[data-dense="true"] { gap: 0; padding: 3px 0; }
 .glass-cseg {
-  height: 18px !important; border-radius: 6px !important; border: 1px solid rgba(255,255,255,0.7) !important;
-  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4)) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(40,22,52,0.08) !important;
+  height: 18px !important; border-radius: 6px !important; border: 1px solid rgba(255,255,255,0.10) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 2px rgba(0,0,0,0.4) !important;
 }
 .glass-cstrip[data-dense="true"] .glass-cseg { border-radius: 0 !important; border-width: 0 !important; box-shadow: none !important; }
-.glass-cseg[data-state="past"] { background: linear-gradient(180deg, rgba(180,138,203,0.6), rgba(155,111,180,0.55)) !important; }
-.glass-cseg[data-state="current"] { background: linear-gradient(135deg, #7A5689, #C1609F) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 0 0 2px rgba(255,255,255,0.8), 0 4px 10px -2px rgba(193,96,159,0.5) !important; }
-.glass-cseg:hover { filter: brightness(1.06); }
+.glass-cseg[data-state="past"] { background: linear-gradient(180deg, #5A4466, #4A3A54) !important; }
+.glass-cseg[data-state="current"] { background: linear-gradient(135deg, #83598C, #DC98CC) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 0 0 2px rgba(234,193,224,0.5) !important; }
+.glass-cseg:hover { filter: brightness(1.15); }
