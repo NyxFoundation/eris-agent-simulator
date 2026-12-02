@@ -710,10 +710,13 @@ const en = {
   // ---- world (the competition map) ----
   // The board the demo film is staged on, walked a block at a time. Every string here names either
   // a position on the block axis or a thing standing on the board.
-  "world.col.agents":
-    "{n} wallets · one process each, deciding every block · the benchmark included",
-  "world.col.chain": "the chain · every transaction goes through it",
-  "world.col.contracts": "contracts · state",
+  "world.col.agents": "{n} wallets",
+  "scenario.kv.agents": "Agents",
+  "scenario.kv.venues": "Protocols",
+  "scenario.kv.blocks": "Blocks",
+  "scenario.kv.seed": "Seed",
+  "world.col.chain": "Chain",
+  "world.col.contracts": "Contracts",
   "world.block": "block {n}",
   "world.blockRange": "blocks {from}\u2013{to}",
   "world.fair": "reference {price}",
@@ -1868,10 +1871,13 @@ const ja: Record<MessageKey, string> = {
   "home.pinned": "追跡中",
 
   // ---- ワールド（競技の盤面）----
-  "world.col.agents":
-    "{n} ウォレット · それぞれ別プロセスで毎ブロック判断する · ベンチマークを含む",
-  "world.col.chain": "チェーン · 取引はすべてここを通る",
-  "world.col.contracts": "コントラクト · 状態",
+  "world.col.agents": "ウォレット {n}",
+  "scenario.kv.agents": "エージェント",
+  "scenario.kv.venues": "プロトコル",
+  "scenario.kv.blocks": "ブロック",
+  "scenario.kv.seed": "シード",
+  "world.col.chain": "チェーン",
+  "world.col.contracts": "コントラクト",
   "world.block": "ブロック {n}",
   "world.blockRange": "ブロック {from}〜{to}",
   "world.fair": "参照価格 {price}",

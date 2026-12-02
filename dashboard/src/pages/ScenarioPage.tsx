@@ -23,7 +23,6 @@ import { CompetitionPicker } from "@/components/CompetitionPicker";
 import { WorldMap } from "@/components/WorldMap";
 import { AgentLogPanel, WorldCharts } from "@/components/WorldPanels";
 import { WorldTimeline, type WorldSpeed } from "@/components/WorldTimeline";
-import { runDisplayName } from "@/data/competition";
 import { useMode } from "@/data/mode";
 import { getReplay, replayHeadFor, seekReplay, startReplay } from "@/data/replay";
 import { useScenarioLabel } from "@/data/useScenarioLabel";
@@ -31,7 +30,6 @@ import { useWorldSnapshot } from "@/data/useWorldSnapshot";
 import { InfoTip, TipText } from "@/design-system/InfoTip";
 import { t } from "@/i18n/messages";
 import { formatScore } from "@/lib/format";
-import { navigate } from "@/navigation";
 import type { AgentStanding, RoundInfo, TapeTone } from "@/data/types";
 
 /** One frame at 1x. A run's blocks are two seconds apart; the walk is a little quicker than real. */
@@ -456,88 +454,83 @@ export function ScenarioPage({
       <header
         style={{
           borderBottom: "1px solid var(--border-subtle)",
-          padding: "var(--space-6) var(--space-6) var(--space-4)",
+          padding: "var(--space-5) var(--space-6)",
           display: "flex",
           flexDirection: "column",
           gap: "8px",
         }}
       >
-        {/* Which unit is on screen, and what it sits inside. A scenario opened from the
-            standings otherwise looks like a page in its own right, and "round 14" on it reads as
-            a round of the competition rather than of this one world. */}
-        <a
-          onClick={() => navigate("/standings")}
+        {withCompetitionPicker && <CompetitionPicker />}
+        {/* The epoch's name is already the subject of the bar above, and the nav says which page
+            this is; the page keeps an h1 for screen readers and shows the facts instead of a
+            breadcrumb, a repeated title and a "·"-joined line. */}
+        <h1
           style={{
-            font: "var(--text-xs) var(--font-mono)",
-            letterSpacing: "var(--tracking-wide)",
-            textTransform: "uppercase",
-            color: "var(--text-tertiary)",
-            cursor: "pointer",
-            textDecoration: "none",
+            position: "absolute",
+            width: 1,
+            height: 1,
+            overflow: "hidden",
+            clip: "rect(0 0 0 0)",
+            whiteSpace: "nowrap",
           }}
         >
-          <span style={{ color: "var(--text-link)" }}>
-            {t("units.competition")}
+          <span title={round.runId}>
+            {scenario.name?.replace(/^full-/, "") ?? t("scenario.fallbackTitle")}
           </span>
-          {"  ›  "}
-          {t("units.scenario")}
-        </a>
-        {withCompetitionPicker && <CompetitionPicker />}
-        {/* The scenario names itself (regime#seed, or a practice period's day). */}
-        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <h1
-            style={{
-              margin: 0,
-              font: "var(--weight-bold) 21px var(--font-sans)",
-              letterSpacing: "var(--tracking-tight)",
-              color: "var(--text-primary)",
-            }}
-          >
-            {/* The raw run id stays one hover away, on the name. */}
-            <span title={round.runId}>
-              {scenario.name?.replace(/^full-/, "") ?? t("scenario.fallbackTitle")}
-            </span>
-          </h1>
+        </h1>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-end",
+            gap: "12px 40px",
+          }}
+        >
+          {[
+            // The interval count is on the bar above; not repeated here.
+            { k: t("scenario.kv.agents"), v: String(data.agents.length) },
+            { k: t("scenario.kv.venues"), v: String(data.venues.length) },
+            {
+              k: t("scenario.kv.blocks"),
+              v:
+                data.scope.roundIndex === null
+                  ? `${data.scope.fromBlock.toLocaleString("en-US")}–${data.scope.toBlock.toLocaleString("en-US")}`
+                  : t("world.meta.round", { n: data.scope.roundIndex }),
+            },
+            scenario.seed !== null
+              ? { k: t("scenario.kv.seed"), v: String(scenario.seed) }
+              : null,
+          ]
+            .filter((x): x is { k: string; v: string } => x !== null)
+            .map((x) => (
+              <div
+                key={x.k}
+                style={{ display: "flex", flexDirection: "column", gap: "2px" }}
+              >
+                <span
+                  style={{
+                    font: "var(--text-xs) var(--font-sans)",
+                    color: "var(--text-secondary)",
+                  }}
+                >
+                  {x.k}
+                </span>
+                <span
+                  style={{
+                    font: "var(--weight-semibold) var(--text-base) var(--font-mono)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  {x.v}
+                </span>
+              </div>
+            ))}
           <InfoTip label={t("units.scenario")} title={t("units.scenario")}>
             <TipText>{t("units.scenarioBody")}</TipText>
             <TipText>{t("scenario.aboutBoard")}</TipText>
             <TipText>{t("scenario.aboutInteract")}</TipText>
           </InfoTip>
         </div>
-        <span
-          style={{
-            font: "var(--text-sm) var(--font-mono)",
-            color: "var(--text-secondary)",
-          }}
-        >
-          {[
-            scenario.seed !== null
-              ? t("scenario.seed", { n: scenario.seed })
-              : null,
-            round.intervals.length > 0
-              ? t("scenario.roundsBlocks", {
-                  rounds: round.intervals.length,
-                  blocks: round.intervalBlocks,
-                })
-              : null,
-            scenario.competition,
-            // The run directory's timestamp, as a time ("2026-12-02 06:40"), not its raw basename.
-            scenario.name === null ? runDisplayName(round.runId) : null,
-            t("world.meta.agents", { n: data.agents.length }),
-            t("world.meta.venues", { n: data.venues.length }),
-            data.scope.roundIndex === null
-              ? t("world.meta.wholeRun", {
-                  from: data.scope.fromBlock.toLocaleString("en-US"),
-                  to: data.scope.toBlock.toLocaleString("en-US"),
-                })
-              : t("world.meta.round", { n: data.scope.roundIndex }),
-            data.blocksPerFrame > 1
-              ? t("world.meta.grouped", { n: data.blocksPerFrame })
-              : null,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </span>
       </header>
 
       {frames.length === 0 ? (
