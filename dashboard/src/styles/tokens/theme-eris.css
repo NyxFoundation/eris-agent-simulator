@@ -2,46 +2,22 @@
    pills, hairlines) on the dashboard's own dark palette. The palette is colors.css unchanged; this
    file only adds the surface/border/grid values the design needs, sized for a near-black canvas. */
 :root{
-/* The Eris logo's purple (public/ascon-icon.png: #805880 45%, #886888 27%, #D898C8 22%) as the
-   dark base: a deep shade of it for the canvas, the logo purple itself, translucent, for every
-   panel and bar, and the logo pink for what is active. Hue ~300, mauve, not blue-violet, not black.
-   Contrast is checked against the worst case, a translucent panel nested in another (#5C405E):
-   primary 7.9, secondary 5.8, tertiary 4.7, links 5.1. */
---bg-canvas:#2E2032;
---bg-surface:#3B2A3E;
---bg-surface-raised:#45314A;
---bg-surface-overlay:#533B57;
---bg-sunken:#261A29;
---border-subtle:rgba(216,152,200,0.16);
---border-default:rgba(216,152,200,0.26);
---border-strong:rgba(216,152,200,0.4);
---text-primary:#F6EEF6;
---text-secondary:#DCCADC;
---text-disabled:#9A859A;
---text-link:#E8B4DA;
---text-link-hover:#F8E2F2;
---accent-secondary:#E8B4DA;
---accent-muted:#533B57;
---info:#E8B4DA;
---info-bg:#533B57;
---pink-500:#D898C8;
---pink-300:#ECC4E0;
---purple-200:#E0B8D8;
-/* Surfaces: the logo purple, see-through, over the canvas grid. */
---glass-bg:rgba(128,88,128,0.34);
---glass-bg-strong:rgba(128,88,128,0.40);
---glass-border:rgba(216,152,200,0.24);
---glass-blur:blur(12px) saturate(1.35);
---hairline:rgba(216,152,200,0.4);
---grid-line:rgba(216,152,200,0.05);
+/* A's dark palette (colors.css, unchanged): the surfaces below are its gray-900 / gray-950 made
+   translucent, so the soft background light (.app-canvas) shows through them a little. */
+--glass-bg:rgba(21,18,26,0.66);
+--glass-bg-strong:rgba(14,12,17,0.74);
+--glass-border:rgba(201,169,224,0.18);
+--glass-blur:blur(12px) saturate(1.3);
+--hairline:rgba(220,213,227,0.3);
+--grid-line:rgba(220,213,227,0.035);
 /* Offset shadows, never a glow. */
 --shadow-sm:0 1px 2px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.22);
 --shadow-md:0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.3);
 --shadow-glow:var(--shadow-sm);
-/* Tertiary text: 4.7:1 even on a panel nested in a panel. */
---text-tertiary:#C9B6C9;
---font-sans:'Geist','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
---font-display:'Quicksand','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
+/* Tertiary text one step lighter, so captions on the translucent surfaces clear 4.5:1. */
+--text-tertiary:var(--gray-300);
+--font-sans:'Geist','IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
+--font-display:'Quicksand','IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
 }
 html{color-scheme:dark;}
 
@@ -55,9 +31,11 @@ h1{font-family:var(--font-display) !important;font-weight:500 !important;font-si
 /* The tracked-caps mono labels: sentence case in the UI face. */
 [style*="text-transform: uppercase"]{text-transform:none !important;font-family:var(--font-sans) !important;letter-spacing:0 !important;}
 
-/* Surfaces. A faint 48px grid on the canvas, and translucent dark over it: panels and the sticky
-   bars blur what scrolls beneath them, a little. Restrained on purpose: no glow, no gradient. */
-.app-canvas{background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed;}
+/* Surfaces. The canvas carries three large, very soft, static blooms of light (lavender from the
+   top left, pink from the bottom right, a fainter violet upper right) and a faint 48px grid; the
+   translucent panels and bars pick up a little of that colour through a light blur. No glow on any
+   element. */
+.app-canvas{background-image:radial-gradient(1100px 760px at 6% -8%,rgba(155,114,168,.17),transparent 62%),radial-gradient(900px 700px at 102% 104%,rgba(220,152,204,.11),transparent 60%),radial-gradient(700px 520px at 72% 18%,rgba(131,89,140,.09),transparent 64%),linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important;background-size:auto,auto,auto,48px 48px,48px 48px !important;background-attachment:fixed !important;}
 .glass-panel{background:var(--glass-bg) !important;border:1px solid var(--glass-border) !important;border-radius:var(--radius-lg) !important;box-shadow:inset 0 1px 0 rgba(255,240,250,.07),var(--shadow-sm);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
 .glass-bar{background:var(--glass-bg-strong) !important;border-bottom:1px solid var(--glass-border) !important;box-shadow:inset 0 1px 0 rgba(255,240,250,.06);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
 header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
@@ -71,11 +49,11 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
    solid pink. Past ~60 intervals a segment is too narrow for a number and the strip drops its gaps. */
 .seg-strip{gap:3px;padding:6px 8px;align-items:stretch;}
 .seg-strip--dense{gap:0;padding:6px 8px;}
-.seg{height:30px;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:rgba(128,88,128,.22);color:var(--text-secondary);cursor:pointer;font:600 12px/1 var(--font-mono);display:flex;align-items:center;justify-content:center;transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard);}
+.seg{height:30px;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:rgba(28,24,34,.72);color:var(--text-secondary);cursor:pointer;font:600 12px/1 var(--font-mono);display:flex;align-items:center;justify-content:center;transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard);}
 .seg:hover{border-color:var(--pink-500);background:var(--bg-surface-overlay);color:var(--text-primary);}
 .seg:active{transform:translateY(1px);}
 .seg:focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
-.seg--done{background:rgba(216,152,200,.16);border-color:rgba(216,152,200,.48);color:var(--text-primary);}
+.seg--done{background:rgba(201,169,224,.14);border-color:rgba(201,169,224,.4);color:var(--text-primary);}
 .seg--upcoming{background:transparent;border-style:dashed;color:var(--text-tertiary);}
 .seg--live{border-color:var(--pink-500);color:var(--text-primary);}
 .seg-fill{position:absolute;left:0;top:0;bottom:0;background:color-mix(in oklch,var(--pink-500) 34%,var(--bg-surface));}
@@ -84,19 +62,19 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
 .seg-strip--dense .seg{border-radius:0;border-width:0 1px 0 0;}
 .seg-strip--dense .seg-num{display:none;}
 /* The standings' cursor strip: the same language, thinner. */
-.cseg{height:18px !important;margin:6px 1px !important;border-radius:3px !important;border:1px solid var(--glass-border) !important;background:rgba(128,88,128,.22) !important;}
+.cseg{height:18px !important;margin:6px 1px !important;border-radius:3px !important;border:1px solid var(--glass-border) !important;background:rgba(28,24,34,.72) !important;}
 .cseg:hover{border-color:var(--pink-500) !important;background:var(--bg-surface-overlay) !important;}
-.cseg--past{background:rgba(216,152,200,.24) !important;}
+.cseg--past{background:rgba(201,169,224,.24) !important;}
 .cseg--current{background:var(--pink-500) !important;border-color:var(--pink-500) !important;}
 .cseg:focus-visible{outline:2px solid var(--pink-300);outline-offset:1px;}
 
 /* The epoch switch is the page's primary action: erisnet's one gradient button, logo purple to
-   logo pink. A 42% veil of the canvas sits over the gradient so white text keeps 4.5:1 across it. */
-.world-switch{background:linear-gradient(rgba(46,32,50,.42),rgba(46,32,50,.42)),linear-gradient(90deg,#805880 0%,#D898C8 100%) !important;border:1px solid rgba(216,152,200,.7) !important;color:#fff !important;border-radius:var(--radius-sm) !important;box-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3);text-shadow:0 1px 1px rgba(0,0,0,.25);}
-.world-switch:hover{filter:brightness(1.08);color:#fff !important;background:linear-gradient(rgba(46,32,50,.42),rgba(46,32,50,.42)),linear-gradient(90deg,#805880 0%,#D898C8 100%) !important;}
+   logo pink. A 36% veil of the canvas sits over the gradient so white text keeps 4.5:1 across it. */
+.world-switch{background:linear-gradient(rgba(14,12,17,.36),rgba(14,12,17,.36)),linear-gradient(90deg,#805880 0%,#D898C8 100%) !important;border:1px solid rgba(216,152,200,.6) !important;color:#fff !important;border-radius:var(--radius-sm) !important;box-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3);text-shadow:0 1px 1px rgba(0,0,0,.25);}
+.world-switch:hover{filter:brightness(1.08);color:#fff !important;background:linear-gradient(rgba(14,12,17,.36),rgba(14,12,17,.36)),linear-gradient(90deg,#805880 0%,#D898C8 100%) !important;}
 .world-switch:focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
 /* Every other button on the bars: outlined, the same height. */
-.glass-bar button:not(.seg):not(.cseg):not(.world-switch){border:1px solid var(--border-default) !important;border-radius:var(--radius-sm) !important;background:rgba(128,88,128,.26);color:var(--text-primary);min-height:28px;font-family:var(--font-sans) !important;cursor:pointer;}
+.glass-bar button:not(.seg):not(.cseg):not(.world-switch){border:1px solid var(--border-default) !important;border-radius:var(--radius-sm) !important;background:rgba(28,24,34,.8);color:var(--text-primary);min-height:28px;font-family:var(--font-sans) !important;cursor:pointer;}
 .glass-bar button:not(.seg):not(.cseg):not(.world-switch):hover{border-color:var(--pink-500) !important;background:var(--bg-surface-overlay) !important;}
 .glass-bar button:not(.seg):not(.cseg):not(.world-switch):focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
 

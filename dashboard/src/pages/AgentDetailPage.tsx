@@ -134,7 +134,7 @@ function PositionsEmpty({ padding }: { padding: string }) {
     <div
       style={{
         padding,
-        font: "var(--text-xs) var(--font-mono)",
+        font: "var(--text-xs) var(--font-sans)",
         color: "var(--text-tertiary)",
       }}
     >
@@ -152,7 +152,7 @@ function TradeRow({ trade, href }: { trade: AgentTrade; href?: string }) {
         minWidth: "fit-content",
         padding: "11px 16px",
         borderBottom: "1px solid var(--border-subtle)",
-        font: "var(--text-xs) var(--font-mono)",
+        font: "var(--text-xs) var(--font-sans)",
       }}
     >
       {href ? (
@@ -431,7 +431,7 @@ function StandingTab({ standing }: { standing: CompetitionStanding }) {
           display: "inline-flex",
           alignItems: "center",
           gap: "2px",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
         }}
       >
@@ -527,7 +527,7 @@ function StandingTab({ standing }: { standing: CompetitionStanding }) {
                     display: "grid",
                     gridTemplateColumns: "60px 1fr 110px 90px 80px",
                     padding: "6px 8px",
-                    font: "var(--text-xs) var(--font-mono)",
+                    font: "var(--text-xs) var(--font-sans)",
                     color: "var(--text-tertiary)",
                     borderBottom: "1px solid var(--border-subtle)",
                     textTransform: "uppercase",
@@ -601,7 +601,7 @@ function StandingTab({ standing }: { standing: CompetitionStanding }) {
                       display: "grid",
                       gridTemplateColumns: "1fr 80px 100px 100px",
                       padding: "6px 8px",
-                      font: "var(--text-xs) var(--font-mono)",
+                      font: "var(--text-xs) var(--font-sans)",
                       color: "var(--text-tertiary)",
                       borderBottom: "1px solid var(--border-subtle)",
                       textTransform: "uppercase",
@@ -742,7 +742,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
       >
         <span
           style={{
-            font: "var(--text-sm) var(--font-mono)",
+            font: "var(--text-sm) var(--font-sans)",
             color: "var(--text-tertiary)",
           }}
         >
@@ -767,7 +767,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
       >
         <span
           style={{
-            font: "var(--text-sm) var(--font-mono)",
+            font: "var(--text-sm) var(--font-sans)",
             color: "var(--danger-text)",
           }}
         >
@@ -825,7 +825,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
         <span
           onClick={() => window.history.back()}
           style={{
-            font: "var(--text-sm) var(--font-mono)",
+            font: "var(--text-sm) var(--font-sans)",
             color: "var(--text-link)",
             textDecoration: "none",
             cursor: "pointer",
@@ -871,7 +871,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
             </div>
             <div
               style={{
-                font: "var(--text-xs) var(--font-mono)",
+                font: "var(--text-xs) var(--font-sans)",
                 color: "var(--text-tertiary)",
               }}
             >
@@ -1043,7 +1043,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
               ) : (
                 <span
                   style={{
-                    font: "var(--text-xs) var(--font-mono)",
+                    font: "var(--text-xs) var(--font-sans)",
                     color: "var(--text-tertiary)",
                   }}
                 >
@@ -1068,7 +1068,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                     display: "grid",
                     gridTemplateColumns: POSITIONS_GRID,
                     minWidth: "fit-content",
-                    font: "9px var(--font-mono)",
+                    font: "9px var(--font-sans)",
                     color: "var(--text-tertiary)",
                     textTransform: "uppercase",
                     padding: "0 2px 4px",
@@ -1151,7 +1151,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                   : ROUNDS_GRID_NO_RANK,
                 padding: "10px 16px",
                 background: "var(--bg-surface)",
-                font: "9px var(--font-mono)",
+                font: "9px var(--font-sans)",
                 color: "var(--text-tertiary)",
                 textTransform: "uppercase",
                 letterSpacing: "var(--tracking-wide)",
@@ -1182,7 +1182,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
               <div
                 style={{
                   padding: "16px",
-                  font: "var(--text-sm) var(--font-mono)",
+                  font: "var(--text-sm) var(--font-sans)",
                   color: "var(--text-tertiary)",
                 }}
               >
@@ -1271,7 +1271,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                 minWidth: "fit-content",
                 padding: "10px 16px",
                 background: "var(--bg-surface)",
-                font: "9px var(--font-mono)",
+                font: "9px var(--font-sans)",
                 color: "var(--text-tertiary)",
                 textTransform: "uppercase",
                 letterSpacing: "var(--tracking-wide)",
@@ -1315,7 +1315,7 @@ export function AgentDetailPage({ agentId }: { agentId: string }) {
                 minWidth: "fit-content",
                 padding: "10px 16px",
                 background: "var(--bg-surface)",
-                font: "9px var(--font-mono)",
+                font: "9px var(--font-sans)",
                 color: "var(--text-tertiary)",
                 textTransform: "uppercase",
                 letterSpacing: "var(--tracking-wide)",

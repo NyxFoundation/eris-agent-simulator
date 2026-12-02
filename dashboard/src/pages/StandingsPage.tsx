@@ -279,7 +279,7 @@ function ScenarioRow({
       </span>
       <span
         style={{
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color:
             row.ended || row.runId === null
               ? "var(--text-disabled)"
@@ -322,7 +322,7 @@ function ScenarioRow({
       ) : (
         <span
           style={{
-            font: "var(--text-xs) var(--font-mono)",
+            font: "var(--text-xs) var(--font-sans)",
             color: "var(--text-disabled)",
           }}
         >
@@ -340,7 +340,7 @@ function ScenarioRow({
           display: "flex",
           flexWrap: "wrap",
           gap: "5px",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
         }}
       >
         {row.runId === null ? (
@@ -542,7 +542,7 @@ export function StandingsPage() {
             justifyContent: "center",
             textAlign: "center",
             padding: "var(--space-8) var(--page-pad-x)",
-            font: "var(--text-sm) var(--font-mono)",
+            font: "var(--text-sm) var(--font-sans)",
             color: "var(--text-tertiary)",
           }}
         >
@@ -758,7 +758,7 @@ export function StandingsPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "2px",
-                font: "var(--text-xs) var(--font-mono)",
+                font: "var(--text-xs) var(--font-sans)",
                 color: "var(--text-tertiary)",
                 letterSpacing: "var(--tracking-wide)",
                 textTransform: "uppercase",
@@ -774,7 +774,7 @@ export function StandingsPage() {
             <p
               style={{
                 margin: 0,
-                font: "var(--text-sm) var(--font-mono)",
+                font: "var(--text-sm) var(--font-sans)",
                 color: inProgress
                   ? "var(--warning-text)"
                   : "var(--text-secondary)",
@@ -1439,7 +1439,7 @@ export function StandingsPage() {
                   columnGap: "8px",
                   padding: "9px 16px",
                   borderBottom: "1px solid var(--border-subtle)",
-                  font: "var(--text-xs) var(--font-mono)",
+                  font: "var(--text-xs) var(--font-sans)",
                   color: "var(--text-tertiary)",
                   letterSpacing: "var(--tracking-wide)",
                   textTransform: "uppercase",

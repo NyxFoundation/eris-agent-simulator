@@ -63,7 +63,7 @@ import { navigate } from "@/navigation";
 const TOP_N = 5;
 
 const EYEBROW: React.CSSProperties = {
-  font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
+  font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
   letterSpacing: "var(--tracking-widest)",
   textTransform: "uppercase",
   color: "var(--text-secondary)",
@@ -174,7 +174,7 @@ function SchedulePanel({ now, locale }: { now: number; locale: Locale }) {
             </span>
             <span
               style={{
-                font: "var(--text-sm) var(--font-mono)",
+                font: "var(--text-sm) var(--font-sans)",
                 color: "var(--text-secondary)",
               }}
             >
@@ -229,7 +229,7 @@ function SchedulePanel({ now, locale }: { now: number; locale: Locale }) {
             >
               <span
                 style={{
-                  font: "var(--text-xs) var(--font-mono)",
+                  font: "var(--text-xs) var(--font-sans)",
                   color:
                     status === "now"
                       ? "var(--pink-300)"
@@ -399,7 +399,7 @@ function StepsPanel({ now, locale }: { now: number; locale: Locale }) {
                       <span
                         style={{
                           marginLeft: "6px",
-                          font: "var(--text-xs) var(--font-mono)",
+                          font: "var(--text-xs) var(--font-sans)",
                           color: "var(--text-tertiary)",
                         }}
                       >
@@ -410,7 +410,7 @@ function StepsPanel({ now, locale }: { now: number; locale: Locale }) {
                   {status && (
                     <span
                       style={{
-                        font: "var(--text-xs) var(--font-mono)",
+                        font: "var(--text-xs) var(--font-sans)",
                         color: status.tone,
                       }}
                     >
@@ -439,7 +439,7 @@ function StepsPanel({ now, locale }: { now: number; locale: Locale }) {
                       borderRadius: "var(--radius-sm)",
                       background: "var(--bg-sunken)",
                       border: "1px solid var(--border-subtle)",
-                      font: "var(--text-xs) var(--font-mono)",
+                      font: "var(--text-xs) var(--font-sans)",
                       color: "var(--text-primary)",
                       whiteSpace: "nowrap",
                     }}
@@ -453,7 +453,7 @@ function StepsPanel({ now, locale }: { now: number; locale: Locale }) {
                       display: "flex",
                       flexWrap: "wrap",
                       gap: "4px 12px",
-                      font: "var(--text-xs) var(--font-mono)",
+                      font: "var(--text-xs) var(--font-sans)",
                     }}
                   >
                     {links.map((link) => (
@@ -543,7 +543,7 @@ function RuleCard({
       )}
       <span
         style={{
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
           lineHeight: 1.6,
         }}
@@ -553,7 +553,7 @@ function RuleCard({
       <span
         style={{
           marginTop: "auto",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
         }}
       >
@@ -816,7 +816,7 @@ function TopStandingsTable({ now }: { now: number }) {
               ...TOP_GRID,
               padding: "8px 16px",
               borderBottom: "1px solid var(--border-subtle)",
-              font: "var(--text-xs) var(--font-mono)",
+              font: "var(--text-xs) var(--font-sans)",
               color: "var(--text-tertiary)",
               letterSpacing: "var(--tracking-wide)",
               textTransform: "uppercase",
@@ -939,7 +939,7 @@ function LinkGroup({
           display: "flex",
           flexDirection: "column",
           gap: "3px",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           minWidth: 0,
         }}
       >

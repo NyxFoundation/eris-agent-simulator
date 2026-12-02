@@ -109,7 +109,7 @@ export function AgentLogPanel({
             <a
               onClick={() => navigate(`/agent/${node.id}`)}
               style={{
-                font: "var(--text-sm) var(--font-mono)",
+                font: "var(--text-sm) var(--font-sans)",
                 color: "var(--text-link)",
                 cursor: "pointer",
               }}
