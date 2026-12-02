@@ -1026,7 +1026,6 @@ const en = {
     "all standings →",
   "overview.top.empty":
     "No epoch has been scored yet.",
-  "overview.rules.title": "The rules in brief",
   "overview.links.title":
     "Links",
   "overview.links.guide":
@@ -2177,7 +2176,6 @@ const ja: Record<MessageKey, string> = {
     "全順位を見る →",
   "overview.top.empty":
     "まだ採点されたエポックがありません。",
-  "overview.rules.title": "ルールの要点",
   "overview.links.title":
     "リンク",
   "overview.links.guide":

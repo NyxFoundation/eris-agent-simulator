@@ -474,7 +474,7 @@ function StepsPanel({ now, locale }: { now: number; locale: Locale }) {
 
 // ---- the three rule cards ----
 
-function RuleRow({
+function RuleCard({
   title,
   gist,
   definition,
@@ -483,7 +483,6 @@ function RuleRow({
   locale,
   section,
   rulesTerm,
-  last,
 }: {
   title: string;
   gist: string;
@@ -493,30 +492,28 @@ function RuleRow({
   tip: React.ReactNode;
   locale: Locale;
   section: string;
-  /** The rules' word for what the row calls something else, beside the link. */
+  /** The rules' word for what the card calls something else, beside the link. */
   rulesTerm?: string;
-  last?: boolean;
 }) {
-  // One row of the rules summary: the topic on the left, the rule in a sentence on the right.
-  // These used to be three equal cards side by side, the most template-like row on the page.
   return (
-    <div
+    <section
       style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(110px, 160px) 1fr",
-        gap: "4px 24px",
-        padding: "16px",
-        borderBottom: last ? "none" : "1px solid var(--border-subtle)",
+        border: "1px solid var(--border-subtle)",
+        borderRadius: "var(--radius-sm)",
+        background: "var(--bg-surface)",
+        padding: "14px 16px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        minWidth: 0,
       }}
     >
       <span
         style={{
+          ...EYEBROW,
           display: "flex",
           alignItems: "center",
           gap: "4px",
-          alignSelf: "start",
-          font: "var(--weight-semibold) var(--text-sm) var(--font-sans)",
-          color: "var(--text-secondary)",
         }}
       >
         {title}
@@ -524,32 +521,46 @@ function RuleRow({
           {tip}
         </InfoTip>
       </span>
-      <div
-        style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}
+      <span
+        style={{
+          font: "var(--weight-semibold) var(--text-md) var(--font-sans)",
+          color: "var(--text-primary)",
+          lineHeight: 1.4,
+        }}
       >
-        <span
-          style={{
-            font: "var(--weight-semibold) var(--text-md) var(--font-sans)",
-            color: "var(--text-primary)",
-            lineHeight: 1.4,
-          }}
-        >
-          {gist}
-        </span>
+        {gist}
+      </span>
+      {definition && (
         <span
           style={{
             font: "var(--text-sm) var(--font-sans)",
             color: "var(--text-secondary)",
-            lineHeight: 1.6,
+            lineHeight: 1.5,
           }}
         >
-          {definition ? `${definition} ` : ""}
-          {facts}{" "}
-          <RulesLink locale={locale} section={section} />
-          {rulesTerm ? (locale === "ja" ? `（${rulesTerm}）` : ` (${rulesTerm})`) : null}
+          {definition}
         </span>
-      </div>
-    </div>
+      )}
+      <span
+        style={{
+          font: "var(--text-xs) var(--font-mono)",
+          color: "var(--text-tertiary)",
+          lineHeight: 1.6,
+        }}
+      >
+        {facts}
+      </span>
+      <span
+        style={{
+          marginTop: "auto",
+          font: "var(--text-xs) var(--font-mono)",
+          color: "var(--text-tertiary)",
+        }}
+      >
+        <RulesLink locale={locale} section={section} />
+        {rulesTerm ? ` · ${rulesTerm}` : null}
+      </span>
+    </section>
   );
 }
 
@@ -1050,16 +1061,19 @@ export function OverviewPage() {
           </p>
         </header>
 
-        <TopStandings now={now} />
-
         <SchedulePanel now={now} locale={locale} />
 
-        {/* Before the deadline the submission steps are the thing to do; after it they are
-            history, folded into the rules list as one sentence. */}
-        {!submissionClosed(now) && <StepsPanel now={now} locale={locale} />}
+        <StepsPanel now={now} locale={locale} />
 
-        <Panel title={t("overview.rules.title")}>
-          <RuleRow
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+            gap: "18px",
+          }}
+        >
+          <RuleCard
             title={t("overview.scoring.title")}
             gist={t("overview.scoring.gist")}
             definition={t("overview.scoring.definition", {
@@ -1076,7 +1090,7 @@ export function OverviewPage() {
             locale={locale}
             section="4.4"
           />
-          <RuleRow
+          <RuleCard
             title={t("overview.prize.title")}
             gist={t("overview.prize.gist", {
               total: formatJpyShort(PRIZE_TOTAL_JPY, locale),
@@ -1091,21 +1105,11 @@ export function OverviewPage() {
             locale={locale}
             section="6"
           />
-          <RuleRow
+          <RuleCard
             title={t("overview.submission.title")}
             gist={t("overview.submission.gist", {
               n: CONSTRAINTS.submissionsPerDay,
             })}
-            definition={
-              submissionClosed(now)
-                ? t("overview.steps.closedAll", {
-                    day: formatJstDay(
-                      SCHEDULE.find((p) => p.key === "submission")!.last,
-                      locale,
-                    ),
-                  })
-                : undefined
-            }
             facts={t("overview.submission.facts", {
               ms: CONSTRAINTS.decisionTimeoutMs.toLocaleString("en-US"),
               n: CONSTRAINTS.reviseEveryBlocks,
@@ -1113,9 +1117,10 @@ export function OverviewPage() {
             tip={<SubmissionTip locale={locale} />}
             locale={locale}
             section="2"
-            last
           />
-        </Panel>
+        </div>
+
+        <TopStandings now={now} />
 
         <LinksPanel locale={locale} />
       </main>
