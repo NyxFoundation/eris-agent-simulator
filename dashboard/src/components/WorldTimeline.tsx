@@ -214,6 +214,7 @@ export function WorldTimeline({
         <div style={{ display: "flex", gap: "4px" }}>
           <button
             type="button"
+            className="glass-pill"
             style={BUTTON}
             title={t("world.toStart")}
             onClick={() => {
@@ -225,6 +226,7 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
+            className="glass-pill"
             style={BUTTON}
             title={t("world.stepBack")}
             onClick={() => {
@@ -236,6 +238,8 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
+            className="glass-pill"
+            aria-pressed={playing}
             onClick={() => onPlaying(!playing)}
             style={{
               ...BUTTON,
@@ -248,6 +252,7 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
+            className="glass-pill"
             style={BUTTON}
             title={t("world.stepForward")}
             onClick={() => {
@@ -259,6 +264,7 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
+            className="glass-pill"
             style={BUTTON}
             title={t("world.toEnd")}
             onClick={() => {
@@ -275,6 +281,8 @@ export function WorldTimeline({
             <button
               key={s}
               type="button"
+              className="glass-pill"
+              aria-pressed={s === speed}
               onClick={() => onSpeed(s)}
               style={{
                 ...BUTTON,

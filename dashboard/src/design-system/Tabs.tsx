@@ -17,6 +17,8 @@ export function Tabs({
     // labels in 390px broke "ステーブルコイン" across two lines and left the strip
     // three rows tall.
     <div
+      className="glass-tabs"
+      role="tablist"
       style={{
         display: "flex",
         gap: "4px",
@@ -31,6 +33,9 @@ export function Tabs({
           <button
             key={t.value}
             type="button"
+            role="tab"
+            aria-selected={active}
+            className="glass-tab"
             onClick={() => onChange(t.value)}
             style={{
               background: "transparent",

@@ -93,7 +93,18 @@ function RoundSegment({
         : "transparent";
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-pressed={selected}
+      className="glass-seg"
+      data-status={interval.status}
       onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
       title={t("rounds.segmentTitle", {
         i: interval.index,
         from: interval.fromBlock.toLocaleString("en-US"),
@@ -570,7 +581,11 @@ export function RoundsBar({
         // A 2016-round live run gives each segment ~0.2px, and the round number inside it — an
         // absolutely positioned 34px label — then reaches past the last segment. The segment
         // clips it, but the strip has to own the clip too, or those few pixels scroll the page.
-        <div style={{ display: "flex", width: "100%", overflow: "hidden" }}>
+        <div
+          className="glass-strip"
+          data-dense={round.intervals.length > 60 ? "true" : "false"}
+          style={{ display: "flex", width: "100%", overflow: "hidden" }}
+        >
           {/* What the strip is: without this the numbered cells read as an unexplained header. */}
           <div
             style={{
