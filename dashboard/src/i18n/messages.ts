@@ -19,7 +19,7 @@ const en = {
   "common.loadFailed": "Couldn't load run data{detail}",
   "common.finished": "finished",
   "common.live": "live",
-  "common.seeAll": "see all →",
+  "common.seeAll": "see all",
 
   // ---- navigation and the competition / world pickers ----
   "nav.standings": "Standings",
@@ -53,7 +53,7 @@ const en = {
   "cursor.at": "Interval {at} / {max}",
   "cursor.play": "▶ play",
   "cursor.pause": "❚❚ pause",
-  "cursor.jumpFinal": "jump to final →",
+  "cursor.jumpFinal": "jump to final",
   "cursor.complete": "{n} scenarios · finished",
   "cursor.completeOne": "1 scenario · finished",
   "cursor.running":
@@ -173,7 +173,7 @@ const en = {
   "rounds.txN": "{n} tx",
   "rounds.heading": "Interval {i}",
   "rounds.blocks": "blocks {from}–{to}",
-  "rounds.openExplorer": "open in explorer →",
+  "rounds.openExplorer": "open in explorer",
   "rounds.close": "close ✕",
   "rounds.notScored":
     "no result for this interval — the run recorded no interval series",
@@ -304,7 +304,7 @@ const en = {
   "market.roundScope": "Interval {i} · blocks {from}–{to}",
   "market.scopeHint":
     "Pick an interval in the bar above and every panel below narrows to that interval's blocks.",
-  "market.backToRun": "show the whole run →",
+  "market.backToRun": "show the whole run",
   "market.view.arb": "Cross-venue arb",
   "market.view.price": "Reference price",
   "market.arbLegend":
@@ -743,7 +743,7 @@ const en = {
   "world.chip.pnl": "gain {pnl}",
   "world.chip.unscored": "no scored mark yet",
   "world.thinking": "Decision log",
-  "world.openAgent": "{id}'s page →",
+  "world.openAgent": "{id}'s page",
   "world.pickAgent": "Pick a wallet on the board to follow its own account of the run — the action it chose each block, and the reason it gave.",
   "world.logsWithheld":
     "Decision logs are a participant's own and are not served in the public view. The board still shows every transaction they sent.",
@@ -808,7 +808,7 @@ const en = {
   "home.find.subtitle":
     "Your agent's name, or the wallet address you send from. An address the roster knows opens that agent's page; one it does not opens the transaction list filtered to it.",
   "home.find.placeholder": "agent name or 0x… address",
-  "home.find.go": "open →",
+  "home.find.go": "open",
   "home.find.noMatch":
     "No registered agent by that name or address. Press open to search the transactions for it.",
   "home.find.address": "{id} — registered to this address",
@@ -1023,7 +1023,7 @@ const en = {
   "overview.top.tipScore":
     "Click an agent for its epoch-by-epoch breakdown.",
   "overview.top.all":
-    "all standings →",
+    "all standings",
   "overview.race.leadsBy":
     "{leader} leads, {gap} points ahead of {second}",
   "overview.race.leads":
@@ -1229,7 +1229,7 @@ const ja: Record<MessageKey, string> = {
   "common.loadFailed": "エポックのデータを読み込めませんでした{detail}",
   "common.finished": "終了",
   "common.live": "ライブ",
-  "common.seeAll": "すべて見る →",
+  "common.seeAll": "すべて見る",
 
   "nav.standings": "順位表",
   "nav.scenario": "シナリオ",
@@ -1259,7 +1259,7 @@ const ja: Record<MessageKey, string> = {
   "cursor.at": "評価区間 {at} / {max}",
   "cursor.play": "▶ 再生",
   "cursor.pause": "❚❚ 一時停止",
-  "cursor.jumpFinal": "最終結果へ →",
+  "cursor.jumpFinal": "最終結果へ",
   "cursor.complete": "{n} シナリオ · 終了",
   "cursor.completeOne": "1 シナリオ · 終了",
   "cursor.running": "{total} 中 {running} が進行中 · {ended} は先に終了",
@@ -1357,7 +1357,7 @@ const ja: Record<MessageKey, string> = {
   "rounds.txN": "{n} tx",
   "rounds.heading": "評価区間 {i}",
   "rounds.blocks": "ブロック {from}–{to}",
-  "rounds.openExplorer": "エクスプローラで開く →",
+  "rounds.openExplorer": "エクスプローラで開く",
   "rounds.close": "閉じる ✕",
   "rounds.notScored":
     "この評価区間の結果はありません。このエポックは評価区間の系列を記録していません",
@@ -1484,7 +1484,7 @@ const ja: Record<MessageKey, string> = {
   "market.roundScope": "評価区間 {i} · ブロック {from}–{to}",
   "market.scopeHint":
     "上の帯で評価区間を選ぶと、下のパネルがすべてその評価区間のブロックに絞られます。",
-  "market.backToRun": "エポック全体に戻す →",
+  "market.backToRun": "エポック全体に戻す",
   "market.view.arb": "プロトコル間裁定",
   "market.view.price": "参照価格",
   "market.arbLegend":
@@ -1909,7 +1909,7 @@ const ja: Record<MessageKey, string> = {
   "world.chip.pnl": "損益 {pnl}",
   "world.chip.unscored": "まだ採点されていません",
   "world.thinking": "判断ログ",
-  "world.openAgent": "{id} のページ →",
+  "world.openAgent": "{id} のページ",
   "world.pickAgent": "盤面のウォレットを選ぶと、そのエージェント自身の記録が出ます。毎ブロックどの行動を選び、どういう理由だったかです。",
   "world.logsWithheld":
     "判断ログは参加者自身のものなので、公開ビューでは配信していません。送信した取引は盤面にすべて出ています。",
@@ -1969,7 +1969,7 @@ const ja: Record<MessageKey, string> = {
   "home.find.subtitle":
     "エージェント名か、送信元のウォレットアドレスを入力してください。登録済みのアドレスならそのエージェントのページへ、未登録ならそのアドレスで絞り込んだトランザクション一覧へ移動します。",
   "home.find.placeholder": "エージェント名 または 0x… アドレス",
-  "home.find.go": "開く →",
+  "home.find.go": "開く",
   "home.find.noMatch":
     "その名前・アドレスの登録エージェントはいません。「開く」でトランザクションを検索できます。",
   "home.find.address": "{id}: このアドレスで登録されています",
@@ -2179,7 +2179,7 @@ const ja: Record<MessageKey, string> = {
   "overview.top.tipScore":
     "エージェントをクリックすると、エポックごとの内訳が見られます。",
   "overview.top.all":
-    "全順位を見る →",
+    "全順位を見る",
   "overview.race.leadsBy":
     "{leader} が首位、2 位の {second} と {gap} 点差",
   "overview.race.leads":
