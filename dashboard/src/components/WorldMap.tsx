@@ -10,12 +10,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  AGENT_MID_X,
   layoutWorld,
-  MAP_W,
   pathD,
   pointAt,
-  VENUE_MID_X,
   wirePoints,
   type Point,
 } from "@/components/worldLayout";
@@ -92,20 +89,21 @@ export function WorldMap({
   // The board is drawn at map scale and shrunk to the column it is given; it never grows past 1:1,
   // where the chip text would start outrunning the type scale.
   //
-  // It does not shrink without limit either. The board is 1450px of named nodes, so fitting it into
-  // a 360px phone meant scaling to 0.25 — a 13px agent name rendered at 3px, a picture of a board
-  // rather than a board. Below MIN_SCALE it stops shrinking and the host scrolls instead: the same
+  // It does not shrink without limit either. The board is 1450px of named nodes (1696px when the
+  // field takes three wallet columns), so fitting it into a 360px phone meant scaling to 0.25 — a
+  // 13px agent name rendered at 3px, a picture of a board rather than a board. Below MIN_SCALE it stops shrinking and the host scrolls instead: the same
   // board, legible, reached by dragging sideways.
+  const mapWidth = layout.width;
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
     const measure = () =>
-      setScale(Math.max(MIN_SCALE, Math.min(1, host.clientWidth / MAP_W) || 1));
+      setScale(Math.max(MIN_SCALE, Math.min(1, host.clientWidth / mapWidth) || 1));
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(host);
     return () => observer.disconnect();
-  }, []);
+  }, [mapWidth]);
 
   const senders = useMemo(
     () => new Set((frame?.txs ?? []).map((tx) => tx.agent)),
@@ -132,10 +130,10 @@ export function WorldMap({
       if (!from) return;
       const venue = tx.venue ? layout.venues.get(tx.venue) : undefined;
       flights.push({
-        toChain: wirePoints(from, layout.chain, AGENT_MID_X),
+        toChain: wirePoints(from, layout.chain, layout.agentMidX),
         toVenue:
           venue && tx.ok
-            ? wirePoints(layout.chain, venue, VENUE_MID_X)
+            ? wirePoints(layout.chain, venue, layout.venueMidX)
             : null,
         start: i * Math.min(40, frameMs / (DOT_POOL * 2)),
         ok: tx.ok,
@@ -258,7 +256,7 @@ export function WorldMap({
             return (
               <path
                 key={agent.id}
-                d={pathD(wirePoints(box, layout.chain, AGENT_MID_X))}
+                d={pathD(wirePoints(box, layout.chain, layout.agentMidX))}
                 fill="none"
                 stroke={
                   senders.has(agent.id)
@@ -275,7 +273,7 @@ export function WorldMap({
             return (
               <path
                 key={venue.id}
-                d={pathD(wirePoints(layout.chain, box, VENUE_MID_X))}
+                d={pathD(wirePoints(layout.chain, box, layout.venueMidX))}
                 fill="none"
                 stroke={
                   receivers.has(venue.id)
@@ -300,9 +298,23 @@ export function WorldMap({
           ))}
         </svg>
 
-        <ColumnHeading x={24} label={t("world.col.agents", { n: agents.length })} />
-        <ColumnHeading x={layout.chain.x} label={t("world.col.chain")} />
-        <ColumnHeading x={980} label={t("world.col.contracts")} />
+        {/* Each heading stays inside its own column: the wallets' one is the longest line on the
+            board and otherwise runs into the chain's. */}
+        <ColumnHeading
+          x={24}
+          maxWidth={layout.chain.x - 24 - 16}
+          label={t("world.col.agents", { n: agents.length })}
+        />
+        <ColumnHeading
+          x={layout.chain.x}
+          maxWidth={layout.contractsX - layout.chain.x - 16}
+          label={t("world.col.chain")}
+        />
+        <ColumnHeading
+          x={layout.contractsX}
+          maxWidth={layout.width - layout.contractsX}
+          label={t("world.col.contracts")}
+        />
 
         {agents.map((agent) => {
           const box = layout.agents.get(agent.id);
@@ -602,13 +614,26 @@ export function WorldMap({
   );
 }
 
-function ColumnHeading({ x, label }: { x: number; label: string }) {
+function ColumnHeading({
+  x,
+  maxWidth,
+  label,
+}: {
+  x: number;
+  maxWidth: number;
+  label: string;
+}) {
   return (
     <span
+      title={label}
       style={{
         position: "absolute",
         left: `${x}px`,
         top: "4px",
+        maxWidth: `${maxWidth}px`,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
         font: "var(--text-xs) var(--font-mono)",
         letterSpacing: "var(--tracking-wide)",
         textTransform: "uppercase",
