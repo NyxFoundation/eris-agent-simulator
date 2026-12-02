@@ -18,9 +18,6 @@ import {
   LEADERBOARD_PRIZES_JPY,
   LEADERBOARD_TOTAL_JPY,
   LIVE_RESERVE_DAY,
-  MANIFEST_PATH,
-  PRACTICE_EXPLORER_URL,
-  PRACTICE_RPC_URL,
   PRIZE_SCORE_FLOOR,
   PRIZE_SCORE_FLOOR_FROM_RANK,
   PRIZE_TOTAL_JPY,
@@ -1008,25 +1005,6 @@ function LinksPanel({ locale }: { locale: Locale }) {
           title={t("overview.links.discord")}
           body={t("overview.links.discordBody")}
           links={[{ label: bare(DISCORD_URL), href: DISCORD_URL }]}
-        />
-        <LinkGroup
-          title={t("overview.links.connect")}
-          body={t("overview.links.connectBody")}
-          links={[
-            {
-              label: `RPC · ${bare(PRACTICE_RPC_URL)}`,
-              href: PRACTICE_RPC_URL,
-            },
-            {
-              label: `Explorer · ${bare(PRACTICE_EXPLORER_URL)}`,
-              href: PRACTICE_EXPLORER_URL,
-            },
-            {
-              label: t("overview.links.manifest", { path: MANIFEST_PATH }),
-              href: MANIFEST_PATH,
-              external: false,
-            },
-          ]}
         />
       </div>
     </Panel>
