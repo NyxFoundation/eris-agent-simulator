@@ -12,16 +12,6 @@ import type { WorldFrame } from "@/data/types";
 export const WORLD_SPEEDS = [0.5, 1, 2, 4] as const;
 export type WorldSpeed = (typeof WORLD_SPEEDS)[number];
 
-const BUTTON: React.CSSProperties = {
-  border: "1px solid var(--border-default)",
-  borderRadius: "var(--radius-sm)",
-  background: "transparent",
-  color: "var(--text-secondary)",
-  font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-  padding: "3px 10px",
-  cursor: "pointer",
-  letterSpacing: "var(--tracking-wide)",
-};
 
 export function WorldTimeline({
   frames,
@@ -183,8 +173,12 @@ export function WorldTimeline({
           display: "flex",
           alignItems: "center",
           gap: "14px",
-          padding: "9px 16px",
+          minHeight: "52px",
+          padding: "var(--space-2) var(--space-4)",
           flexWrap: "wrap",
+          background: "var(--bg-surface-raised)",
+          borderTop: "1px solid var(--border-subtle)",
+          boxShadow: "0 1px 2px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.25)",
         }}
       >
         <span
@@ -213,7 +207,7 @@ export function WorldTimeline({
         <div style={{ display: "flex", gap: "4px" }}>
           <button
             type="button"
-            style={BUTTON}
+            className="btn btn-sm btn-mono"
             title={t("world.toStart")}
             onClick={() => {
               onPlaying(false);
@@ -224,7 +218,7 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
-            style={BUTTON}
+            className="btn btn-sm btn-mono"
             title={t("world.stepBack")}
             onClick={() => {
               onPlaying(false);
@@ -236,18 +230,15 @@ export function WorldTimeline({
           <button
             type="button"
             onClick={() => onPlaying(!playing)}
-            style={{
-              ...BUTTON,
-              background: playing ? "var(--pink-500)" : "transparent",
-              color: playing ? "var(--gray-950)" : "var(--text-secondary)",
-              minWidth: "84px",
-            }}
+            className="btn btn-sm btn-primary"
+            aria-pressed={playing}
+            style={{ minWidth: "84px" }}
           >
             {playing ? t("cursor.pause") : t("cursor.play")}
           </button>
           <button
             type="button"
-            style={BUTTON}
+            className="btn btn-sm btn-mono"
             title={t("world.stepForward")}
             onClick={() => {
               onPlaying(false);
@@ -258,7 +249,7 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
-            style={BUTTON}
+            className="btn btn-sm btn-mono"
             title={t("world.toEnd")}
             onClick={() => {
               onPlaying(false);
@@ -275,16 +266,8 @@ export function WorldTimeline({
               key={s}
               type="button"
               onClick={() => onSpeed(s)}
-              style={{
-                ...BUTTON,
-                border: "1px solid var(--border-subtle)",
-                background:
-                  s === speed ? "var(--bg-surface-raised)" : "transparent",
-                color:
-                  s === speed ? "var(--text-primary)" : "var(--text-tertiary)",
-                font: "var(--text-xs) var(--font-mono)",
-                padding: "3px 8px",
-              }}
+              className="btn btn-sm btn-mono"
+              aria-pressed={s === speed}
             >
               {s}x
             </button>

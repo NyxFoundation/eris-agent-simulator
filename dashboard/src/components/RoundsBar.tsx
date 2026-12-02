@@ -366,23 +366,20 @@ function ReplayControls({
     )
       return null;
     return (
-      <span
+      <button
+        type="button"
+        className="btn btn-sm"
         onClick={() => startReplay(round.runId, first, last)}
         title={t("rounds.replayStartTitle")}
-        style={{
-          font: "var(--text-xs) var(--font-mono)",
-          color: "var(--text-link)",
-          cursor: "pointer",
-        }}
       >
         {t("rounds.replayStart")}
-      </span>
+      </button>
     );
   }
 
   if (!transport)
     return (
-      <span style={{ display: "flex", alignItems: "baseline", gap: "10px" }}>
+      <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
         <span
           style={{
             font: "var(--text-xs) var(--font-mono)",
@@ -395,16 +392,9 @@ function ReplayControls({
             to: replay.toBlock.toLocaleString("en-US"),
           })}
         </span>
-        <span
-          onClick={stopReplay}
-          style={{
-            font: "var(--text-xs) var(--font-mono)",
-            color: "var(--text-link)",
-            cursor: "pointer",
-          }}
-        >
+        <button type="button" className="btn btn-sm" onClick={stopReplay}>
           {t("rounds.replayExit")}
-        </span>
+        </button>
       </span>
     );
 
@@ -419,18 +409,16 @@ function ReplayControls({
         minWidth: "260px",
       }}
     >
-      <span
+      <button
+        type="button"
+        className="btn btn-sm btn-primary"
         onClick={() => setReplayPlaying(!replay.playing)}
-        style={{
-          font: "var(--text-sm) var(--font-mono)",
-          color: "var(--pink-300)",
-          cursor: "pointer",
-          width: "14px",
-        }}
+        aria-pressed={replay.playing}
+        style={{ minWidth: "32px" }}
         title={replay.playing ? t("rounds.pause") : done ? t("rounds.playAgain") : t("rounds.play")}
       >
         {replay.playing ? "❚❚" : "▶"}
-      </span>
+      </button>
       <input
         type="range"
         min={replay.fromBlock}
@@ -451,32 +439,22 @@ function ReplayControls({
           to: replay.toBlock.toLocaleString("en-US"),
         })}
       </span>
-      {REPLAY_SPEEDS.map((speed) => (
-        <span
-          key={speed}
-          onClick={() => setReplaySpeed(speed)}
-          style={{
-            font: "var(--text-xs) var(--font-mono)",
-            color:
-              replay.speed === speed
-                ? "var(--pink-300)"
-                : "var(--text-tertiary)",
-            cursor: "pointer",
-          }}
-        >
-          {speed}x
-        </span>
-      ))}
-      <span
-        onClick={stopReplay}
-        style={{
-          font: "var(--text-xs) var(--font-mono)",
-          color: "var(--text-link)",
-          cursor: "pointer",
-        }}
-      >
-        {t("rounds.replayExit")}
+      <span style={{ display: "inline-flex", gap: "4px" }}>
+        {REPLAY_SPEEDS.map((speed) => (
+          <button
+            key={speed}
+            type="button"
+            className="btn btn-sm btn-mono"
+            aria-pressed={replay.speed === speed}
+            onClick={() => setReplaySpeed(speed)}
+          >
+            {speed}x
+          </button>
+        ))}
       </span>
+      <button type="button" className="btn btn-sm" onClick={stopReplay}>
+        {t("rounds.replayExit")}
+      </button>
     </div>
   );
 }
@@ -614,10 +592,18 @@ export function RoundsBar({
         style={{
           display: "flex",
           justifyContent: "space-between",
-          alignItems: "baseline",
+          alignItems: "center",
           gap: "var(--space-3)",
-          padding: "var(--space-2) var(--space-3)",
+          minHeight: "56px",
+          padding: "var(--space-3) var(--space-4)",
           flexWrap: "wrap",
+          // One raised band under the strip: the controls sit on a surface instead of floating on
+          // the canvas, and its shadow separates the bar from the page it scrolls over.
+          background: "var(--bg-surface-raised)",
+          borderTop: "1px solid var(--border-subtle)",
+          borderBottom: "1px solid var(--border-default)",
+          boxShadow: "0 1px 2px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.25)",
+          position: "relative",
         }}
       >
         <span

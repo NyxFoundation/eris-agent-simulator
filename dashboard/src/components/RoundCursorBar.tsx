@@ -30,10 +30,13 @@ const LABEL = {
 function Segment({
   index,
   state,
+  dense,
   onSelect,
 }: {
   index: number;
   state: "past" | "current" | "future";
+  /** Too many rounds for a number each: a bare progress strip (see .seg-strip.dense). */
+  dense: boolean;
   onSelect: () => void;
 }) {
   return (
@@ -41,22 +44,27 @@ function Segment({
       type="button"
       onClick={onSelect}
       title={t("rounds.heading", { i: index })}
-      style={{
-        flex: 1,
-        minWidth: "6px",
-        height: "22px",
-        border: "none",
-        padding: 0,
-        cursor: "pointer",
-        background:
-          state === "current"
-            ? "var(--pink-500)"
-            : state === "past"
-              ? "color-mix(in oklch, var(--pink-500), transparent 68%)"
-              : "var(--bg-surface-raised)",
-        borderRight: "1px solid var(--bg-canvas)",
-      }}
-    />
+      className="seg"
+      data-status={state === "future" ? "upcoming" : "done"}
+      aria-pressed={state === "current"}
+      style={{ height: "28px" }}
+    >
+      <span
+        className="seg-fill"
+        style={{
+          width: state === "future" ? "0%" : "100%",
+          background:
+            state === "current" ? "var(--pink-500)" : "var(--purple-500)",
+        }}
+      />
+      {dense ? null : (
+        <span className="seg-num">
+          <span style={state === "current" ? { color: "var(--gray-950)" } : undefined}>
+            {String(index).padStart(2, "0")}
+          </span>
+        </span>
+      )}
+    </button>
   );
 }
 
@@ -94,10 +102,11 @@ export function RoundCursorBar({
         zIndex: 5,
       }}
     >
-      <div style={{ display: "flex" }}>
+      <div className={maxRound > 48 ? "seg-strip dense" : "seg-strip"}>
         {Array.from({ length: maxRound }, (_, i) => i + 1).map((i) => (
           <Segment
             key={i}
+            dense={maxRound > 48}
             index={i}
             state={i === at ? "current" : i < at ? "past" : "future"}
             onSelect={() => seekCursor(i)}
@@ -110,8 +119,12 @@ export function RoundCursorBar({
           display: "flex",
           alignItems: "center",
           gap: "16px",
-          padding: "9px 16px",
+          minHeight: "52px",
+          padding: "var(--space-2) var(--space-4)",
           flexWrap: "wrap",
+          background: "var(--bg-surface-raised)",
+          borderTop: "1px solid var(--border-subtle)",
+          boxShadow: "0 1px 2px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.25)",
         }}
       >
         <span
@@ -131,16 +144,8 @@ export function RoundCursorBar({
         <button
           type="button"
           onClick={() => setCursorPlaying(!playing)}
-          style={{
-            border: "1px solid var(--border-default)",
-            borderRadius: "var(--radius-sm)",
-            background: playing ? "var(--pink-500)" : "transparent",
-            color: playing ? "var(--gray-950)" : "var(--text-secondary)",
-            font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-            padding: "3px 11px",
-            cursor: "pointer",
-            letterSpacing: "var(--tracking-wide)",
-          }}
+          className="btn btn-sm btn-primary"
+          aria-pressed={playing}
         >
           {playing ? t("cursor.pause") : t("cursor.play")}
         </button>
@@ -151,17 +156,8 @@ export function RoundCursorBar({
               key={s}
               type="button"
               onClick={() => setCursorSpeed(s as CursorSpeed)}
-              style={{
-                border: "1px solid var(--border-subtle)",
-                borderRadius: "var(--radius-sm)",
-                background:
-                  s === speed ? "var(--bg-surface-raised)" : "transparent",
-                color:
-                  s === speed ? "var(--text-primary)" : "var(--text-tertiary)",
-                font: "var(--text-xs) var(--font-mono)",
-                padding: "3px 8px",
-                cursor: "pointer",
-              }}
+              className="btn btn-sm btn-mono"
+              aria-pressed={s === speed}
             >
               {s}x
             </button>
