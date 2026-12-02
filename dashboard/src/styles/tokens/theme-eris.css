@@ -19,9 +19,11 @@
 --shadow-glow:var(--shadow-sm);
 --text-secondary:#5E5468;
 --text-tertiary:#7A7083;
---bg-surface:rgba(255,255,255,0.62);
---bg-surface-raised:rgba(255,255,255,0.86);
---bg-sunken:rgba(243,238,246,0.72);
+/* Base surfaces stay opaque (the world map draws wires under its chips); translucency is only
+   on .glass-panel and .glass-bar below. */
+--bg-surface:#FFFFFF;
+--bg-surface-raised:#FFFFFF;
+--bg-sunken:#F6F2F8;
 --border-subtle:rgba(74,52,92,0.12);
 --border-default:rgba(74,52,92,0.2);
 --font-sans:'Geist','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
@@ -48,3 +50,36 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
   .glass-panel{background:rgba(255,255,255,0.92) !important;}
   .glass-bar{background:rgba(253,251,253,0.97) !important;}
 }
+
+/* Controls. The interval strip is a row of buttons: outlined, a hover, a pressed state. Done
+   intervals are tinted, upcoming ones dashed, the live one fills in pink, the selected one is solid
+   purple. Past ~60 intervals a segment is too narrow for a number and the strip drops its gaps. */
+.seg-strip{gap:3px;padding:6px 8px;align-items:stretch;}
+.seg-strip--dense{gap:0;padding:6px 8px;}
+.seg{height:30px;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:rgba(255,255,255,.72);color:var(--text-secondary);cursor:pointer;font:600 12px/1 var(--font-mono);display:flex;align-items:center;justify-content:center;transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard);}
+.seg:hover{border-color:var(--pink-500);background:#fff;color:var(--text-primary);}
+.seg:active{transform:translateY(1px);}
+.seg:focus-visible{outline:2px solid var(--purple-400);outline-offset:2px;}
+.seg--done{background:color-mix(in oklch,var(--purple-400) 16%,white);border-color:color-mix(in oklch,var(--purple-400) 32%,white);color:var(--purple-600);}
+.seg--upcoming{background:transparent;border-style:dashed;color:var(--text-tertiary);}
+.seg--live{border-color:var(--pink-500);color:var(--text-primary);}
+.seg-fill{position:absolute;left:0;top:0;bottom:0;background:color-mix(in oklch,var(--pink-500) 38%,white);}
+.seg-num{position:relative;}
+.seg--selected,.seg--selected:hover{background:var(--purple-600);border-color:var(--purple-600);color:#fff;}
+.seg-strip--dense .seg{border-radius:0;border-width:0 1px 0 0;}
+.seg-strip--dense .seg-num{display:none;}
+/* The standings' cursor strip: the same language, thinner. */
+.cseg{height:18px !important;margin:6px 1px !important;border-radius:3px !important;border:1px solid var(--glass-border) !important;background:rgba(255,255,255,.72) !important;}
+.cseg:hover{border-color:var(--pink-500) !important;background:#fff !important;}
+.cseg--past{background:color-mix(in oklch,var(--purple-400) 22%,white) !important;}
+.cseg--current{background:var(--purple-600) !important;border-color:var(--purple-600) !important;}
+.cseg:focus-visible{outline:2px solid var(--purple-400);outline-offset:1px;}
+
+/* The epoch switch is the page's primary action: erisnet's one gradient button. */
+.world-switch{background:linear-gradient(90deg,#6B4F79 0%,#A8478A 55%,#D9A6CC 100%) !important;border:none !important;color:#fff !important;border-radius:var(--radius-sm) !important;box-shadow:0 1px 2px rgba(27,22,33,.12),0 4px 12px rgba(168,71,138,.18);}
+.world-switch:hover{filter:brightness(1.06);color:#fff !important;background:linear-gradient(90deg,#6B4F79 0%,#A8478A 55%,#D9A6CC 100%) !important;}
+.world-switch:focus-visible{outline:2px solid var(--purple-400);outline-offset:2px;}
+/* Every other button on the bars: outlined, white, the same height. */
+.glass-bar button:not(.seg):not(.cseg):not(.world-switch){border:1px solid var(--border-default) !important;border-radius:var(--radius-sm) !important;background:rgba(255,255,255,.8);color:var(--text-primary);min-height:28px;font-family:var(--font-sans) !important;cursor:pointer;}
+.glass-bar button:not(.seg):not(.cseg):not(.world-switch):hover{border-color:var(--pink-500) !important;background:#fff !important;}
+.glass-bar button:not(.seg):not(.cseg):not(.world-switch):focus-visible{outline:2px solid var(--purple-400);outline-offset:2px;}

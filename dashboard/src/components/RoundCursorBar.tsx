@@ -40,6 +40,8 @@ function Segment({
     <button
       type="button"
       onClick={onSelect}
+      className={`cseg cseg--${state}`}
+      aria-pressed={state === "current"}
       title={t("rounds.heading", { i: index })}
       style={{
         flex: 1,

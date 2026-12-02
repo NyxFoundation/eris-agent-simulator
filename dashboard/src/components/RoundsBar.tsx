@@ -85,77 +85,28 @@ function RoundSegment({
       : interval.status === "live"
         ? liveFillPercent
         : 0;
-  const fillColor =
-    interval.status === "done"
-      ? "var(--purple-600)"
-      : interval.status === "live"
-        ? "var(--pink-500)"
-        : "transparent";
+  // A real button: it is clickable (it opens the interval's results below the bar), so it looks and
+  // behaves like one -- focusable, pressed state, hover. The look lives in the variant stylesheet
+  // (.seg); only the live fill, which moves, is inline.
   return (
-    <div
+    <button
+      type="button"
       onClick={onSelect}
+      aria-pressed={selected}
       title={t("rounds.segmentTitle", {
         i: interval.index,
         from: interval.fromBlock.toLocaleString("en-US"),
         to: interval.toBlock.toLocaleString("en-US"),
         tx: formatTxCount(interval),
       })}
-      style={{
-        flex: 1,
-        height: "40px",
-        position: "relative",
-        cursor: "pointer",
-        background:
-          interval.status === "upcoming" ? "var(--bg-sunken)" : "var(--bg-surface)",
-        boxShadow: selected
-          ? "inset 0 3px 0 var(--pink-300), inset 0 0 0 1px var(--pink-300)"
-          : "inset 2px 0 0 var(--bg-canvas), inset 3px 0 0 var(--border-strong)",
-        overflow: "hidden",
-      }}
+      className={`seg seg--${interval.status}${selected ? " seg--selected" : ""}`}
+      style={{ flex: 1, minWidth: 0, position: "relative", overflow: "hidden", padding: 0 }}
     >
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: `${fillPercent}%`,
-          background: fillColor,
-        }}
-      />
       {interval.status === "live" && (
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: `${fillPercent}%`,
-            width: "2px",
-            background: "var(--gray-50)",
-            boxShadow: "0 0 10px rgba(255,255,255,0.8)",
-            animation: "marker-pulse 1.2s ease-in-out infinite",
-          }}
-        />
+        <span className="seg-fill" style={{ width: `${fillPercent}%` }} />
       )}
-      <span
-        style={{
-          position: "absolute",
-          top: "5px",
-          left: "8px",
-          font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-          letterSpacing: "var(--tracking-wide)",
-          color:
-            interval.status === "upcoming"
-              ? "var(--text-tertiary)"
-              : "var(--gray-50)",
-          background:
-            interval.status === "live" ? "var(--gray-950)" : "transparent",
-          padding: "1px 3px",
-        }}
-      >
-        {String(interval.index).padStart(2, "0")}
-      </span>
-    </div>
+      <span className="seg-num">{String(interval.index).padStart(2, "0")}</span>
+    </button>
   );
 }
 
@@ -568,7 +519,10 @@ export function RoundsBar({
         // A 2016-round live run gives each segment ~0.2px, and the round number inside it — an
         // absolutely positioned 34px label — then reaches past the last segment. The segment
         // clips it, but the strip has to own the clip too, or those few pixels scroll the page.
-        <div style={{ display: "flex", width: "100%", overflow: "hidden" }}>
+        <div
+          className={`seg-strip${round.intervals.length > 60 ? " seg-strip--dense" : ""}`}
+          style={{ display: "flex", width: "100%", overflow: "hidden" }}
+        >
           {/* What the strip is: without this the numbered cells read as an unexplained header. */}
           <div
             style={{
