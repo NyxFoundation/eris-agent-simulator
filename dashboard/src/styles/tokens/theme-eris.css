@@ -14,8 +14,14 @@
 --shadow-sm:0 1px 2px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.22);
 --shadow-md:0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.3);
 --shadow-glow:var(--shadow-sm);
-/* Tertiary text one step lighter, so captions on the translucent surfaces clear 4.5:1. */
---text-tertiary:var(--gray-300);
+/* Two text greys, not three: primary and one secondary. The third level (tertiary) read as
+   "fine print everywhere"; it now matches secondary, and only disabled text is dimmer. */
+--text-tertiary:var(--text-secondary);
+/* Reading sizes. The smallest step carried every label, note and status line at 12px, and that
+   wall of fine print is most of what made the pages look generated. Labels and notes are 13px,
+   UI text 14px, body 15px; 12px is left to true captions (axis ticks, footnotes) set in px. */
+--text-xs:13px;
+--text-sm:14px;
 --font-sans:'Geist','LINE Seed JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
 --font-display:'Quicksand','LINE Seed JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
 }
@@ -90,3 +96,6 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
    thirty two-digit labels no longer fit and ran into each other. There the numbers go (the title
    still names each interval) and the buttons sit closer, still one press target each. */
 @media (max-width:900px){.seg-strip--many{gap:2px;padding:6px;}.seg-strip--many .seg-num{display:none;}.seg-strip--many .seg{border-radius:3px;}}
+/* The scenario board is laid out to fixed chip widths (worldLayout.ts): it keeps the old sizes so
+   long agent names and balances still fit their chips. */
+.world-map{--text-xs:12px;--text-sm:13px;}
