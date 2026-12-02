@@ -541,9 +541,10 @@ function RuleCard({
           {definition}
         </span>
       )}
+      {/* Sentences with numbers in them, not data columns: the UI face, not mono. */}
       <span
         style={{
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
           lineHeight: 1.6,
         }}
@@ -553,7 +554,7 @@ function RuleCard({
       <span
         style={{
           marginTop: "auto",
-          font: "var(--text-xs) var(--font-mono)",
+          font: "var(--text-xs) var(--font-sans)",
           color: "var(--text-tertiary)",
         }}
       >
