@@ -46,7 +46,7 @@ color-scheme:dark;
 --glass-bg-strong:rgba(13,9,17,0.84);
 --glass-border:rgba(216,200,230,0.16);
 --hairline:rgba(240,234,247,0.28);
---grid-line:transparent;
+--grid-line:rgba(232,218,242,0.05);
 --shadow-sm:0 1px 2px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.22);
 --shadow-md:0 2px 4px rgba(0,0,0,.30),0 8px 24px rgba(0,0,0,.26);
 --shadow-lg:0 4px 8px rgba(0,0,0,.32),0 16px 40px rgba(0,0,0,.34);
@@ -108,3 +108,8 @@ html:not([data-theme="light"]) .badge--warning{color:#EDC389 !important;}
 
 /* Rows that open something: light's logo-purple tint and left marker, mirrored. */
 html:not([data-theme="light"]) .row-link:hover{background:rgba(207,169,206,.12);box-shadow:inset 3px 0 0 #CFA9CE;}
+/* The canvas grid, paired with light mode's (operator, 12/2: light has it, so dark should too).
+   Light draws rgba(74,52,92,.06) lines on #FDFBFD; dark mirrors that to a pale lavender line at
+   about the same visible strength on #0D0911. Same 48px pitch, fixed to the viewport. */
+html:not([data-theme="light"]) .app-canvas{background-color:var(--bg-canvas) !important;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important;background-size:48px 48px !important;background-attachment:fixed !important;}
+
