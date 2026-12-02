@@ -36,6 +36,7 @@ html{color-scheme:light;}
    so the variant reaches them with !important rather than editing each one. */
 h1{font-family:var(--font-display) !important;font-weight:500 !important;font-size:clamp(26px,2.3vw,34px) !important;letter-spacing:-0.01em !important;line-height:1.15 !important;}
 .panel-title{font:500 var(--text-base)/1.3 var(--font-display) !important;letter-spacing:0 !important;text-transform:none !important;color:var(--text-primary) !important;}
+.display-title{font-family:var(--font-display) !important;font-weight:500 !important;font-size:clamp(26px,2.3vw,34px) !important;}
 .display-num{font-family:var(--font-display) !important;font-weight:500 !important;letter-spacing:-0.01em;}
 /* The tracked-caps mono labels: sentence case in the UI face. */
 [style*="text-transform: uppercase"]{text-transform:none !important;font-family:var(--font-sans) !important;letter-spacing:0 !important;}
@@ -83,3 +84,11 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
 .glass-bar button:not(.seg):not(.cseg):not(.world-switch){border:1px solid var(--border-default) !important;border-radius:var(--radius-sm) !important;background:rgba(255,255,255,.8);color:var(--text-primary);min-height:28px;font-family:var(--font-sans) !important;cursor:pointer;}
 .glass-bar button:not(.seg):not(.cseg):not(.world-switch):hover{border-color:var(--pink-500) !important;background:#fff !important;}
 .glass-bar button:not(.seg):not(.cseg):not(.world-switch):focus-visible{outline:2px solid var(--purple-400);outline-offset:2px;}
+
+/* Status pills, outlined like erisnet's OK / PEND / REVERT: a thin border in the tone, no fill. */
+.badge{background:transparent !important;border:1px solid currentColor;border-radius:3px !important;padding:2px 7px !important;font-family:var(--font-mono) !important;text-transform:uppercase !important;letter-spacing:.06em !important;line-height:1.3;}
+.badge--success{color:#2F7A4F !important;}
+.badge--danger{color:#B8394B !important;}
+.badge--warning{color:#9A6A12 !important;}
+.badge--accent{color:var(--purple-600) !important;}
+.badge--neutral{color:var(--text-secondary) !important;border-color:var(--border-default);}
