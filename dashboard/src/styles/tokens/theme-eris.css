@@ -26,8 +26,8 @@
 --bg-sunken:#F6F2F8;
 --border-subtle:rgba(74,52,92,0.12);
 --border-default:rgba(74,52,92,0.2);
---font-sans:'Geist','IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
---font-display:'Quicksand','IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
+--font-sans:'Geist','LINE Seed JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
+--font-display:'Quicksand','LINE Seed JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
 }
 html{color-scheme:light;}
 
