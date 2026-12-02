@@ -23,6 +23,7 @@ import { CompetitionPicker } from "@/components/CompetitionPicker";
 import { WorldMap } from "@/components/WorldMap";
 import { AgentLogPanel, WorldCharts } from "@/components/WorldPanels";
 import { WorldTimeline, type WorldSpeed } from "@/components/WorldTimeline";
+import { runDisplayName } from "@/data/competition";
 import { useMode } from "@/data/mode";
 import { getReplay, replayHeadFor, seekReplay, startReplay } from "@/data/replay";
 import { useScenarioLabel } from "@/data/useScenarioLabel";
@@ -520,7 +521,8 @@ export function ScenarioPage({
                 })
               : null,
             scenario.competition,
-            scenario.name === null ? round.runId : null,
+            // The run directory's timestamp, as a time ("2026-12-02 06:40"), not its raw basename.
+            scenario.name === null ? runDisplayName(round.runId) : null,
             t("world.meta.agents", { n: data.agents.length }),
             t("world.meta.venues", { n: data.venues.length }),
             data.scope.roundIndex === null

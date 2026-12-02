@@ -1910,7 +1910,7 @@ const ja: Record<MessageKey, string> = {
   "world.environment": "ここで環境がしたこと",
   "world.quiet": "このブロックには何も予定されていません",
   "world.meta.agents": "エージェント {n}",
-  "world.meta.venues": "venue {n}",
+  "world.meta.venues": "プロトコル {n}",
   "world.meta.wholeRun": "ブロック {from}〜{to}",
   "world.meta.round": "評価区間 {n}",
   "world.meta.grouped": "1 ステップ {n} ブロック",
