@@ -206,28 +206,11 @@ export function WorldSwitcher() {
     >
       <button
         type="button"
-        className="world-switch"
+        className="btn-primary"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "6px",
-          minHeight: "32px",
-          padding: "0 var(--space-3)",
-          border: "1px solid var(--text-link)",
-          borderRadius: "var(--radius-md)",
-          background: open
-            ? "color-mix(in oklch, var(--text-link) 26%, transparent)"
-            : "color-mix(in oklch, var(--text-link) 12%, transparent)",
-          cursor: "pointer",
-          font: "var(--weight-semibold) var(--text-sm) var(--font-sans)",
-          color: "var(--text-link)",
-          letterSpacing: "normal",
-          textTransform: "none",
-          whiteSpace: "nowrap",
-        }}
+        style={{ whiteSpace: "nowrap" }}
       >
         {open
           ? t("picker.close")

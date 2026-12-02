@@ -79,83 +79,40 @@ function RoundSegment({
   liveFillPercent: number;
   onSelect: () => void;
 }) {
-  const fillPercent =
-    interval.status === "done"
-      ? 100
-      : interval.status === "live"
-        ? liveFillPercent
-        : 0;
-  const fillColor =
-    interval.status === "done"
-      ? "var(--purple-600)"
-      : interval.status === "live"
-        ? "var(--pink-500)"
-        : "transparent";
+  // A real button (variant D): outlined pill, accent-tinted once scored, dashed while upcoming,
+  // the accent gradient when picked; the live one fills with accent-2 as its blocks land.
+  const cls = [
+    "seg",
+    interval.status === "done" ? "is-done" : "",
+    interval.status === "upcoming" ? "is-upcoming" : "",
+    selected ? "is-selected" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <div
+    <button
+      type="button"
+      className={cls}
       onClick={onSelect}
+      aria-pressed={selected}
       title={t("rounds.segmentTitle", {
         i: interval.index,
         from: interval.fromBlock.toLocaleString("en-US"),
         to: interval.toBlock.toLocaleString("en-US"),
         tx: formatTxCount(interval),
       })}
-      style={{
-        flex: 1,
-        height: "40px",
-        position: "relative",
-        cursor: "pointer",
-        background:
-          interval.status === "upcoming" ? "var(--gray-900)" : "var(--bg-surface)",
-        boxShadow: selected
-          ? "inset 0 3px 0 var(--pink-300), inset 0 0 0 1px var(--pink-300)"
-          : "inset 2px 0 0 var(--bg-canvas), inset 3px 0 0 var(--border-strong)",
-        overflow: "hidden",
-      }}
     >
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: `${fillPercent}%`,
-          background: fillColor,
-        }}
-      />
-      {interval.status === "live" && (
-        <div
+      {interval.status === "live" && !selected && (
+        <span
+          className="seg-fill"
           style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: `${fillPercent}%`,
-            width: "2px",
-            background: "var(--gray-50)",
-            boxShadow: "0 0 10px rgba(255,255,255,0.8)",
+            width: `${liveFillPercent}%`,
             animation: "marker-pulse 1.2s ease-in-out infinite",
           }}
         />
       )}
-      <span
-        style={{
-          position: "absolute",
-          top: "5px",
-          left: "8px",
-          font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-          letterSpacing: "var(--tracking-wide)",
-          color:
-            interval.status === "upcoming"
-              ? "var(--text-tertiary)"
-              : "var(--gray-50)",
-          background:
-            interval.status === "live" ? "var(--gray-950)" : "transparent",
-          padding: "1px 3px",
-        }}
-      >
-        {String(interval.index).padStart(2, "0")}
-      </span>
-    </div>
+      <span className="seg-label">{String(interval.index).padStart(2, "0")}</span>
+    </button>
   );
 }
 
@@ -391,17 +348,14 @@ function ReplayControls({
     )
       return null;
     return (
-      <span
+      <button
+        type="button"
+        className="btn"
         onClick={() => startReplay(round.runId, first, last)}
         title={t("rounds.replayStartTitle")}
-        style={{
-          font: "var(--text-xs) var(--font-mono)",
-          color: "var(--text-link)",
-          cursor: "pointer",
-        }}
       >
         {t("rounds.replayStart")}
-      </span>
+      </button>
     );
   }
 
@@ -420,16 +374,9 @@ function ReplayControls({
             to: replay.toBlock.toLocaleString("en-US"),
           })}
         </span>
-        <span
-          onClick={stopReplay}
-          style={{
-            font: "var(--text-xs) var(--font-mono)",
-            color: "var(--text-link)",
-            cursor: "pointer",
-          }}
-        >
+        <button type="button" className="btn" onClick={stopReplay}>
           {t("rounds.replayExit")}
-        </span>
+        </button>
       </span>
     );
 
@@ -444,25 +391,22 @@ function ReplayControls({
         minWidth: "260px",
       }}
     >
-      <span
+      <button
+        type="button"
+        className="btn-primary"
         onClick={() => setReplayPlaying(!replay.playing)}
-        style={{
-          font: "var(--text-sm) var(--font-mono)",
-          color: "var(--pink-300)",
-          cursor: "pointer",
-          width: "14px",
-        }}
+        style={{ width: "34px", padding: 0, justifyContent: "center" }}
         title={replay.playing ? t("rounds.pause") : done ? t("rounds.playAgain") : t("rounds.play")}
       >
         {replay.playing ? "❚❚" : "▶"}
-      </span>
+      </button>
       <input
         type="range"
         min={replay.fromBlock}
         max={replay.toBlock}
         value={replay.block}
         onChange={(e) => seekReplay(Number(e.target.value))}
-        style={{ flex: 1, minWidth: 0, accentColor: "var(--pink-500)" }}
+        style={{ flex: 1, minWidth: 0, accentColor: "var(--accent)" }}
       />
       <span
         style={{
@@ -477,31 +421,20 @@ function ReplayControls({
         })}
       </span>
       {REPLAY_SPEEDS.map((speed) => (
-        <span
+        <button
           key={speed}
+          type="button"
+          className="btn"
+          aria-pressed={replay.speed === speed}
           onClick={() => setReplaySpeed(speed)}
-          style={{
-            font: "var(--text-xs) var(--font-mono)",
-            color:
-              replay.speed === speed
-                ? "var(--pink-300)"
-                : "var(--text-tertiary)",
-            cursor: "pointer",
-          }}
+          style={{ height: "28px", padding: "0 10px", font: "var(--text-xs) var(--font-mono)" }}
         >
           {speed}x
-        </span>
+        </button>
       ))}
-      <span
-        onClick={stopReplay}
-        style={{
-          font: "var(--text-xs) var(--font-mono)",
-          color: "var(--text-link)",
-          cursor: "pointer",
-        }}
-      >
+      <button type="button" className="btn" onClick={stopReplay}>
         {t("rounds.replayExit")}
-      </span>
+      </button>
     </div>
   );
 }
@@ -559,7 +492,11 @@ export function RoundsBar({
     <div
       style={{
         width: "100%",
-        background: "var(--bg-sunken)",
+        // The same translucent band as the header (ascon.dev .site-header), so the bar reads as
+        // the page's toolbar rather than a sunken strip.
+        background: "color-mix(in oklch, var(--bg-surface) 82%, transparent)",
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
         borderBottom: "1px solid var(--border-subtle)",
       }}
     >
@@ -567,21 +504,20 @@ export function RoundsBar({
         // A 2016-round live run gives each segment ~0.2px, and the round number inside it — an
         // absolutely positioned 34px label — then reaches past the last segment. The segment
         // clips it, but the strip has to own the clip too, or those few pixels scroll the page.
-        <div style={{ display: "flex", width: "100%", overflow: "hidden" }}>
+        <div style={{ display: "flex", width: "100%", alignItems: "center", overflow: "hidden" }}>
           {/* What the strip is: without this the numbered cells read as an unexplained header. */}
           <div
             style={{
               flex: "0 1 auto",
               minWidth: "84px",
               maxWidth: "min(240px, 32vw)",
-              height: "40px",
-              padding: "0 var(--space-3)",
+              height: "42px",
+              padding: "0 var(--space-3) 0 var(--space-4)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
               gap: "1px",
-              background: "var(--bg-canvas)",
-              borderRight: "1px solid var(--border-strong)",
+              borderRight: "1px solid var(--border-subtle)",
               overflow: "hidden",
               whiteSpace: "nowrap",
             }}
@@ -607,19 +543,23 @@ export function RoundsBar({
                 : t("rounds.stripHint")}
             </span>
           </div>
-          {round.intervals.map((interval) => (
-            <RoundSegment
-              key={interval.index}
-              interval={interval}
-              selected={interval.index === selectedRound}
-              liveFillPercent={liveFillPercent}
-              onSelect={() =>
-                setSelectedRound(
-                  interval.index === selectedRound ? null : interval.index,
-                )
-              }
-            />
-          ))}
+          <div
+            className={`seg-row${round.intervals.length > 48 ? " is-dense" : ""}`}
+          >
+            {round.intervals.map((interval) => (
+              <RoundSegment
+                key={interval.index}
+                interval={interval}
+                selected={interval.index === selectedRound}
+                liveFillPercent={liveFillPercent}
+                onSelect={() =>
+                  setSelectedRound(
+                    interval.index === selectedRound ? null : interval.index,
+                  )
+                }
+              />
+            ))}
+          </div>
         </div>
       ) : (
         <div

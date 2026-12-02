@@ -149,7 +149,7 @@ export function WorldTimeline({
             inset: 0,
             width: `${progress}%`,
             background:
-              "color-mix(in oklch, var(--pink-500), transparent 62%)",
+              "color-mix(in oklch, var(--accent), transparent 55%)",
           }}
         />
         {ticks.map((left, i) => (
@@ -213,6 +213,7 @@ export function WorldTimeline({
         <div style={{ display: "flex", gap: "4px" }}>
           <button
             type="button"
+            className="btn"
             style={BUTTON}
             title={t("world.toStart")}
             onClick={() => {
@@ -224,6 +225,7 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
+            className="btn"
             style={BUTTON}
             title={t("world.stepBack")}
             onClick={() => {
@@ -235,18 +237,15 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
+            className="btn-primary"
             onClick={() => onPlaying(!playing)}
-            style={{
-              ...BUTTON,
-              background: playing ? "var(--pink-500)" : "transparent",
-              color: playing ? "var(--gray-950)" : "var(--text-secondary)",
-              minWidth: "84px",
-            }}
+            style={{ minWidth: "84px", justifyContent: "center" }}
           >
             {playing ? t("cursor.pause") : t("cursor.play")}
           </button>
           <button
             type="button"
+            className="btn"
             style={BUTTON}
             title={t("world.stepForward")}
             onClick={() => {
@@ -258,6 +257,7 @@ export function WorldTimeline({
           </button>
           <button
             type="button"
+            className="btn"
             style={BUTTON}
             title={t("world.toEnd")}
             onClick={() => {
@@ -274,16 +274,13 @@ export function WorldTimeline({
             <button
               key={s}
               type="button"
+              className="btn"
+              aria-pressed={s === speed}
               onClick={() => onSpeed(s)}
               style={{
                 ...BUTTON,
-                border: "1px solid var(--border-subtle)",
-                background:
-                  s === speed ? "var(--bg-surface-raised)" : "transparent",
-                color:
-                  s === speed ? "var(--text-primary)" : "var(--text-tertiary)",
                 font: "var(--text-xs) var(--font-mono)",
-                padding: "3px 8px",
+                padding: "0 10px",
               }}
             >
               {s}x
