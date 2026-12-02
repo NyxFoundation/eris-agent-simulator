@@ -33,3 +33,43 @@
    :focus-visible, and it is the one control on that bar people come to the page to use. */
 .world-switch:hover{background:color-mix(in oklch, var(--text-link) 22%, transparent) !important;color:var(--text-link-hover) !important;}
 .world-switch:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+
+/* Buttons. Inline styles cannot carry :hover, :active or :focus-visible, so every control that is a
+   button uses these classes instead of its own border and colours: one look for "this is clickable"
+   across the bar, the transport and the pickers. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 12px;
+  border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--bg-surface-raised);
+  color:var(--text-primary);font:var(--weight-medium) var(--text-sm)/1 var(--font-sans);letter-spacing:normal;
+  text-transform:none;white-space:nowrap;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.05),0 1px 2px rgba(0,0,0,0.35);
+  transition:background var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard);}
+.btn:hover{background:var(--bg-surface-overlay);border-color:var(--border-strong);}
+.btn:active{transform:translateY(1px);box-shadow:none;}
+.btn:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;}
+.btn:disabled{opacity:0.45;cursor:not-allowed;transform:none;}
+.btn-sm{min-height:28px;padding:0 10px;font-size:var(--text-xs);}
+.btn-mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+.btn[aria-pressed="true"]{background:color-mix(in oklch,var(--pink-500) 24%,var(--bg-surface-raised));
+  border-color:var(--pink-500);color:var(--text-primary);}
+/* The one control per bar the page exists for (the epoch switch, play while playing). Dark text on
+   the pink in both themes: white on #DC98CC is under 2:1. */
+.btn-primary{background:var(--pink-500);border-color:var(--pink-500);color:var(--gray-950);font-weight:var(--weight-semibold);}
+.btn-primary:hover{background:var(--pink-300);border-color:var(--pink-300);}
+.btn-primary[aria-pressed="true"]{background:var(--pink-300);border-color:var(--pink-300);color:var(--gray-950);}
+
+/* The interval strip (RoundsBar): a segmented control, one button per interval. */
+.seg-strip{display:flex;align-items:stretch;gap:4px;padding:8px 12px;background:var(--bg-sunken);width:100%;overflow:hidden;}
+.seg-strip.dense{gap:0;}
+.seg{flex:1 1 0;min-width:0;height:34px;position:relative;padding:0;overflow:hidden;cursor:pointer;
+  border:1px solid var(--border-default);border-radius:var(--radius-sm);background:var(--bg-surface-raised);
+  box-shadow:0 1px 2px rgba(0,0,0,0.35);transition:border-color var(--duration-fast) var(--ease-standard),background var(--duration-fast) var(--ease-standard);}
+.seg:hover{border-color:var(--pink-500);background:var(--bg-surface-overlay);}
+.seg:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;z-index:1;}
+.seg[data-status="upcoming"]{background:var(--bg-surface);border-color:var(--border-subtle);box-shadow:none;}
+.seg[aria-pressed="true"]{border-color:var(--pink-300);box-shadow:0 0 0 2px var(--pink-500);z-index:1;}
+.seg-strip.dense .seg{border-radius:0;border-width:0 1px 0 0;border-color:var(--bg-sunken);box-shadow:none;}
+.seg-fill{position:absolute;inset:0 auto 0 0;}
+.seg-num{position:relative;display:flex;align-items:center;justify-content:center;height:100%;
+  font:var(--weight-semibold) var(--text-xs) var(--font-mono);font-variant-numeric:tabular-nums;color:var(--gray-50);}
+.seg[data-status="upcoming"] .seg-num{color:var(--text-tertiary);}
+.seg[data-status="live"] .seg-num span{background:var(--gray-950);color:var(--gray-50);padding:1px 4px;border-radius:3px;}

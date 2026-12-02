@@ -72,11 +72,14 @@ function RoundSegment({
   interval,
   selected,
   liveFillPercent,
+  dense,
   onSelect,
 }: {
   interval: RoundInterval;
   selected: boolean;
   liveFillPercent: number;
+  /** Too many intervals for a gap and a number each (a long live run): a bare progress strip. */
+  dense: boolean;
   onSelect: () => void;
 }) {
   const fillPercent =
@@ -87,44 +90,29 @@ function RoundSegment({
         : 0;
   const fillColor =
     interval.status === "done"
-      ? "var(--purple-600)"
+      ? "var(--purple-500)"
       : interval.status === "live"
         ? "var(--pink-500)"
         : "transparent";
+  const label = t("rounds.segmentTitle", {
+    i: interval.index,
+    from: interval.fromBlock.toLocaleString("en-US"),
+    to: interval.toBlock.toLocaleString("en-US"),
+    tx: formatTxCount(interval),
+  });
   return (
-    <div
+    <button
+      type="button"
+      className="seg"
+      data-status={interval.status}
+      aria-pressed={selected}
+      aria-label={label}
+      title={label}
       onClick={onSelect}
-      title={t("rounds.segmentTitle", {
-        i: interval.index,
-        from: interval.fromBlock.toLocaleString("en-US"),
-        to: interval.toBlock.toLocaleString("en-US"),
-        tx: formatTxCount(interval),
-      })}
-      style={{
-        flex: 1,
-        height: "40px",
-        position: "relative",
-        cursor: "pointer",
-        background:
-          interval.status === "upcoming" ? "var(--gray-900)" : "var(--bg-surface)",
-        boxShadow: selected
-          ? "inset 0 3px 0 var(--pink-300), inset 0 0 0 1px var(--pink-300)"
-          : "inset 2px 0 0 var(--bg-canvas), inset 3px 0 0 var(--border-strong)",
-        overflow: "hidden",
-      }}
     >
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: `${fillPercent}%`,
-          background: fillColor,
-        }}
-      />
+      <span className="seg-fill" style={{ width: `${fillPercent}%`, background: fillColor }} />
       {interval.status === "live" && (
-        <div
+        <span
           style={{
             position: "absolute",
             top: 0,
@@ -137,25 +125,12 @@ function RoundSegment({
           }}
         />
       )}
-      <span
-        style={{
-          position: "absolute",
-          top: "5px",
-          left: "8px",
-          font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-          letterSpacing: "var(--tracking-wide)",
-          color:
-            interval.status === "upcoming"
-              ? "var(--text-tertiary)"
-              : "var(--gray-50)",
-          background:
-            interval.status === "live" ? "var(--gray-950)" : "transparent",
-          padding: "1px 3px",
-        }}
-      >
-        {String(interval.index).padStart(2, "0")}
-      </span>
-    </div>
+      {!dense && (
+        <span className="seg-num">
+          <span>{String(interval.index).padStart(2, "0")}</span>
+        </span>
+      )}
+    </button>
   );
 }
 
@@ -554,6 +529,9 @@ export function RoundsBar({
 
   const selected = round.intervals.find((e) => e.index === selectedRound) ?? null;
   const doneCount = round.intervals.filter((e) => e.status === "done").length;
+  // Past ~48 intervals a cell is narrower than its number and its gap (a 2016-interval live run is
+  // ~0.6px a cell): the strip then drops both and reads as one progress bar.
+  const dense = round.intervals.length > 48;
 
   return (
     <div
@@ -564,24 +542,20 @@ export function RoundsBar({
       }}
     >
       {round.intervals.length > 0 ? (
-        // A 2016-round live run gives each segment ~0.2px, and the round number inside it — an
-        // absolutely positioned 34px label — then reaches past the last segment. The segment
-        // clips it, but the strip has to own the clip too, or those few pixels scroll the page.
-        <div style={{ display: "flex", width: "100%", overflow: "hidden" }}>
+        // The strip clips its cells (.seg-strip overflow: hidden): a 2016-interval run gives each
+        // one well under a pixel, and without the clip those cells would scroll the page sideways.
+        <div className={dense ? "seg-strip dense" : "seg-strip"}>
           {/* What the strip is: without this the numbered cells read as an unexplained header. */}
           <div
             style={{
               flex: "0 1 auto",
               minWidth: "84px",
               maxWidth: "min(240px, 32vw)",
-              height: "40px",
-              padding: "0 var(--space-3)",
+              paddingRight: "var(--space-3)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
-              gap: "1px",
-              background: "var(--bg-canvas)",
-              borderRight: "1px solid var(--border-strong)",
+              gap: "2px",
               overflow: "hidden",
               whiteSpace: "nowrap",
             }}
@@ -613,6 +587,7 @@ export function RoundsBar({
               interval={interval}
               selected={interval.index === selectedRound}
               liveFillPercent={liveFillPercent}
+              dense={dense}
               onSelect={() =>
                 setSelectedRound(
                   interval.index === selectedRound ? null : interval.index,
