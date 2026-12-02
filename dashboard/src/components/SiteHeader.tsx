@@ -103,7 +103,7 @@ function Brand({ wordmark = true }: { wordmark?: boolean }) {
       {wordmark && (
         <span
           style={{
-            font: "var(--weight-bold) var(--text-md) var(--font-sans)",
+            font: "var(--weight-bold) 17px var(--font-sans)",
             letterSpacing: "0.04em",
           }}
         >
@@ -250,6 +250,7 @@ function NavLink({
       href={item.path}
       onClick={inAppClick(item.path, onNavigate)}
       aria-current={active ? "page" : undefined}
+      className="nav-link"
       style={{
         display: "flex",
         alignItems: "center",
@@ -257,10 +258,10 @@ function NavLink({
         height: vertical ? "52px" : "var(--header-h)",
         padding: vertical ? "0 var(--space-4)" : "0 12px",
         boxSizing: "border-box",
-        color: active ? "var(--text-primary)" : "var(--text-tertiary)",
-        font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-        letterSpacing: "var(--tracking-widest)",
-        textTransform: "uppercase",
+        // ascon.dev's nav: Space Grotesk 13.5px medium, dimmed until hovered or current.
+        color: active ? "var(--text-primary)" : "var(--text-secondary)",
+        font: "var(--weight-medium) 13.5px var(--font-sans)",
+        letterSpacing: "0.01em",
         textDecoration: "none",
         whiteSpace: "nowrap",
         ...(vertical
@@ -270,7 +271,9 @@ function NavLink({
               background: active ? "var(--bg-surface-raised)" : "transparent",
             }
           : {
-              boxShadow: active ? "inset 0 -2px 0 var(--pink-500)" : "none",
+              boxShadow: active
+                ? "inset 0 -2px 0 color-mix(in oklch, var(--accent-2) 85%, transparent)"
+                : "none",
             }),
       }}
     >
@@ -291,7 +294,10 @@ const BAR: React.CSSProperties = {
   gap: "12px",
   padding: "0 var(--space-4)",
   borderBottom: "1px solid var(--border-subtle)",
-  background: "var(--bg-sunken)",
+  // ascon.dev's header: the canvas at 78% over a 14px blur.
+  background: "color-mix(in oklch, var(--bg-canvas) 78%, transparent)",
+  backdropFilter: "blur(14px)",
+  WebkitBackdropFilter: "blur(14px)",
   boxSizing: "border-box",
 };
 

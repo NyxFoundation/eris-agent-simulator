@@ -20,7 +20,8 @@ export function AppShell({
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
-        background: "var(--bg-canvas)",
+        // Transparent so the canvas glows on <body> show between the panels (variant D).
+        background: "transparent",
       }}
     >
       <SiteHeader activePage={activePage} />

@@ -34,3 +34,171 @@
    :focus-visible, and it is the one control on that bar people come to the page to use. */
 .world-switch:hover{background:color-mix(in oklch, var(--text-link) 22%, transparent) !important;color:var(--text-link-hover) !important;}
 .world-switch:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+
+/* ---- Variant D: ascon.dev dark patterns ------------------------------------------------- */
+
+/* ascon.dev's hero glows (app.css .hero-glow-a/-b): an accent bloom top right and an accent-2
+   bloom on the left, fixed to the viewport and kept faint, so the canvas has its light without
+   tinting the data. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  top: -12vh;
+  right: -10vw;
+  width: min(52vw, 760px);
+  height: min(52vw, 760px);
+  background: radial-gradient(circle, color-mix(in oklch, var(--accent) 22%, transparent), transparent 66%);
+  filter: blur(30px);
+}
+body::after {
+  top: 38vh;
+  left: -14vw;
+  width: min(42vw, 600px);
+  height: min(42vw, 600px);
+  background: radial-gradient(circle, color-mix(in oklch, var(--accent-2) 14%, transparent), transparent 66%);
+  filter: blur(36px);
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.grad-text {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.nav-link:hover {
+  color: var(--text-primary) !important;
+}
+
+/* Pill buttons (ascon.dev .lang-btn / .icon-btn / .hero-cta-btn). Components still set their
+   size inline; these classes own the shape, the colours and the states. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px !important;
+  border: 1px solid var(--border-default) !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font: var(--weight-medium) var(--text-sm) var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+}
+.btn[aria-pressed="true"],
+.btn.is-on {
+  background: color-mix(in oklch, var(--accent) 22%, transparent) !important;
+  border-color: color-mix(in oklch, var(--accent) 70%, transparent) !important;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 16px;
+  border: none !important;
+  border-radius: 999px !important;
+  background: var(--accent-grad) !important;
+  color: var(--accent-ink) !important;
+  font: var(--weight-bold) var(--text-sm) var(--font-sans) !important;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px color-mix(in oklch, var(--accent-2) 70%, transparent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px -10px color-mix(in oklch, var(--accent-2) 85%, transparent);
+}
+.btn:focus-visible,
+.btn-primary:focus-visible,
+.seg:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The interval strip as a row of pills: outlined and clearly clickable, accent-tinted once
+   scored, the accent gradient when picked. */
+.seg-row {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  width: 100%;
+  min-width: 0;
+}
+.seg {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 30px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: 700 12px/1 var(--font-mono);
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
+}
+.seg:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.seg.is-done {
+  background: color-mix(in oklch, var(--accent) 20%, var(--bg-surface));
+  border-color: color-mix(in oklch, var(--accent) 45%, transparent);
+  color: var(--text-primary);
+}
+.seg.is-upcoming {
+  background: transparent;
+  border-style: dashed;
+  color: var(--text-tertiary);
+}
+.seg.is-selected {
+  background: var(--accent-grad);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+.seg-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in oklch, var(--accent-2) 45%, transparent);
+  pointer-events: none;
+}
+.seg-label {
+  position: relative;
+}
+.seg-row.is-dense {
+  gap: 0;
+  padding: 6px 8px;
+}
+.seg-row.is-dense .seg {
+  border-radius: 0;
+  border-width: 0 1px 0 0;
+}
+.seg-row.is-dense .seg-label {
+  display: none;
+}
