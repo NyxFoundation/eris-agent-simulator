@@ -50,3 +50,11 @@
 .header-btn:focus-visible{outline:2px solid var(--pink-300);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.nav-link,.header-btn{transition:none;}}
 
+/* Selects (design-system/Select): they sat on the sunken colour with a faint border and read as
+   static text (operator, 12/2, on the explorer's scope picker). Raised surface, a link-tinted
+   border, and a pointer state. */
+.ui-select{cursor:pointer;transition:border-color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard);}
+.ui-select:hover:not(:disabled){border-color:var(--text-link) !important;background:color-mix(in oklch,var(--text-link) 8%,var(--bg-surface-raised)) !important;}
+.ui-select:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.ui-select{transition:none;}}
+

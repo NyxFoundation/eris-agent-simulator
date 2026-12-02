@@ -49,6 +49,7 @@ export function Select({
         </span>
       )}
       <select
+        className="ui-select"
         value={value}
         onChange={onChange}
         disabled={disabled}
@@ -56,8 +57,8 @@ export function Select({
         style={{
           height: compact ? "30px" : "38px",
           borderRadius: "var(--radius-md)",
-          border: "1px solid var(--border-default)",
-          background: "var(--bg-sunken)",
+          border: "1px solid color-mix(in oklch, var(--text-link) 55%, var(--border-default))",
+          background: "var(--bg-surface-raised)",
           color: "var(--text-primary)",
           padding: "0 10px",
           fontSize: compact ? "var(--text-sm)" : "var(--text-base)",
