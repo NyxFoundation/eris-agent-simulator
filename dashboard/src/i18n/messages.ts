@@ -1214,7 +1214,7 @@ export type MessageKey = keyof typeof en;
 
 const ja: Record<MessageKey, string> = {
   "common.loading": "読み込み中…",
-  "common.loadFailed": "run データを読み込めませんでした{detail}",
+  "common.loadFailed": "エポックのデータを読み込めませんでした{detail}",
   "common.finished": "終了",
   "common.live": "ライブ",
   "common.seeAll": "すべて見る →",
@@ -1226,7 +1226,7 @@ const ja: Record<MessageKey, string> = {
   "nav.menu": "メニュー",
   "picker.competition": "競技",
   "picker.scenario": "シナリオ",
-  "picker.singleRun": "— 単発 run —",
+  "picker.singleRun": "— 単発の実行 —",
   "picker.world": "見ている世界",
   "picker.worldOf": "{n} 世界中 {i} 番目",
   "picker.worldRounds": "{n} 評価区間",
@@ -1259,7 +1259,7 @@ const ja: Record<MessageKey, string> = {
   "home.roundsFinal": "{n} · 最終",
   "home.roundsAt": "{at} / {n}",
   "home.missingRounds":
-    "{total} 本中 {missing} 本のシナリオ run が未回収です。順位には含まれますが、評価区間の詳細は表示できません。",
+    "{total} 本中 {missing} 本のエポックが未回収です。順位には含まれますが、評価区間の詳細は表示できません。",
   "home.practiceBadge": "練習",
   "home.practiceNote":
     "これは練習順位で、公式採点ではありません。公式競技は提出されたエージェントを非公開のシナリオで実行して別途採点され、ここの結果は一切反映されません。",
@@ -1269,7 +1269,7 @@ const ja: Record<MessageKey, string> = {
   "home.subtitlePractice":
     "平均得点: 期間の 1 日を 1 エポックとします。P はその日の USDC 損益ではなくリターン（終了時の資産価値 ÷ 開始時の資産価値 − 1）です。試行環境はリセットされないので初期資本がエージェントごとにずれていき、リターンにすることで「手持ちで何をしたか」を比べます。その日の得点は偏差値 T = 50 + 10 × (P − μ) / σ（μ・σ は全エージェントの P の平均と標準偏差）で、平均得点は得点の日ごとの単純平均です。その日の開始時の資産価値が全エージェントの中央値の 1/10 未満のエージェントは、その日は採点しません。全員の初期資本が同じなら、本番の順位と完全に一致します。",
   "home.subtitle":
-    "平均得点: 各エポック（1 シナリオの run）で、エポック中の USDC 損益 P から得点（偏差値）T = 50 + 10 × (P − μ) / σ を出し（μ・σ は全エージェントの P の平均と標準偏差）、得点をエポック通しで平均した値です（後のエポックほど重みが大きく、最大 1.5 倍）。レジーム列はそのレジームでの得点の平均。行をクリックするとエポックごとの内訳が見られます。",
+    "平均得点: 各エポック（1 シナリオ）で、エポック中の USDC 損益 P から得点（偏差値）T = 50 + 10 × (P − μ) / σ を出し（μ・σ は全エージェントの P の平均と標準偏差）、得点をエポック通しで平均した値です（後のエポックほど重みが大きく、最大 1.5 倍）。レジーム列はそのレジームでの得点の平均。行をクリックするとエポックごとの内訳が見られます。",
   "home.col.move": "変動",
   "home.col.agent": "エージェント",
   "home.col.score":
@@ -1293,7 +1293,7 @@ const ja: Record<MessageKey, string> = {
   "home.scenarios.col.leader": "首位",
   "home.scenarios.col.events": "環境イベント",
   "home.scenarios.eventsTitle":
-    "シードから引かれた時限イベントです。「予定なし」は世界が静かだったという意味ではありません。cex-drift のように、期間を区切らず run 全体の値動きを変えるレジームもあります。",
+    "シードから引かれた時限イベントです。「予定なし」は世界が静かだったという意味ではありません。cex-drift のように、期間を区切らずエポック全体の値動きを変えるレジームもあります。",
   "home.scenarios.roundsAt": "{at} / {n}",
   "home.scenarios.ended": "終了",
   "home.scenarios.endedTitle":
@@ -1328,11 +1328,11 @@ const ja: Record<MessageKey, string> = {
   "home.scenarios.aboutEpisodes":
     "ストレスイベントには、参照価格に一時的な値動き（立ち上がり・維持・減衰の 3 段）を重ねるもの、全 AMM プールを同時に薄くする流動性の引き抜き、環境がイベントの期間だけステーブルコインをプールへ売り続けるデペッグがあります。値動きの大きさと時期はシードから決まり、同じシードなら同じになります。シードから作られた清算されうる建玉があるので、ヘルスファクターを見ているエージェントには清算の機会があります。",
   "explorer.about.p1":
-    "このダッシュボードの表示はすべて run 自身の記録ファイルから作られています。対象は順位と評価区間ごとの結果、再構成された観測とイベント列、全トランザクション、各エージェント自身の判断ログ、そして venue 別の市場系列です。",
+    "このダッシュボードの表示はすべて各エポックの記録ファイルから作られています。対象は順位と評価区間ごとの結果、再構成された観測とイベント列、全トランザクション、各エージェント自身の判断ログ、そしてプロトコル別の市場系列です。",
   "explorer.about.p2":
-    "数値の根拠はチェーンです。数値の系列はすべて run 終了後にオンチェーン読み取りから再構成されます。ログが与えるのは理由・意図・帰属だけです。",
+    "数値の根拠はチェーンです。数値の系列はすべてエポック終了後にオンチェーン読み取りから再構成されます。ログが与えるのは理由・意図・帰属だけです。",
   "explorer.about.p3":
-    "run の進行中はログファイルを tail し、チェーンを RPC で読みます。価格・ブロック・イベントテープ・判断ログはその場で更新されます。得点と venue 別系列は run 終了と同時に現れます。",
+    "エポックの進行中はログファイルを tail し、チェーンを RPC で読みます。価格・ブロック・イベントテープ・判断ログはその場で更新されます。得点とプロトコル別系列はエポック終了と同時に現れます。",
   "explorer.about.p4":
     "ローカルの Blockscout エクスプローラ（npm run explorer）が深掘り用ツールです。起動していれば、ページ上の全トランザクション・アドレス・ブロックがリンクになります。",
 
@@ -1345,9 +1345,9 @@ const ja: Record<MessageKey, string> = {
   "rounds.openExplorer": "エクスプローラで開く →",
   "rounds.close": "閉じる ✕",
   "rounds.notScored":
-    "この評価区間の結果はありません。この run は評価区間の系列を記録していません",
+    "この評価区間の結果はありません。このエポックは評価区間の系列を記録していません",
   "rounds.scoredLater":
-    "採点は run 終了後です。結果はチェーン履歴から再構成されます",
+    "採点はエポック終了後です。結果はチェーン履歴から再構成されます",
   "rounds.col.agent": "エージェント",
   "rounds.col.delta": "Δ資産",
   "rounds.col.logReturn": "対数リターン",
@@ -1358,7 +1358,7 @@ const ja: Record<MessageKey, string> = {
     "Δ資産は市場エクスポージャー込みの生の資産変化で、何もしないエージェントでも価格と一緒に動きます。対数リターンは同じ変化を対数成長率で表したものです。どちらも得点ではありません（得点はエポック全体で 1 つの数字です）。順位は最初の評価区間からの累積、矢印はこの評価区間での変動です。",
   "rounds.envDid": "環境が行ったこと",
   "rounds.replayStart": "▶ リプレイ",
-  "rounds.replayStartTitle": "最初のブロックからこの run を再生する",
+  "rounds.replayStartTitle": "最初のブロックからこのエポックを再生する",
   "rounds.replayExit": "終了",
   "rounds.blk": "blk {b} / {to}",
   "rounds.play": "再生",
@@ -1368,7 +1368,7 @@ const ja: Record<MessageKey, string> = {
   "rounds.progress": "{done}/{total} 評価区間",
   "rounds.progressBlocks": "{done}/{total} 評価区間 × {blocks} ブロック",
   "rounds.noRounds":
-    "この run には評価区間がありません。評価区間 1 つ分に満たない長さです",
+    "このエポックには評価区間がありません。評価区間 1 つ分に満たない長さです",
   "rounds.left": "残り {t}",
   "rounds.replayPct": "リプレイ {pct}%",
 
@@ -1399,7 +1399,7 @@ const ja: Record<MessageKey, string> = {
   "agent.standing.belowFloor":
     "{n} 日は採点していません: その日の開始時の資産価値が全エージェントの中央値の 1/10 未満でした。その程度の資産ではリターンが手数料と端数で決まるので、採点せずに外しています。",
   "agent.standing.noSeries":
-    "このエージェントの評価区間の詳細がありません。競技のシナリオ run が未回収のため、順位は示せても説明はできません。",
+    "このエージェントの評価区間の詳細がありません。競技のエポックが未回収のため、順位は示せても説明はできません。",
   "agent.standing.mean":
     "得点の平均",
   "agent.standing.std":
@@ -1430,20 +1430,20 @@ const ja: Record<MessageKey, string> = {
     "0 · 1 エポックが表示範囲外（端のビンに積算）",
   "agent.openPositions": "ポジション",
   "agent.positions.empty":
-    "最終ブロック時点でポジションなし。すべて閉じて終えたか、venue 別の記録が始まる前の run です",
-  "agent.positions.col.venue": "Venue",
+    "最終ブロック時点でポジションなし。すべて閉じて終えたか、プロトコル別の記録が始まる前のエポックです",
+  "agent.positions.col.venue": "プロトコル",
   "agent.positions.col.kind": "種別",
   "agent.positions.col.size": "サイズ",
   "agent.positions.col.mark": "マーク",
   "agent.positions.col.detail": "詳細",
   "agent.noValueSeries":
-    "資産系列はまだありません。曲線は採点スナップショットから作られ、run 終了時に届きます",
+    "資産系列はまだありません。曲線は採点スナップショットから作られ、エポック終了時に届きます",
   "agent.decisionLive": "判断ログ · ライブ ↓",
   "agent.selfHosted": "自己ホスト参加者",
   "agent.selfHostedLog":
     "この参加者はエージェントを自分のマシンで動かしているため、判断ログはそちらにあり、ここには届きません。このページに出ているのはすべてチェーン由来です（取引・ポジション・得点）。",
   "agent.noRounds":
-    "評価区間の結果はまだありません。評価区間の系列は run 終了時に作られます",
+    "評価区間の結果はまだありません。評価区間の系列はエポック終了時に作られます",
   "agent.roundsNote":
     "評価区間は規約の評価区間（§0.1）で、エポック内でのリーダーボードの途中経過です。対数リターンはその評価区間でのこのエージェントの資産価値の変化そのものです。得点はエポック全体で 1 つの数字（P = V_K − V_0 を全エージェントの中で標準化）で、評価区間の関数ではありません。",
   "agent.portfolio": "資産推移",
@@ -1460,28 +1460,28 @@ const ja: Record<MessageKey, string> = {
   "agent.openAddress": "Blockscout でアドレスを開く",
 
   "market.fair": "参照価格 · 環境が配信する基準価格",
-  "market.venuesInRun": "この run の venue",
+  "market.venuesInRun": "このエポックのプロトコル",
   "market.notRecorded": "記録なし",
   "market.scope": "範囲",
-  "market.wholeRun": "run 全体 · ブロック {from}–{to}",
+  "market.wholeRun": "エポック全体 · ブロック {from}–{to}",
   "market.runWideNote":
-    "このタブは評価区間で絞り込まれません。表が run の最終ブロック時点の 1 断面だからです。",
+    "このタブは評価区間で絞り込まれません。表がエポックの最終ブロック時点の 1 断面だからです。",
   "market.roundScope": "評価区間 {i} · ブロック {from}–{to}",
   "market.scopeHint":
     "上の帯で評価区間を選ぶと、下のパネルがすべてその評価区間のブロックに絞られます。",
-  "market.backToRun": "run 全体に戻す →",
-  "market.view.arb": "venue 間裁定",
+  "market.backToRun": "エポック全体に戻す →",
+  "market.view.arb": "プロトコル間裁定",
   "market.view.price": "参照価格",
   "market.arbLegend":
-    "▲ は買い、▼ は売りで、色は venue を表します。破線は参照価格です。下段は venue 間の最大価格差を往復コスト {n}bps と並べたもので、この線より上にある間は裁定の余地があったということです。",
+    "▲ は買い、▼ は売りで、色はプロトコルを表します。破線は参照価格です。下段はプロトコル間の最大価格差を往復コスト {n}bps と並べたもので、この線より上にある間は裁定の余地があったということです。",
   "market.noVenue":
-    "この run には、このページにパネルを持つ venue が 1 つも有効になっていません。表示漏れではなく、そもそも使われていないということです。",
+    "このエポックには、このページにパネルを持つプロトコルが 1 つも有効になっていません。表示漏れではなく、そもそも使われていないということです。",
   "market.standings": "順位",
   "market.submissions": "エージェントの送信 tx ↓",
   "market.submissionsSelfHosted":
     "自己ホストのエージェント {count} 体はこの一覧に出ません。一覧は各エージェントの自己申告から作っており、自己ホストのエージェントの申告はそれぞれのマシンにあります。ブロックに入った tx は explorer で見られます。",
   "market.noSubmissions":
-    "この run でトランザクションを送ったエージェントはいません",
+    "このエポックでトランザクションを送ったエージェントはいません",
   "market.sell": "売",
   "market.buy": "買",
 
@@ -1495,7 +1495,7 @@ const ja: Record<MessageKey, string> = {
     "ブロックエクスプローラへのリンクはありません。以下は、ブロックに入った取引のすべてを、この回の実行記録から表示したものです。",
   "explorer.probing": "ローカルエクスプローラを確認中…",
   "explorer.notIndexed":
-    "この run のトランザクションが索引されていません。エクスプローラが別のチェーンを保持しています。`npm run explorer:reset` を実行してください",
+    "このエポックのトランザクションが索引されていません。エクスプローラが別のチェーンを保持しています。`npm run explorer:reset` を実行してください",
   "explorer.behind": "チェーンより {n} ブロック遅れ",
   "explorer.search": "tx ハッシュ / ブロック / エージェント / アドレスを検索…",
   "explorer.hint.tx": "トランザクションハッシュ",
@@ -1505,14 +1505,14 @@ const ja: Record<MessageKey, string> = {
   "explorer.hint.unknown": "完全一致なし · 下の一覧を絞り込み中",
   "explorer.open": "Blockscout で開く ↗ (Enter)",
   "explorer.localOnly": "エクスプローラ停止中 · ローカル一致のみ表示",
-  "explorer.wholeRun": "run 全体（{n} 評価区間）",
+  "explorer.wholeRun": "エポック全体（{n} 評価区間）",
   "explorer.roundOption": "評価区間 {i} · blk {from}–{to}",
   "explorer.scopeBlocks": "ブロック {from}–{to}",
   "explorer.scopeRound": "評価区間 {i} · ブロック {from}–{to}",
   "explorer.stat.scenario": "シナリオ",
   "explorer.stat.latest": "最新ブロック",
   "explorer.stat.indexed": "索引済みブロック",
-  "explorer.stat.txRun": "この run の tx",
+  "explorer.stat.txRun": "このエポックの tx",
   "explorer.stat.txRound": "この評価区間の tx",
   "explorer.stat.agents": "稼働エージェント",
   "explorer.stat.blockTime": "平均ブロック時間",
@@ -1525,7 +1525,7 @@ const ja: Record<MessageKey, string> = {
   "explorer.startToOpen": "`npm run explorer` を起動するとブロックを開けます",
   "explorer.blockNoLink": "ブロックエクスプローラは利用できません",
 
-  "tape.kind.run": "RUN",
+  "tape.kind.run": "エポック",
   "tape.kind.scenario": "シナリオ",
   "tape.kind.victimHf": "ヘルスファクター",
   "tape.kind.liquidation": "清算",
@@ -1535,7 +1535,7 @@ const ja: Record<MessageKey, string> = {
   "tape.kind.trove": "トローブ",
   "tape.kind.redemption": "償還",
   "tape.kind.arbWindow": "裁定機会",
-  "tape.runStarted": "run 開始 · {protocols}",
+  "tape.runStarted": "エポック開始 · {protocols}",
   "tape.blocksN": "{n} ブロック",
   "tape.schedule": "ストレス予定: {types}",
   "tape.eventsN": "{n} 件",
@@ -1550,29 +1550,29 @@ const ja: Record<MessageKey, string> = {
   "tape.redemption": "eUSD を ETH に償還 (blk {block})",
   "tape.arbWindow": "{base} {buy}→{sell} に差が発生",
   "tape.runCompleted":
-    "run 終了 · 資産価値の系列を再構成済み",
+    "エポック終了 · 資産価値の系列を再構成済み",
 
   "vp.amm.label": "AMM",
   "vp.amm.caption":
-    "同じペアを 3 つの AMM が別々に値付けするので、1 つの資産に同時に 3 つの価格が付きます。読むところは 2 つです。深度はプールの厚みで、流動性引き抜きが減らします。薄いほど、同じ取引で価格が大きく動きます。venue 間の価格差は裁定の機会ですが、2 回のスワップの往復コストを超えて初めて利益になります。",
-  "vp.amm.widestGap": "最大 venue 間価格差",
+    "同じペアを 3 つの AMM が別々に値付けするので、1 つの資産に同時に 3 つの価格が付きます。読むところは 2 つです。深度はプールの厚みで、流動性引き抜きが減らします。薄いほど、同じ取引で価格が大きく動きます。プロトコル間の価格差は裁定の機会ですが、2 回のスワップの往復コストを超えて初めて利益になります。",
+  "vp.amm.widestGap": "最大プロトコル間価格差",
   "vp.amm.threshold": "しきい値 {n}bps（往復コスト）",
   "vp.amm.aboveThreshold": "しきい値超えブロック数",
-  "vp.amm.poolDepth": "プール深度（全 venue）",
+  "vp.amm.poolDepth": "プール深度（全プロトコル）",
   "vp.amm.start": "開始時 {v}",
   "vp.amm.swapVolume": "スワップ出来高 · {base}",
   "vp.amm.swapsN": "{n} スワップ",
   "vp.amm.depthChart": "プール深度 · {base}",
   "vp.amm.quotesTitle": "最終ブロックで約定できる価格 · {base}",
-  "vp.col.venue": "Venue",
+  "vp.col.venue": "プロトコル",
   "vp.col.mid": "中値",
   "vp.col.sell": "売り",
   "vp.col.buy": "買い",
   "vp.col.depth": "深度",
-  "vp.amm.quotesEmpty": "この run に venue 別の約定価格の記録がありません",
-  "vp.amm.note": "venue 別の深度は run 終了後に表示されます",
+  "vp.amm.quotesEmpty": "このエポックにプロトコル別の約定価格の記録がありません",
+  "vp.amm.note": "プロトコル別の深度はエポック終了後に表示されます",
   "vp.amm.sampledNote":
-    "venue の系列は run 中に評価区間の境界ごとに記録したサンプルです（{n} 点、{every} ブロックごと）。tx 単位の出来高と取引マーカーは run 終了後の再構成が要るため、終了した日には表示されません。",
+    "プロトコルの系列はエポック中に評価区間の境界ごとに記録したサンプルです（{n} 点、{every} ブロックごと）。tx 単位の出来高と取引マーカーはエポック終了後の再構成が要るため、終了した日には表示されません。",
   "vp.amm.swapsTitle": "エージェントのスワップ · {base}",
   "vp.col.block": "ブロック",
   "vp.col.agent": "エージェント",
@@ -1580,13 +1580,13 @@ const ja: Record<MessageKey, string> = {
   "vp.col.size": "サイズ",
   "vp.col.price": "価格",
   "vp.amm.swapsEmpty":
-    "この資産のスワップは検出されませんでした。誰も取引しなかったか、venue 別の記録が始まる前の run です",
+    "この資産のスワップは検出されませんでした。誰も取引しなかったか、プロトコル別の記録が始まる前のエポックです",
   "vp.side.buy": "買い",
   "vp.side.sell": "売り",
 
   "vp.perp.label": "Perp",
   "vp.perp.caption":
-    "GMX v2。建玉は注文として出され、環境のキーパーが次のブロックで執行します。つまり perp の取引は、必ず判断の 1 ブロック後に成立します。ファンディングは建玉が偏っている側から反対側へ支払われます。レートは上の OI の偏りに追随しますが、数百ブロックの run で実際に動く金額は小さい値です。",
+    "GMX v2。建玉は注文として出され、環境のキーパーが次のブロックで執行します。つまり perp の取引は、必ず判断の 1 ブロック後に成立します。ファンディングは建玉が偏っている側から反対側へ支払われます。レートは上の OI の偏りに追随しますが、数百ブロックのエポックで実際に動く金額は小さい値です。",
   "vp.perp.oi": "建玉総額 (OI)",
   "vp.perp.oiSplit": "ロング {long}% / ショート {short}%",
   "vp.perp.noOi": "建玉なし",
@@ -1599,15 +1599,15 @@ const ja: Record<MessageKey, string> = {
   "vp.perp.short": "ショート",
   "vp.perp.fundingChart": "ファンディングレート（毎時）",
   "vp.perp.balanced": "均衡",
-  "vp.perp.positionsTitle": "run 最終ブロック時点の建玉",
+  "vp.perp.positionsTitle": "エポックの最終ブロック時点の建玉",
   "vp.col.collateral": "証拠金",
   "vp.col.entry": "建値",
   "vp.col.pnl": "損益",
-  "vp.perp.positionsEmpty": "run 終了時に開いていた perp 建玉はありません",
+  "vp.perp.positionsEmpty": "エポック終了時に開いていた perp 建玉はありません",
   "vp.perp.keeperFailures": "キーパー失敗",
   "vp.perp.keeperSub": "環境のキーパーが執行できなかった注文",
-  "vp.perp.noState": "この run に {base} の GMX 記録はありません",
-  "vp.perp.note": "GMX の状態は run 終了後に表示されます",
+  "vp.perp.noState": "このエポックに {base} の GMX 記録はありません",
+  "vp.perp.note": "GMX の状態はエポック終了後に表示されます",
   "vp.side.long": "ロング",
   "vp.side.short": "ショート",
 
@@ -1619,12 +1619,12 @@ const ja: Record<MessageKey, string> = {
   "vp.lending.utilization": "利用率 {v}",
   "vp.lending.borrowedChart": "リザーブ別借入",
   "vp.lending.utilizationChart": "リザーブ別利用率",
-  "vp.lending.reservesTitle": "run 最終ブロック時点のリザーブ",
+  "vp.lending.reservesTitle": "エポックの最終ブロック時点のリザーブ",
   "vp.col.asset": "資産",
   "vp.col.suppliedCol": "供給",
   "vp.col.borrowedCol": "借入",
   "vp.col.utilizationCol": "利用率",
-  "vp.lending.reservesEmpty": "この run にリザーブ残高の記録がありません",
+  "vp.lending.reservesEmpty": "このエポックにリザーブ残高の記録がありません",
   "vp.lending.worstHf": "清算されうる建玉の最低ヘルスファクター",
   "vp.lending.liquidatable": "清算可能",
   "vp.lending.aboveLine": "清算ラインより上",
@@ -1635,13 +1635,13 @@ const ja: Record<MessageKey, string> = {
   "vp.col.victim": "建玉",
   "vp.col.healthFactor": "ヘルスファクター",
   "vp.col.remainingDebt": "残債",
-  "vp.lending.liquidationsEmpty": "この run で清算された建玉はありません",
-  "vp.lending.accountsTitle": "run 最終ブロック時点のエージェント口座",
+  "vp.lending.liquidationsEmpty": "このエポックで清算された建玉はありません",
+  "vp.lending.accountsTitle": "エポックの最終ブロック時点のエージェント口座",
   "vp.col.debt": "負債",
   "vp.lending.accountsEmpty":
-    "run 終了時に Aave ポジションを持つエージェントはいません",
-  "vp.lending.noState": "この run に Aave リザーブの記録がありません",
-  "vp.lending.note": "Aave の状態は run 終了後に表示されます",
+    "エポック終了時に Aave ポジションを持つエージェントはいません",
+  "vp.lending.noState": "このエポックに Aave リザーブの記録がありません",
+  "vp.lending.note": "Aave の状態はエポック終了後に表示されます",
 
   "vp.stable.label": "ステーブルコイン",
   "vp.stable.caption":
@@ -1659,7 +1659,7 @@ const ja: Record<MessageKey, string> = {
   "vp.stable.redemptionFee": "償還手数料",
   "vp.stable.borrowingSub": "借入 {v}bps",
   "vp.stable.eusdPrice": "eUSD 価格",
-  "vp.stable.eusdVenueRead": "eUSD（venue 読み取り）",
+  "vp.stable.eusdVenueRead": "eUSD（プロトコル読み取り）",
   "vp.stable.tcrChart": "システム担保率",
   "vp.stable.ccrLine": "CCR（リカバリーモード）",
   "vp.stable.feesChart": "償還 / 借入手数料",
@@ -1670,7 +1670,7 @@ const ja: Record<MessageKey, string> = {
   "vp.col.ethOut": "ETH 受取",
   "vp.col.ethFee": "ETH 手数料",
   "vp.stable.redemptionsEmpty":
-    "この run で eUSD を償還したエージェントはいません。ディスカウントが償還手数料を超えなかったか、誰も試みませんでした",
+    "このエポックで eUSD を償還したエージェントはいません。ディスカウントが償還手数料を超えなかったか、誰も試みませんでした",
   "vp.stable.troveLiqTitle": "トローブ清算",
   "vp.col.borrower": "借り手",
   "vp.col.mode": "モード",
@@ -1686,8 +1686,8 @@ const ja: Record<MessageKey, string> = {
   "vp.col.targetShare": "深度に対する目標比率",
   "vp.col.sold": "売却量",
   "vp.stable.depegEmpty":
-    "この run で環境によるデペッグはありませんでした",
-  "vp.stable.note": "この run にステーブルコイン市場はありません",
+    "このエポックで環境によるデペッグはありませんでした",
+  "vp.stable.note": "このエポックにステーブルコイン市場はありません",
 
   "vp.lst.label": "LST",
   "vp.lst.caption":
@@ -1717,29 +1717,29 @@ const ja: Record<MessageKey, string> = {
   "vp.col.rateAfter": "レート（後）",
   "vp.col.cut": "切下げ幅",
   "vp.col.discountAfter": "直後のディスカウント",
-  "vp.lst.slashEmpty": "この run で vault はスラッシュされませんでした",
+  "vp.lst.slashEmpty": "このエポックで vault はスラッシュされませんでした",
   "vp.lst.apyTitle": "利回り変更",
   "vp.col.apy": "APY",
-  "vp.lst.apyEmpty": "利回りは run 全体で固定でした",
-  "vp.lst.note": "この run に LST の記録はありません",
+  "vp.lst.apyEmpty": "利回りはエポック全体で固定でした",
+  "vp.lst.note": "このエポックに LST の記録はありません",
 
   "vp.scenario.label": "シナリオ",
   "vp.scenario.caption":
-    "環境がこの run に対して行ったことです。予定は最初のブロックより前にシードから引かれます。各イベントは台形で、立ち上がり（ramp）・維持（hold）・減衰（decay）の順に参照価格の上へ重なります。引き方はランダムですが再現可能なので、同じシードなら必ず同じ期間に同じイベントが起きます。このタブは選んだ評価区間ではなく run 全体を表示します。シナリオは run の属性だからです。",
+    "環境がこのエポックに対して行ったことです。予定は最初のブロックより前にシードから引かれます。各イベントは台形で、立ち上がり（ramp）・維持（hold）・減衰（decay）の順に参照価格の上へ重なります。引き方はランダムですが再現可能なので、同じシードなら必ず同じ期間に同じイベントが起きます。このタブは選んだ評価区間ではなくエポック全体を表示します。シナリオはエポックの属性だからです。",
   "vp.scenario.seed": "シード",
-  "vp.scenario.seedSub": "フローシード {flow} · この run の市場条件のラベル",
+  "vp.scenario.seedSub": "フローシード {flow} · このエポックの市場条件のラベル",
   "vp.scenario.scheduled": "予定イベント",
   "vp.scenario.scheduledNone": "なし。動いていたのは参照価格のランダムウォークだけです",
-  "vp.scenario.window": "run の範囲",
+  "vp.scenario.window": "エポックの範囲",
   "vp.scenario.windowSub": "{blocks} ブロック · {rounds} 評価区間",
-  "vp.scenario.scheduleTitle": "ストレス予定（run 開始時にシードから決定）",
+  "vp.scenario.scheduleTitle": "ストレス予定（エポック開始時にシードから決定）",
   "vp.col.event": "イベント",
   "vp.col.windowShape": "期間 · ramp/hold/decay",
   "vp.col.rounds": "評価区間",
   "vp.col.mag": "強度",
   "vp.col.outcome": "結果",
   "vp.scenario.scheduleEmpty":
-    "ストレスイベントの予定なし。この run で動いていたのは参照価格のランダムウォークと注文フローだけです",
+    "ストレスイベントの予定なし。このエポックで動いていたのは参照価格のランダムウォークと注文フローだけです",
   "vp.scenario.neverFired": "発生せず",
   "vp.scenario.failed": "失敗",
   "vp.scenario.restored": "復元済み",
@@ -1751,9 +1751,9 @@ const ja: Record<MessageKey, string> = {
   "vp.scenario.cexDrift": "ランダムウォーク自体を変更（価格チャート参照）",
   "vp.scenario.volBurst": "ランダムウォークの揺れを大きくする・向きは無い（価格チャート参照）",
   "vp.scenario.flowTrend": "注文フローを一方向に偏らせる（スワップ出来高参照）",
-  "vp.scenario.venueEvents": "venue イベント",
+  "vp.scenario.venueEvents": "プロトコルイベント",
   "vp.scenario.venueEventsSub": "清算・償還・スラッシュ・裁定機会",
-  "vp.scenario.notableTitle": "venue で起きたこと（ブロック順）",
+  "vp.scenario.notableTitle": "プロトコルで起きたこと（ブロック順）",
   "vp.col.round": "評価区間",
   "vp.col.detail": "詳細",
   "vp.scenario.notableEmpty":
@@ -1797,7 +1797,7 @@ const ja: Record<MessageKey, string> = {
   "pos.noDebt": "借入なし",
 
   "err.noRuns":
-    "runs/ に run が見つかりません。まず `npm run sim:realtime` を 1 回完走させてください",
+    "runs/ にエポックが見つかりません。まず `npm run sim:realtime` を 1 回完走させてください",
 
   // ---- 公開ビュー（server/runsApi.ts の audience モード）と試行環境 ----
   "mode.audienceBadge": "公開ビュー",
@@ -1899,7 +1899,7 @@ const ja: Record<MessageKey, string> = {
     "{id} は所有者のマシンで動いているため、推論はそちらに書かれ、このダッシュボードには届きません。",
   "world.logNotYet": "{id} はこのブロックまでに何も書いていません。",
   "world.logSilent": "{id} はこの区間で判断を記録していません。",
-  "world.chart.price": "各 venue の価格と参照価格",
+  "world.chart.price": "各プロトコルの価格と参照価格",
   "world.chart.fairLegend": "参照価格",
   "world.chart.balance": "評価区間の境界ごとの資産価値",
   "world.chart.selectedLegend": "選択中",
@@ -1917,7 +1917,7 @@ const ja: Record<MessageKey, string> = {
   "world.meta.round": "評価区間 {n}",
   "world.meta.grouped": "1 ステップ {n} ブロック",
   "world.empty":
-    "この run にはたどれるブロックがありません。別のマシンで進行中の run はファイル越しに読むので、ブロックログは書かれた分だけ届きます。ブロックが届けば盤面も埋まります。",
+    "このエポックにはたどれるブロックがありません。別のマシンで進行中のエポックはファイル越しに読むので、ブロックログは書かれた分だけ届きます。ブロックが届けば盤面も埋まります。",
 
   // ---- 参加者ウォークスルーで見つかった点（issue #84 A/C/D/F/G/L/P/R/T/X2）----
   "home.status.liveRound": "ライブ · {label} · 評価区間 {round} / {rounds}",
@@ -1968,7 +1968,7 @@ const ja: Record<MessageKey, string> = {
   "agent.standing.unscored":
     "この競技の {n} 個のエポックでは採点されていません。そこでは開始時点の資産価値が無いためで、途中から登録するとこうなります。該当エポックは 0 として数えるのではなく平均得点から外します（規約 §4.4.2）。",
   "agent.unscoredHere":
-    "この run はこのエージェントを採点していません。run の最初の境界時点の資産価値が無く、その区間の損益を計算できないためです。取引とポジションは下に出ています。",
+    "このエポックはこのエージェントを採点していません。エポックの最初の境界時点の資産価値が無く、その区間の損益を計算できないためです。取引とポジションは下に出ています。",
 
   "explorer.showMore": "さらに {n} 件表示",
   "explorer.searchAll": "範囲内の全 {n} 件から検索しています",
@@ -2221,7 +2221,7 @@ const ja: Record<MessageKey, string> = {
   "home.info.notes":
     "注記は記録された事実（プロセスの停止など）で、減点ではありません（規約 §4.4.2）。一覧はホバーするか、エージェントのページで見られます。",
   "home.info.netPnl":
-    "純損益（USDC）は両端を run 最終時点の価格で評価するため、run の終わりにしか存在しません。評価区間バーを動かしている間は完走時の値を灰色で表示します。参考値であって得点ではありません。",
+    "純損益（USDC）は両端をエポック最終時点の価格で評価するため、エポックの終わりにしか存在しません。評価区間バーを動かしている間は完走時の値を灰色で表示します。参考値であって得点ではありません。",
   "home.info.details":
     "「詳細」で 2 列を足します。採点されたシナリオ全体で取り込まれたトランザクション数と、そのうち revert した数です。",
   "home.info.pin":
@@ -2231,7 +2231,7 @@ const ja: Record<MessageKey, string> = {
   "market.arbLegendLabel":
     "読み方",
   "market.standingsAbout":
-    "この run での各エージェントの純損益（USDC）で、両端を run 最終時点の価格で評価しています。「—」はこの run で採点対象外だったことを表します（最初の境界で資産価値がなく、損益を計算できません）。",
+    "このエポックでの各エージェントの純損益（USDC）で、両端をエポック最終時点の価格で評価しています。「—」はこのエポックで採点対象外だったことを表します（最初の境界で資産価値がなく、損益を計算できません）。",
   "market.submissionsAbout":
     "エージェントが送信したと自己申告し、まだブロックに入っていないトランザクションと、それぞれの優先手数料の入札額です。ブロックに入ったものはエクスプローラで見られます。",
   "market.submissionsHidden":
@@ -2241,7 +2241,7 @@ const ja: Record<MessageKey, string> = {
   "scenario.standingsAbout":
     "この世界での P = V_k − V_0（USDC）の順で、閉じた最後の評価区間までの値です。1 つの世界は多数あり得る展開のうちの 1 つにすぎず、それ自体は結果ではありません。競技の順位は順位表ページにあります。",
   "scenario.aboutBoard":
-    "盤面: 左に全ウォレット、中央にチェーン、右に各 venue のコントラクト。トランザクションは送信元からチェーンを通って、呼び出したコントラクトへ描かれます。下のブロック軸で 1 ブロックずつ進められます。",
+    "盤面: 左に全ウォレット、中央にチェーン、右に各プロトコルのコントラクト。トランザクションは送信元からチェーンを通って、呼び出したコントラクトへ描かれます。下のブロック軸で 1 ブロックずつ進められます。",
   "scenario.aboutInteract":
     "盤面のウォレットを選ぶと、そのエージェント自身の判断の記録を追えます。上の帯で評価区間を選ぶと、このページとマーケット・エクスプローラがその区間のブロックに絞られます。",
 
