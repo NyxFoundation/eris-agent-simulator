@@ -35,7 +35,8 @@ h1{font-family:var(--font-display) !important;font-weight:500 !important;font-si
    top left, pink from the bottom right, a fainter violet upper right) and a faint 48px grid; the
    translucent panels and bars pick up a little of that colour through a light blur. No glow on any
    element. */
-.app-canvas{background-image:radial-gradient(1100px 760px at 6% -8%,rgba(155,114,168,.17),transparent 62%),radial-gradient(900px 700px at 102% 104%,rgba(220,152,204,.11),transparent 60%),radial-gradient(700px 520px at 72% 18%,rgba(131,89,140,.09),transparent 64%),linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important;background-size:auto,auto,auto,48px 48px,48px 48px !important;background-attachment:fixed !important;}
+/* Plain canvas (operator's trial, 12/2): no background light and no grid; the panels stay translucent over the flat --bg-canvas. */
+.app-canvas{background-image:none !important;background-color:var(--bg-canvas);}
 .glass-panel{background:var(--glass-bg) !important;border:1px solid var(--glass-border) !important;border-radius:var(--radius-lg) !important;box-shadow:inset 0 1px 0 rgba(255,240,250,.07),var(--shadow-sm);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
 .glass-bar{background:var(--glass-bg-strong) !important;border-bottom:1px solid var(--glass-border) !important;box-shadow:inset 0 1px 0 rgba(255,240,250,.06);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
 header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
