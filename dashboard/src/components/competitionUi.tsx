@@ -25,21 +25,21 @@ export function Panel({
   children: React.ReactNode;
 }) {
   return (
+    // The heading sits above the surface, not in a strip inside it: a page of boxes that each
+    // open with a hairline-ruled title bar was the most template-like thing on the dashboard.
     <section
-      className="glass-panel"
       style={{
-        border: "1px solid var(--border-subtle)",
-        borderRadius: "var(--radius-sm)",
-        background: "var(--bg-surface)",
         display: "flex",
         flexDirection: "column",
+        gap: "10px",
+        // More room above a heading than below it, so it reads as the start of the next section.
+        marginTop: "14px",
         minWidth: 0,
       }}
     >
       <header
         style={{
-          padding: "13px 16px",
-          borderBottom: "1px solid var(--border-subtle)",
+          padding: "0 2px",
           display: "flex",
           alignItems: "flex-start",
           justifyContent: "space-between",
@@ -120,7 +120,20 @@ export function Panel({
           </span>
         )}
       </header>
-      {children}
+      <div
+        className="glass-panel"
+        style={{
+          border: "1px solid var(--border-subtle)",
+          borderRadius: "var(--radius-sm)",
+          background: "var(--bg-surface)",
+          display: "flex",
+          flexDirection: "column",
+          minWidth: 0,
+          overflow: "hidden",
+        }}
+      >
+        {children}
+      </div>
     </section>
   );
 }
