@@ -5,6 +5,9 @@
     <link rel="icon" type="image/png" href="/ascon-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ASCON Dashboard</title>
+    <!-- Light mode is opt-in (src/lib/theme.ts). Applied here, before any stylesheet paints, so a
+         visitor who chose it never sees a dark frame first. -->
+    <script>try{if(localStorage.getItem("eris.theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
   </head>
   <body class="h-full">
     <div id="root" class="h-full"></div>

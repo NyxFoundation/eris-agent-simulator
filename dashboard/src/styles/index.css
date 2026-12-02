@@ -9,6 +9,8 @@
 @import './tokens/layout.css';
 /* Variant B last, so its font and palette values win over the token files above. */
 @import './tokens/theme-eris.css';
+/* Light mode, opt-in from the header: every value scoped under html[data-theme="light"]. */
+@import './tokens/theme-light-mode.css';
 
 /* Rows that navigate somewhere: inline styles cannot express :hover, so the one hover
    affordance lives here. */
