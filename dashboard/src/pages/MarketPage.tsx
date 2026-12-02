@@ -503,6 +503,7 @@ export function MarketPage() {
         <div>
           <div style={SECTION_LABEL_STYLE}>{t("market.fair")}</div>
           <div
+            className="display-num"
             style={{
               font: "var(--weight-semibold) var(--text-lg) var(--font-mono)",
               color: priceColor,

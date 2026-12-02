@@ -114,6 +114,7 @@ export function WorldTimeline({
 
   return (
     <div
+      className="glass-bar"
       style={{
         borderBottom: "1px solid var(--border-subtle)",
         background: "var(--bg-sunken)",

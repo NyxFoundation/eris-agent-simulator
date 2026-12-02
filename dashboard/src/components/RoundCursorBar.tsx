@@ -40,6 +40,8 @@ function Segment({
     <button
       type="button"
       onClick={onSelect}
+      className={`cseg cseg--${state}`}
+      aria-pressed={state === "current"}
       title={t("rounds.heading", { i: index })}
       style={{
         flex: 1,
@@ -86,6 +88,7 @@ export function RoundCursorBar({
 
   return (
     <div
+      className="glass-bar"
       style={{
         borderBottom: "1px solid var(--border-subtle)",
         background: "var(--bg-sunken)",

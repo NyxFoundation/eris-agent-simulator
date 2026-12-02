@@ -26,6 +26,7 @@ export function Panel({
 }) {
   return (
     <section
+      className="glass-panel"
       style={{
         border: "1px solid var(--border-subtle)",
         borderRadius: "var(--radius-sm)",
@@ -58,6 +59,7 @@ export function Panel({
           }}
         >
           <span
+            className="panel-title"
             style={{
               display: "flex",
               alignItems: "center",

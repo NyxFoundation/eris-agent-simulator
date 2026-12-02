@@ -16,6 +16,7 @@ export function AppShell({
 }) {
   return (
     <div
+      className="app-canvas"
       style={{
         minHeight: "100vh",
         display: "flex",

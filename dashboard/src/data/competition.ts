@@ -97,6 +97,12 @@ export interface CompetitionFile {
   repeat?: number;
   scenariosPlanned?: number;
   /**
+   * Where the scenario key came from and its commitment. `source: "file"` is a key the operator
+   * keeps secret, i.e. the non-public set the live week is drawn from (rules §3.3); a practice or
+   * development matrix says "public" or has none.
+   */
+  scenarioKey?: { source?: string; commitment?: string };
+  /**
    * The plan's timetable, when it had one: every planned ordinal with its intended start. Written
    * by the backtest runner for the epochs not run yet, so the standings can say when the next one
    * starts (rules §4.7.1). Ordinal and time only — no scenario.
@@ -259,6 +265,9 @@ export function scenarioAgents(s: CompetitionScenario): ScenarioAgentResult[] {
 
 /** The competition's human name. A single-run competition is named by its run's timestamp. */
 export function competitionName(c: Competition): string {
+  // The live week's plan file is called plan.yaml, and its basename is not a name anyone reads.
+  if (!c.fromSingleRun && c.file.scenarioKey?.source === "file")
+    return t("competition.live");
   if (!c.fromSingleRun && c.file.scenarioSet)
     return nameFromScenarioSet(c.file.scenarioSet);
   if (c.fromSingleRun) return runDisplayName(c.id);

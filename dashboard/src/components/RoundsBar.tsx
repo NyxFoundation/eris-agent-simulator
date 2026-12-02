@@ -85,77 +85,28 @@ function RoundSegment({
       : interval.status === "live"
         ? liveFillPercent
         : 0;
-  const fillColor =
-    interval.status === "done"
-      ? "var(--purple-600)"
-      : interval.status === "live"
-        ? "var(--pink-500)"
-        : "transparent";
+  // A real button: it is clickable (it opens the interval's results below the bar), so it looks and
+  // behaves like one -- focusable, pressed state, hover. The look lives in the variant stylesheet
+  // (.seg); only the live fill, which moves, is inline.
   return (
-    <div
+    <button
+      type="button"
       onClick={onSelect}
+      aria-pressed={selected}
       title={t("rounds.segmentTitle", {
         i: interval.index,
         from: interval.fromBlock.toLocaleString("en-US"),
         to: interval.toBlock.toLocaleString("en-US"),
         tx: formatTxCount(interval),
       })}
-      style={{
-        flex: 1,
-        height: "40px",
-        position: "relative",
-        cursor: "pointer",
-        background:
-          interval.status === "upcoming" ? "var(--gray-900)" : "var(--bg-surface)",
-        boxShadow: selected
-          ? "inset 0 3px 0 var(--pink-300), inset 0 0 0 1px var(--pink-300)"
-          : "inset 2px 0 0 var(--bg-canvas), inset 3px 0 0 var(--border-strong)",
-        overflow: "hidden",
-      }}
+      className={`seg seg--${interval.status}${selected ? " seg--selected" : ""}`}
+      style={{ flex: 1, minWidth: 0, position: "relative", overflow: "hidden", padding: 0 }}
     >
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: `${fillPercent}%`,
-          background: fillColor,
-        }}
-      />
       {interval.status === "live" && (
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: `${fillPercent}%`,
-            width: "2px",
-            background: "var(--gray-50)",
-            boxShadow: "0 0 10px rgba(255,255,255,0.8)",
-            animation: "marker-pulse 1.2s ease-in-out infinite",
-          }}
-        />
+        <span className="seg-fill" style={{ width: `${fillPercent}%` }} />
       )}
-      <span
-        style={{
-          position: "absolute",
-          top: "5px",
-          left: "8px",
-          font: "var(--weight-semibold) var(--text-xs) var(--font-mono)",
-          letterSpacing: "var(--tracking-wide)",
-          color:
-            interval.status === "upcoming"
-              ? "var(--text-tertiary)"
-              : "var(--gray-50)",
-          background:
-            interval.status === "live" ? "var(--gray-950)" : "transparent",
-          padding: "1px 3px",
-        }}
-      >
-        {String(interval.index).padStart(2, "0")}
-      </span>
-    </div>
+      <span className="seg-num">{String(interval.index).padStart(2, "0")}</span>
+    </button>
   );
 }
 
@@ -391,17 +342,22 @@ function ReplayControls({
     )
       return null;
     return (
-      <span
+      // A real button, pushed to the right end of the bar: the bar spreads its children with
+      // space-between, and on a finished epoch the status on its right is empty, which left this
+      // control floating in the middle.
+      <button
+        type="button"
         onClick={() => startReplay(round.runId, first, last)}
         title={t("rounds.replayStartTitle")}
         style={{
-          font: "var(--text-xs) var(--font-mono)",
+          marginLeft: "auto",
+          padding: "0 var(--space-3)",
+          font: "var(--weight-medium) var(--text-sm) var(--font-sans)",
           color: "var(--text-link)",
-          cursor: "pointer",
         }}
       >
         {t("rounds.replayStart")}
-      </span>
+      </button>
     );
   }
 
@@ -557,6 +513,7 @@ export function RoundsBar({
 
   return (
     <div
+      className="glass-bar"
       style={{
         width: "100%",
         background: "var(--bg-sunken)",
@@ -567,7 +524,49 @@ export function RoundsBar({
         // A 2016-round live run gives each segment ~0.2px, and the round number inside it — an
         // absolutely positioned 34px label — then reaches past the last segment. The segment
         // clips it, but the strip has to own the clip too, or those few pixels scroll the page.
-        <div style={{ display: "flex", width: "100%", overflow: "hidden" }}>
+        <div
+          className={`seg-strip${round.intervals.length > 60 ? " seg-strip--dense" : round.intervals.length > 12 ? " seg-strip--many" : ""}`}
+          style={{ display: "flex", width: "100%", overflow: "hidden" }}
+        >
+          {/* What the strip is: without this the numbered cells read as an unexplained header. */}
+          <div
+            style={{
+              flex: "0 1 auto",
+              minWidth: "84px",
+              maxWidth: "min(240px, 32vw)",
+              height: "40px",
+              padding: "0 var(--space-3)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              gap: "1px",
+              background: "var(--bg-canvas)",
+              borderRight: "1px solid var(--border-strong)",
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+            }}
+          >
+            <span
+              style={{
+                font: "var(--weight-semibold) var(--text-xs) var(--font-sans)",
+                color: "var(--text-primary)",
+              }}
+            >
+              {t("rounds.stripLabel")}
+            </span>
+            <span
+              style={{
+                font: "var(--text-xs) var(--font-sans)",
+                color: "var(--text-tertiary)",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {round.intervalBlocks > 0
+                ? t("rounds.stripHintBlocks", { blocks: round.intervalBlocks })
+                : t("rounds.stripHint")}
+            </span>
+          </div>
           {round.intervals.map((interval) => (
             <RoundSegment
               key={interval.index}
@@ -608,16 +607,31 @@ export function RoundsBar({
       >
         <span
           style={{
-            font: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
-            letterSpacing: "var(--tracking-widest)",
-            color: running ? "var(--pink-300)" : "var(--text-tertiary)",
-            textTransform: "uppercase",
+            display: "inline-flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "var(--space-2) var(--space-3)",
           }}
         >
-          {worldName}{" "}
-          {/* Step to another world of the same competition without leaving the page. */}
-          <WorldSwitcher /> ·{" "}
+          {/* The world on screen is the page's subject: named at reading size, with the control to
+              step to another one right beside it (it used to be 11px uppercase mono, and the
+              "change" link was the smallest thing on the bar). */}
+          <span
+            style={{
+              font: "var(--weight-semibold) var(--text-md) var(--font-sans)",
+              color: running ? "var(--pink-300)" : "var(--text-primary)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {worldName}
+          </span>
+          <WorldSwitcher />
+          <span
+            style={{
+              font: "var(--text-sm) var(--font-mono)",
+              color: running ? "var(--pink-300)" : "var(--text-secondary)",
+            }}
+          >
           {round.replay
             ? t("rounds.replay")
             : running
@@ -638,11 +652,16 @@ export function RoundsBar({
                   })}
             </>
           )}
+          </span>
         </span>
         <ReplayControls round={round} transport={transport} />
         <span
           style={{
-            font: "var(--weight-bold) var(--text-lg) var(--font-mono)",
+            // The countdown is worth the large size while an epoch runs; a replay's percentage is
+            // not. ("finished" at 20px used to be the loudest word on a finished epoch's bar.)
+            font: running
+              ? "var(--weight-bold) var(--text-lg) var(--font-mono)"
+              : "var(--text-sm) var(--font-mono)",
             color: running ? "var(--pink-300)" : "var(--text-tertiary)",
           }}
         >
@@ -656,7 +675,9 @@ export function RoundsBar({
               })
             : running
               ? t("rounds.left", { t: countdown })
-              : t("common.finished")}
+              : // The status line on the left already says "finished"; saying it twice on one bar
+                // was noise. The span stays so the replay controls keep their place.
+                null}
         </span>
       </div>
       {selected && <RoundResults interval={selected} />}

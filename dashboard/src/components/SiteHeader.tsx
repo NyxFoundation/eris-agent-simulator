@@ -326,7 +326,7 @@ export function SiteHeader({ activePage }: { activePage?: NavKey }) {
 
   if (!mobile) {
     return (
-      <header style={BAR}>
+      <header className="glass-bar" style={BAR}>
         <div style={{ flexShrink: 0, marginRight: "12px" }}>
           <Brand />
         </div>

@@ -374,6 +374,7 @@ export function ExplorerPage() {
         }}
       >
         <span
+          className="display-title"
           style={{
             display: "inline-flex",
             alignItems: "center",

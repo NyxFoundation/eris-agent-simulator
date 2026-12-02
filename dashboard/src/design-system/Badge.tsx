@@ -24,6 +24,7 @@ export function Badge({
   const t = TONES[tone];
   return (
     <span
+      className={`badge badge--${tone}`}
       style={{
         display: "inline-flex",
         alignItems: "center",

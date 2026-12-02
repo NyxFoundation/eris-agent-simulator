@@ -1,12 +1,14 @@
 /* The web fonts come first: an @import must precede every other statement, and once the token
    files are inlined, one placed in typography.css lands after colors.css's rules. */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Quicksand:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=LINE+Seed+JP:wght@400;700&display=swap');
 @import 'tailwindcss';
 @import './tokens/colors.css';
 @import './tokens/typography.css';
 @import './tokens/spacing.css';
 @import './tokens/base.css';
 @import './tokens/layout.css';
+/* Variant B last, so its font and palette values win over the token files above. */
+@import './tokens/theme-eris.css';
 
 /* Rows that navigate somewhere: inline styles cannot express :hover, so the one hover
    affordance lives here. */
@@ -28,3 +30,8 @@
   from { width: 0%; }
   to { width: 100%; }
 }
+
+/* The epoch switch on the interval bar (WorldSwitcher). Inline styles cannot carry :hover or
+   :focus-visible, and it is the one control on that bar people come to the page to use. */
+.world-switch:hover{background:color-mix(in oklch, var(--text-link) 22%, transparent) !important;color:var(--text-link-hover) !important;}
+.world-switch:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
