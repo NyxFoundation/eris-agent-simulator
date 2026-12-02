@@ -57,3 +57,17 @@
 .ui-select:focus-visible{outline:2px solid var(--text-link);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){.ui-select{transition:none;}}
 
+/* The standings' scenario list on a phone (StandingsPage ScenarioRow): four columns left the
+   events column 13px wide, so "予定なし" wrapped one character per line and each row grew to 88px.
+   Under 640px the first three columns share the width and the events go on their own line. */
+@media (max-width:640px){
+  .scn-grid{grid-template-columns:minmax(0,1.2fr) 64px minmax(0,1.3fr) !important;row-gap:4px;white-space:nowrap;}
+  .scn-events{white-space:normal;}
+  .scn-events{grid-column:1/-1;}
+  .scn-events-head{display:none;}
+}
+
+/* The score chart (ScoreRaceChart) on a phone: keep the drawing at a readable width and let it
+   scroll sideways instead of shrinking its labels to ~4px. */
+@media (max-width:640px){.score-race-scroll{overflow-x:auto;}.score-race-scroll>svg{min-width:640px;}}
+

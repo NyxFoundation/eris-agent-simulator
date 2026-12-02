@@ -123,6 +123,9 @@ export function ScoreRaceChart({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      {/* On a phone the 720-wide drawing scaled to ~0.4 and its 9px labels became ~4px; there it
+          keeps a readable minimum width and scrolls sideways (styles/index.css .score-race-scroll). */}
+      <div className="score-race-scroll">
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
@@ -214,6 +217,7 @@ export function ScoreRaceChart({
           </text>
         ))}
       </svg>
+      </div>
       <div
         style={{
           display: "flex",
