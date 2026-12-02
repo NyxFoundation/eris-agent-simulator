@@ -1,6 +1,6 @@
 :root{
---font-sans:'Space Grotesk',-apple-system,sans-serif;
---font-mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+--font-sans:'Space Grotesk','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
+--font-mono:'JetBrains Mono','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,ui-monospace,'SF Mono',monospace;
 
 --text-xs:11px;--text-sm:13px;--text-base:15px;--text-md:17px;--text-lg:20px;--text-xl:24px;--text-2xl:32px;--text-3xl:44px;--text-4xl:60px;
 
@@ -10,3 +10,7 @@
 
 --tracking-tight:-0.02em;--tracking-normal:0;--tracking-wide:0.04em;--tracking-widest:0.12em;
 }
+/* Japanese has no letter case and is set solid: the tracking that spaces out an uppercase Latin
+   label (0.12em) breaks a Japanese label into separate characters. Every label reads these
+   variables, so the Japanese page narrows them here rather than in each component. */
+html:lang(ja){--tracking-wide:0.02em;--tracking-widest:0.04em;}
