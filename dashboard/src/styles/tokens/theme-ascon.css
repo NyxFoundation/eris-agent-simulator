@@ -1,0 +1,84 @@
+/* Variant D: the dashboard in ascon.dev's dark theme (ascon-web src/styles/tokens.css,
+ * [data-theme='dark']), so the two sites read as one family.
+ *
+ *   ascon.dev            here
+ *   --bg       #0b0910   --bg-canvas
+ *   --surface  #141019   --bg-surface
+ *   --surface-2 #1a1622  --bg-surface-raised
+ *   --fg       #f3eff8   --text-primary
+ *   --fg-dim   #9b93a8   --text-secondary (a step lighter here: the dashboard sets far more small text)
+ *   --line     #272031   --border-subtle
+ *   --accent   oklch(0.72 0.2 300)   --accent / links / done intervals
+ *   --accent-2 oklch(0.75 0.2 352)   --accent-2 / the live epoch, the gradient's far end
+ *
+ * The palette steps are overridden too, because components style inline with them
+ * (var(--pink-500), var(--purple-200), var(--gray-900)...). Imported after colors.css. */
+:root {
+  --accent: oklch(0.72 0.2 300);
+  --accent-2: oklch(0.75 0.2 352);
+  --accent-ink: #0b0910;
+  --accent-grad: linear-gradient(100deg, var(--accent), var(--accent-2));
+
+  --gray-950: #0b0910;
+  --gray-900: #141019;
+  --gray-800: #1a1622;
+  --gray-700: #221c2b;
+  --gray-600: #2e2639;
+  --gray-500: #463d54;
+  --gray-400: #8f879c;
+  --gray-300: #a39bb0;
+  --gray-200: #c3bccd;
+  --gray-100: #e2dcea;
+  --gray-50: #f3eff8;
+
+  --purple-200: oklch(0.82 0.12 300);
+  --purple-50: oklch(0.93 0.05 300);
+  --purple-300: oklch(0.72 0.2 300);
+  --purple-400: oklch(0.64 0.2 300);
+  --purple-500: oklch(0.52 0.17 300);
+  --purple-600: oklch(0.42 0.13 300);
+  --purple-800: oklch(0.28 0.07 300);
+  --pink-500: oklch(0.75 0.2 352);
+  --pink-300: oklch(0.85 0.11 352);
+
+  --bg-canvas: #0b0910;
+  --bg-surface: #141019;
+  --bg-surface-raised: #1a1622;
+  --bg-surface-overlay: #221c2b;
+  --bg-sunken: #0e0c13;
+  --border-subtle: #272031;
+  --border-default: color-mix(in oklch, #f3eff8 13%, transparent);
+  --border-strong: color-mix(in oklch, #f3eff8 22%, transparent);
+  --border-focus: var(--accent);
+
+  --text-primary: #f3eff8;
+  --text-secondary: #b3abbf;
+  --text-tertiary: #8f879c;
+  --text-disabled: #5d5568;
+  --text-on-accent: var(--accent-ink);
+  --text-link: oklch(0.8 0.15 300);
+  --text-link-hover: #f3eff8;
+
+  --accent-primary: var(--accent);
+  --accent-primary-hover: oklch(0.78 0.18 300);
+  --accent-primary-active: oklch(0.64 0.2 300);
+  --accent-secondary: var(--accent-2);
+  --accent-muted: oklch(0.28 0.07 300);
+  --info: oklch(0.8 0.15 300);
+  --info-bg: oklch(0.28 0.07 300);
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
+
+  /* ascon.dev's type: Space Grotesk for text, Space Mono for data, Instrument Serif as an accent.
+     Japanese in BIZ UDPGothic (the operator's choice), with the platform gothics behind it. */
+  --font-sans: 'Space Grotesk', 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', 'BIZ UDPGothic', serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 28px -18px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 24px 48px -24px rgba(0, 0, 0, 0.85);
+  --shadow-glow: none;
+}
