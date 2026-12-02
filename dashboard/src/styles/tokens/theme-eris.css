@@ -19,6 +19,11 @@
 --shadow-glow:var(--shadow-sm);
 --text-secondary:#5E5468;
 --text-tertiary:#7A7083;
+--bg-surface:rgba(255,255,255,0.62);
+--bg-surface-raised:rgba(255,255,255,0.86);
+--bg-sunken:rgba(243,238,246,0.72);
+--border-subtle:rgba(74,52,92,0.12);
+--border-default:rgba(74,52,92,0.2);
 --font-sans:'Geist','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,-apple-system,sans-serif;
 --font-display:'Quicksand','Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI','Yu Gothic',Meiryo,'Geist',sans-serif;
 }
@@ -32,3 +37,14 @@ h1{font-family:var(--font-display) !important;font-weight:500 !important;font-si
 .display-num{font-family:var(--font-display) !important;font-weight:500 !important;letter-spacing:-0.01em;}
 /* The tracked-caps mono labels: sentence case in the UI face. */
 [style*="text-transform: uppercase"]{text-transform:none !important;font-family:var(--font-sans) !important;letter-spacing:0 !important;}
+
+/* Surfaces. A faint 48px grid on the canvas, and translucent white over it: panels and the sticky
+   bars blur what scrolls beneath them, a little. Restrained on purpose: no glow, no gradient. */
+.app-canvas{background-image:linear-gradient(rgba(74,52,92,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(74,52,92,.06) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed;}
+.glass-panel{background:var(--glass-bg) !important;border:1px solid var(--glass-border) !important;border-radius:var(--radius-lg) !important;box-shadow:var(--shadow-sm);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
+.glass-bar{background:var(--glass-bg-strong) !important;border-bottom:1px solid var(--glass-border) !important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
+header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass-panel{background:rgba(255,255,255,0.92) !important;}
+  .glass-bar{background:rgba(253,251,253,0.97) !important;}
+}

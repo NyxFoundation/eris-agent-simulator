@@ -26,6 +26,7 @@ export function Panel({
 }) {
   return (
     <section
+      className="glass-panel"
       style={{
         border: "1px solid var(--border-subtle)",
         borderRadius: "var(--radius-sm)",

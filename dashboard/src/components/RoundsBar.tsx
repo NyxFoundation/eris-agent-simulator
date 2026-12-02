@@ -557,6 +557,7 @@ export function RoundsBar({
 
   return (
     <div
+      className="glass-bar"
       style={{
         width: "100%",
         background: "var(--bg-sunken)",
