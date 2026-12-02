@@ -112,3 +112,8 @@ html[data-theme="light"] .badge--warning{color:#8A5D0E !important;}
    ring or the hover. Not scoped: it is the same in both modes. */
 .theme-toggle:hover{border-color:var(--pink-500) !important;}
 .theme-toggle:focus-visible{outline:2px solid var(--border-focus,var(--pink-300));outline-offset:2px;}
+/* Rows that open something (standings, epoch lists, the market rail). The shared hover is
+   --bg-surface-raised, which in light mode is the same white as the panel it sits on, so the row
+   gave no sign it could be clicked. Here it takes a purple tint and a left marker. */
+html[data-theme="light"] .row-link:hover{background:rgba(128,88,128,.13);box-shadow:inset 3px 0 0 #805880;}
+
