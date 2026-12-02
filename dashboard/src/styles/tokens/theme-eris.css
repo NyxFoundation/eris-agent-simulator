@@ -97,7 +97,8 @@ header.glass-bar{border-bottom:1px solid var(--hairline) !important;}
 /* The scenario board is laid out to fixed chip widths (worldLayout.ts): it keeps the old sizes so
    long agent names and balances still fit their chips. */
 .world-map{--text-xs:12px;--text-sm:13px;}
-/* The epoch switch, calm in both modes (operator, 12/2: the gradient, the glow and the depth drew
-   too much attention). A flat outlined button in the link colour; it tints only under the pointer. */
-.world-switch{background:transparent !important;border:1px solid var(--border-strong) !important;border-radius:var(--radius-sm) !important;color:var(--text-link) !important;box-shadow:none !important;text-shadow:none !important;filter:none !important;font-weight:500 !important;}
-.world-switch:hover,.world-switch[aria-expanded="true"]{background:color-mix(in oklch,var(--text-link) 12%,transparent) !important;border-color:var(--text-link) !important;color:var(--text-link-hover) !important;filter:none !important;}
+/* The epoch switch in both modes (operator, 12/2): no gradient, glow or depth, but still the one
+   control on the bar that reads as primary: a light tint of the link colour, a link-colour border
+   and semibold text; the tint deepens under the pointer or while its menu is open. */
+.world-switch{background:color-mix(in oklch,var(--text-link) 14%,transparent) !important;border:1px solid var(--text-link) !important;border-radius:var(--radius-sm) !important;color:var(--text-link) !important;box-shadow:none !important;text-shadow:none !important;filter:none !important;font-weight:600 !important;}
+.world-switch:hover,.world-switch[aria-expanded="true"]{background:color-mix(in oklch,var(--text-link) 24%,transparent) !important;border-color:var(--text-link) !important;color:var(--text-link-hover) !important;filter:none !important;}
