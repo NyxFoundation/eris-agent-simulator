@@ -21,7 +21,10 @@ export function useRunIndex(): RunIndexEntry[] | null {
         });
     };
     load();
-    const timer = window.setInterval(load, POLL_MS);
+    const timer =
+      import.meta.env.VITE_ASCON_ARCHIVE === "1"
+        ? undefined
+        : window.setInterval(load, POLL_MS);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
