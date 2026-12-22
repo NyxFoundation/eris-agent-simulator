@@ -30,6 +30,14 @@ dashboard with VITE_ASCON_ARCHIVE=1. Normal dashboard builds keep live polling.
 Deployments reuse the SNAPSHOT value and never upload or replace competition data.
 Keep the R2 bucket private, with no public domain or r2.dev access.
 
+## Verify an automatic deployment
+
+After a push to `main`, open the Worker's **Builds** tab and match the commit SHA
+to the push. Check that the deploy step succeeded and that the version ID in its
+log matches the active deployment. A web-only change should keep the same
+`SNAPSHOT` value. Once the custom domain is attached, compare `/healthz` with
+`vars.SNAPSHOT` in the deployed commit.
+
 ## Capture a new snapshot
 
 Run only against the public audience server listening on port 5174. The export takes
