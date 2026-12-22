@@ -18,6 +18,14 @@ export default {
   async fetch(request, env) {
     if (!["GET", "HEAD"].includes(request.method)) return missing(405);
     const url = new URL(request.url);
+    // While the zone is in a different account, only the production relay
+    // may reach this origin. Direct custom domains need no relay after cutover.
+    if (url.hostname.endsWith(".workers.dev")) {
+      const key = request.headers.get("X-Archive-Relay");
+      if (!env.RELAY_KEY || key !== env.RELAY_KEY) return missing();
+      request = new Request(request);
+      request.headers.delete("X-Archive-Relay");
+    }
     const path = url.pathname;
     if (/^\/(sponsor|blockscout|api)(\/|$)/.test(path)) return missing();
     if (path === "/healthz") {

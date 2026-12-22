@@ -22,8 +22,14 @@ Use the repository root as the base for build watch paths. Include `dashboard/**
 package.json and package-lock.json. Building on every main push is also safe.
 Use the same commands locally from this directory. For a deployment check use
 `npm run deploy -- --dry-run`. Keep wrangler.jsonc valid JSON as build.mjs also reads it.
-The deployment uses cf with prebuilt output. It leaves workers.dev and version previews
-disabled. Attach the custom domain separately after the zone and its DNS are ready.
+The deployment uses cf with prebuilt output. Version previews are disabled. The temporary relay in the active zone sends
+public requests to the workers.dev origin using a shared RELAY_KEY Worker secret.
+Direct requests to that origin return 404. The relay keeps /sponsor on the existing
+origin. Its source is relay.mjs and its deployment is independent of this build.
+
+After the zone moves, attach the custom domain directly only when sponsor routing
+is resolved. Check the live snapshot before retiring the old relay, disabling
+workers.dev and removing RELAY_KEY from both Workers and the build configuration.
 
 The build installs the root workspace dependencies, runs Worker tests and builds the
 dashboard with VITE_ASCON_ARCHIVE=1. Normal dashboard builds keep live polling.

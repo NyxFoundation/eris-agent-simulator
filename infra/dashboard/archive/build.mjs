@@ -24,6 +24,7 @@ await writeWorkerConfig({
     previewUrls: config.preview_urls,
     assets: { notFoundHandling: config.assets.not_found_handling, runWorkerFirst: config.assets.run_worker_first },
     env: {
+      RELAY_KEY: { type: "secret" },
       ASSETS: { type: "assets" },
       ARCHIVE: { type: "r2", name: config.r2_buckets[0].bucket_name },
       SNAPSHOT: { type: "text", value: snapshot },

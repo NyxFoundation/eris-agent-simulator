@@ -55,3 +55,33 @@ test("missing R2 data fails closed", async () => {
   const bad = { ...env, SNAPSHOT: "missing", ARCHIVE: { get: async () => null } };
   assert.equal((await worker.fetch(new Request("https://example.org/runs/index.json"), bad)).status, 503);
 });
+
+test("the workers.dev origin requires the relay secret and strips it before asset lookup", async () => {
+  const url = "https://ascon-dashboard-archive.nyx-foundation.workers.dev/";
+  const binding = { ...env, RELAY_KEY: "example", ASSETS: { fetch(req) {
+    assert.equal(req.headers.has("X-Archive-Relay"), false);
+    return new Response("app");
+  } } };
+  assert.equal((await worker.fetch(new Request(url), binding)).status, 404);
+  const req = new Request(url, { headers: { "X-Archive-Relay": "example" } });
+  assert.equal((await worker.fetch(req, env)).status, 404);
+  assert.equal(await (await worker.fetch(req, binding)).text(), "app");
+});
+
+test("the relay keeps sponsor requests on the origin and strips credentials from public requests", async (t) => {
+  const relay = (await import("./relay.mjs")).default;
+  const base = "https://ascon-dash.nyx.foundation";
+  const headers = { Authorization: "Bearer example", Cookie: "example=yes", "X-Archive-Relay": "client" };
+  const sponsor = new Request(base + "/sponsor/", { headers });
+  const mock = t.mock.method(globalThis, "fetch", async () => new Response("OK"));
+  await relay.fetch(sponsor, { RELAY_KEY: "relay" });
+  assert.equal(mock.mock.calls[0].arguments[0], sponsor);
+  const path = "/runs/a%2Fb/tail/events.jsonl?offset=0&limit=131072";
+  await relay.fetch(new Request(base + path, { headers }), { RELAY_KEY: "relay" });
+  const [target, init] = mock.mock.calls[1].arguments;
+  assert.equal(target, "https://ascon-dashboard-archive.nyx-foundation.workers.dev" + path);
+  assert.equal(init.headers.get("X-Archive-Relay"), "relay");
+  assert.equal(init.headers.has("Cookie"), false);
+  assert.equal(init.headers.has("Authorization"), false);
+  assert.equal(init.redirect, "manual");
+});
