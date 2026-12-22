@@ -17,6 +17,7 @@ const STATUS_POLL_OFFLINE_MS = 30_000;
 let probe: Promise<boolean> | null = null;
 
 function blockscoutAvailable(): Promise<boolean> {
+  if (import.meta.env.VITE_ASCON_ARCHIVE === "1") return Promise.resolve(false);
   probe ??= (async () => {
     try {
       const controller = new AbortController();
@@ -83,11 +84,12 @@ export function useBlockscoutStatus(): BlockscoutStatus {
     base: null,
     indexedHeight: null,
     indexedPercent: null,
-    probed: false,
+    probed: import.meta.env.VITE_ASCON_ARCHIVE === "1",
   });
 
   useEffect(() => {
     let cancelled = false;
+    if (import.meta.env.VITE_ASCON_ARCHIVE === "1") return;
     let timer: number | undefined;
     const schedule = (connected: boolean) => {
       if (cancelled) return;
